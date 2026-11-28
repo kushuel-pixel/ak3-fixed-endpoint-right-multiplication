@@ -26,18 +26,24 @@ theorem images47 :
 
 /-- If both the base value and the period are central, so is every value in the
 residue class. This works for negative exponents as well. -/
+theorem central_mul_zpow_at_residue {G : Type*} [Group G] {A B : G} {m a : ℕ}
+    (base : A * B^a ∈ Subgroup.center G) (period : B^m ∈ Subgroup.center G)
+    {k : ℤ} (hk : k % m = a) : A * B^k ∈ Subgroup.center G := by
+  have decomp := Int.emod_add_mul_ediv k m
+  rw [hk] at decomp
+  have split : B^k = B^a * (B^m)^(k/m) := by
+    conv_lhs => rw [← decomp]
+    rw [zpow_add,zpow_mul,zpow_natCast,zpow_natCast]
+  rw [split,← mul_assoc]
+  exact (Subgroup.center G).mul_mem base ((Subgroup.center G).zpow_mem period _)
+
 theorem central_at_residue {G : Type*} [Group G] (φ : F →* G) {m a : ℕ}
     (base : φ f * (φ r)^a ∈ Subgroup.center G) (period : (φ r)^m ∈ Subgroup.center G)
     {k : ℤ} (hk : k % m = a) : φ (powerCandidate k) ∈ Subgroup.center G := by
-  have decomp := Int.emod_add_mul_ediv k m
-  rw [hk] at decomp
-  have split : (φ r)^k = (φ r)^a * ((φ r)^m)^(k/m) := by
-    conv_lhs => rw [← decomp]
-    rw [zpow_add,zpow_mul,zpow_natCast,zpow_natCast]
-  rw [powerCandidate,map_mul,map_zpow,split,← mul_assoc]
-  exact (Subgroup.center G).mul_mem base ((Subgroup.center G).zpow_mem period _)
+  rw [powerCandidate,map_mul,map_zpow]
+  exact central_mul_zpow_at_residue base period hk
 
-private theorem central_of_scalar {p : ℕ} {A : (M p)ˣ} {s : ZMod p}
+theorem central_of_scalar {p : ℕ} {A : (M p)ˣ} {s : ZMod p}
     (h : (A : M p) = Matrix.scalar (Fin 2) s) : A ∈ Subgroup.center (M p)ˣ := by
   apply Subgroup.mem_center_iff.mpr
   intro B
