@@ -50,6 +50,23 @@ private theorem frame {G : Type*} [Group G] (y v : G) (h : Commute y v) (hr : v^
     _ = y^21*(v^4)^(-8:ℤ) := by group
     _ = _ := by rw [hr]; group
 
+private theorem exit_power {G : Type*} [Group G] (φ : F →* G) (hf : φ f = 1)
+    (hc : Commute (φ Y) (φ X * φ Y * (φ X)⁻¹)) :
+    φ e * (φ Y)^4 = (φ Y)^3 * φ e := by
+  let x := φ X
+  let y := φ Y
+  let v := x*y*x⁻¹
+  have hr : v^4 = y^3 := relation φ hf
+  have hv : Commute y v := hc
+  change φ e * y^4 = y^3 * φ e
+  have he : φ e = x*(v⁻¹*y) := by
+    rw [e_form]; simp only [map_mul,map_inv,map_pow]; dsimp [v,x,y]; rw [pow_two]; group
+  have commute4 : Commute (v⁻¹*y) (y^4) :=
+    ((hv.symm.inv_left).mul_left (Commute.refl y)).pow_right 4
+  rw [he,← hr]; dsimp [v] at ⊢; rw [conj_pow]
+  change x*(v⁻¹*y)*y^4 = x*y^4*x⁻¹*(x*(v⁻¹*y))
+  rw [mul_assoc,commute4.eq]; group
+
 theorem crossing_of_commute {G : Type*} [Group G] (φ : F →* G) (hf : φ f = 1)
     (hc : Commute (φ Y) (φ X * φ Y * (φ X)⁻¹)) (n : ℕ) : φ (exitWord n) = φ e := by
   let x := φ X
@@ -67,14 +84,7 @@ theorem crossing_of_commute {G : Type*} [Group G] (φ : F →* G) (hf : φ f = 1
     rw [show y^35*x*(y^35)⁻¹*x⁻¹ = y^35*(v^35)⁻¹ by
       dsimp [v]; rw [conj_pow]; group]
     exact frame _ _ hv hr
-  have he : φ e = x*(v⁻¹*y) := by
-    rw [e_form]; simp only [map_mul,map_inv,map_pow]; dsimp [v,x,y]; rw [pow_two]; group
-  have commute4 : Commute (v⁻¹*y) (y^4) :=
-    ((hv.symm.inv_left).mul_left (Commute.refl y)).pow_right 4
-  have hmove : φ e*y^4 = y^3*φ e := by
-    rw [he,← hr]; dsimp [v] at ⊢; rw [conj_pow]
-    change x*(v⁻¹*y)*y^4 = x*y^4*x⁻¹*(x*(v⁻¹*y))
-    rw [mul_assoc,commute4.eq]; group
+  have hmove : φ e*y^4 = y^3*φ e := exit_power φ hf hc
   calc
     φ (exitWord n) = (φ (bridge n)*φ (mixed n))*(φ e*y)*(φ (bridge n)*φ (mixed n))⁻¹ := by
       simp only [exitWord,near,map_mul,map_inv,hk,ha]; group
@@ -101,6 +111,10 @@ private theorem finite_commute {G : Type*} [Group G] [Finite G] (x y : G)
   obtain ⟨m,hm⟩ := exists_pow_eq_self_of_coprime (x := y) cop
   have c : Commute (y^3) (x*y*x⁻¹) := hr ▸ (Commute.refl _).pow_left 4
   simpa only [hm] using c.pow_left m
+
+theorem finite_exit_power {G : Type*} [Group G] [Finite G] (φ : F →* G) (hf : φ f = 1) :
+    φ e * (φ Y)^4 = (φ Y)^3 * φ e :=
+  exit_power φ hf (finite_commute _ _ (relation φ hf))
 
 theorem finite_crossing {G : Type*} [Group G] [Finite G] (φ : F →* G)
     (hf : φ f = 1) (n : ℕ) : φ (exitWord n) = φ e :=
