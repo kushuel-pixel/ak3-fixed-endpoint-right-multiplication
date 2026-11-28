@@ -278,10 +278,23 @@ theorem shifted_repair :
     fun j => ⟨(fixedAt j,false),fixed j⟩,by decide +kernel,by decide +kernel,
     orderOf_eq_prime (by decide +kernel) (by decide +kernel),EarlyTurn.other_start_orders.2⟩
 
+/-- Three conjugations preserve the other five-point period. Its drop is
+at move 17, when the changed first row is multiplied back into the second. -/
+theorem other_period_drop :
+    (∀ i : Fin 4, orderOf (EarlyTurn.other (state (eighteen.take (13+i.val))).2) = 5) ∧
+    EarlyTurn.other (state (eighteen.take 14)).2 ≠ EarlyTurn.other e ∧
+    orderOf (EarlyTurn.other (state (eighteen.take 17)).2) = 2 := by
+  have : Fact (Nat.Prime 5) := ⟨by decide⟩
+  have allFive : ∀ i : Fin 4,
+      let v := EarlyTurn.other (state (eighteen.take (13+i.val))).2
+      v^5 = 1 ∧ v ≠ 1 := by decide +kernel
+  exact ⟨fun i => orderOf_eq_prime (allFive i).1 (allFive i).2,by decide +kernel,
+    orderOf_eq_prime (by decide +kernel) (by decide +kernel)⟩
+
 open Lean in
 run_cmd do
   for name in [``action_f, ``r_no_fixed, ``e_has_fixed, ``short_exit_crossing,
-      ``frozen_short_exit_impossible, ``eighth_no_fixed, ``ninth_crossing, ``branch_tests, ``fifteen_no_fixed, ``shifted_repair] do
+      ``frozen_short_exit_impossible, ``eighth_no_fixed, ``ninth_crossing, ``branch_tests, ``fifteen_no_fixed, ``shifted_repair, ``other_period_drop] do
     let axioms ← Lean.collectAxioms name
     unless axioms.all (fun a => [``propext, ``Classical.choice, ``Quot.sound].contains a) do
       throwError m!"unexpected axioms for {name}: {axioms}"
