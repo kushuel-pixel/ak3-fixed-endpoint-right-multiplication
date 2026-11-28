@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -88,3 +88,5 @@ lake env bash -ec '
 指数54で見つけた二つの行列検査を加えると、右の区間を渡れる指数は180の非零倍数に限られる。有限検査に残る剰余と、その先を見分けられる有限群の条件も検証した。[指数54と180の倍数条件](deep-return-ja.md#指数54を排除すると180の倍数が残る)
 
 指数180で $r^{180}$ と $x$ の非可換性を具体的に確かめた。さらに $k=180t$ の係数を検査すると、$-18900<k<56700$ の全域で右の区間が排除される。[180の倍数をまとめて検査する証明](deep-return-ja.md#指数180とその倍数をまとめて調べる)
+
+前回の両端は17を法とする一つの検査で落ちる。さらに二つの元の行を任意の順に組んだ中間語でも、右に渡れるなら $r$ の正味の個数は183,783,600の非零倍数になる。生成元 $x$ を途中に入れ、実際にこの語の族を出る例も検査した。[並べ替えに残る制約と共役を入れた経路](deep-return-ja.md#二つの行をどの順に組んでも残る制約)

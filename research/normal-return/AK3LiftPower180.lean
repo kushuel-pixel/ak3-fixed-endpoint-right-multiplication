@@ -5,8 +5,8 @@ namespace AK3.Lift.Power180
 open AK3.Lift.DeepReturn AK3.Lift.RowBlocks AK3.Lift.MiddleWord
 open Power54 (M)
 
-/-- For k = 180*t, each probe checks one residue of t. The stored step is
-the matrix of r^180 and its period-th power is scalar times the identity. -/
+/-- At a chosen stride, the stored step is the matrix of that power of r.
+The period-th power of the step is a scalar multiple of the identity. -/
 structure Probe where
   p : ℕ
   period : ℕ
@@ -94,15 +94,15 @@ private def probes : List Probe :=
   [mod43At1, mod29At2, mod83At4, mod41At5, mod151At1, mod101At2, mod149At3, mod101At4,
    mod107At1, mod107At2, mod97At1, mod131At1]
 
-private def Verified (c : Probe) : Prop :=
-  (((c.action r)^180 : (M c.p)ˣ) : M c.p) = c.step ∧
+def Probe.Verified (c : Probe) (stride : ℕ) : Prop :=
+  (((c.action r)^stride : (M c.p)ˣ) : M c.p) = c.step ∧
   (c.action f : M c.p) * c.step^c.residue = 1 ∧
   c.step^c.period = Matrix.scalar (Fin 2) c.scalar ∧
   (c.action r : M c.p).trace ≠ (c.action e : M c.p).trace
 
-private instance (c : Probe) : Decidable (Verified c) := by unfold Verified; infer_instance
+instance (c : Probe) (stride : ℕ) : Decidable (c.Verified stride) := by unfold Probe.Verified; infer_instance
 
-private theorem verified : ∀ c ∈ probes, Verified c := by
+private theorem verified : ∀ c ∈ probes, c.Verified 180 := by
   unfold probes
   simp only [List.forall_mem_cons,List.not_mem_nil,IsEmpty.forall_iff,implies_true,and_true]
   decide +kernel
@@ -118,10 +118,10 @@ theorem witness180 :
   rw [powerCandidate,map_mul,map_zpow]
   decide +kernel
 
-private theorem excludes {c : Probe} (ok : Verified c) {t : ℤ} (ht : t % c.period = c.residue) :
-    ¬ Matches (powerCandidate (180*t)) r e := by
+theorem Probe.excludes {c : Probe} {stride : ℕ} (ok : c.Verified stride) {t : ℤ} (ht : t % c.period = c.residue) :
+    ¬ Matches (powerCandidate (stride*t)) r e := by
   obtain ⟨step,base,period,traces⟩ := ok
-  let S := (c.action r)^180
+  let S := (c.action r)^stride
   have valS : (S : M c.p) = c.step := step
   have atResidue : c.action f * S^c.residue = 1 := by
     apply Units.ext
@@ -131,7 +131,7 @@ private theorem excludes {c : Probe} (ok : Verified c) {t : ℤ} (ht : t % c.per
     simpa only [Units.val_pow_eq_pow_val,valS] using! period
   have core := Power54.central_mul_zpow_at_residue
     (A := c.action f) (B := S) (atResidue ▸ (Subgroup.center (M c.p)ˣ).one_mem) atPeriod ht
-  have central : c.action (powerCandidate (180*t)) ∈ Subgroup.center (M c.p)ˣ := by
+  have central : c.action (powerCandidate (stride*t)) ∈ Subgroup.center (M c.p)ˣ := by
     rw [powerCandidate,map_mul,map_zpow,zpow_mul]
     exact core
   intro right
@@ -140,7 +140,7 @@ private theorem excludes {c : Probe} (ok : Verified c) {t : ℤ} (ht : t % c.per
 
 theorem at_one_eighty : Block r f (powerCandidate 180) ∧ ¬ Block (powerCandidate 180) r e := by
   refine ⟨(block_iff_matches ..).mpr (power_left _),fun h => ?_⟩
-  have atOne := excludes (verified mod43At1 (by simp [probes])) (t := 1) (by decide)
+  have atOne := Probe.excludes (verified mod43At1 (by simp [probes])) (t := 1) (by decide)
   exact atOne ((block_iff_matches ..).mp h)
 
 def passesFactor (t : ℤ) : Bool := probes.all fun c => decide (t % c.period ≠ (c.residue : ℤ))
@@ -149,7 +149,7 @@ private theorem passes_of_match {t : ℤ} (right : Matches (powerCandidate (180*
     passesFactor t = true := by
   apply List.all_eq_true.mpr
   intro c hc
-  exact decide_eq_true (fun h => excludes (verified c hc) h right)
+  exact decide_eq_true (fun h => Probe.excludes (verified c hc) h right)
 
 /-- Combine the old residues on k with the new conditions on the same multiplier t. -/
 theorem factor_iff (t : ℤ) :
