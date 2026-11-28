@@ -170,7 +170,27 @@ def affine_action(modulus, slope):
     return (1, 0), letters, multiply, invert
 
 
-def replay(depth, output, power, mixed):
+def five_point_action():
+    identity = tuple(range(5))
+
+    def multiply(a, b):
+        return tuple(a[i] for i in b)
+
+    def invert(a):
+        return tuple(a.index(i) for i in identity)
+
+    letters = {"x": (0, 2, 3, 4, 1), "y": (1, 2, 3, 4, 0)}
+    for c in "xy":
+        letters[c.upper()] = invert(letters[c])
+    return identity, letters, multiply, invert
+
+
+def conjugation_moves(word):
+    return [SECOND_CONJ[c] for c in reversed(word)]
+
+
+def replay(depth, output, power, mixed, feedback=False):
+    mixed = mixed or feedback
     src = SOURCE.read_text()
     words = dict(re.findall(r'def (\w+) : Word := literal "([xXyY]+)"', src))
     raw = re.search(r"def backwardMoves : List Move := \[([^\]]+)\]", src).group(1)
@@ -187,10 +207,21 @@ def replay(depth, output, power, mixed):
             g = reduce_word(inverse(k) * 14, reduce_word("x", k, "X") * 3)
         else:
             g = reduce_word((k if power > 0 else inverse(k)) * abs(power))
-        extra = [SECOND_CONJ[c] for c in reversed(g)]
+        extra = conjugation_moves(g)
         second = replay_prefix(f, second, extra)
         if second != reduce_word(g, e, k, inverse(g)):
             raise ValueError("Incorrect conjugation before the fixed suffix")
+    if feedback:
+        h = commutator(k, reduce_word("y", k, "Y"))
+        w = "YX"
+        wh = reduce_word(w, h)
+        repair = (conjugation_moves(inverse(w)) + [4] + conjugation_moves(inverse(h))
+                  + [5] + conjugation_moves(wh))
+        actual = replay_prefix(f, second, repair)
+        if actual != reduce_word(second, w, f, inverse(w), wh, inverse(f), inverse(wh)):
+            raise ValueError("Incorrect two-multiplication repair")
+        second = actual
+        extra.extend(repair)
     free_exit_miss = second != e
     # The fixed suffix itself can be replayed in the free group from Q.
     literal_letters = {c: c for c in "xXyY"}
@@ -206,6 +237,8 @@ def replay(depth, output, power, mixed):
         ("dihedral_order_14", *affine_action(7, -1)),
         ("affine_mod_5", *affine_action(5, 2)),
         ("dihedral_order_10", *affine_action(5, -1)),
+        ("five_point_probe", *five_point_action()),
+        ("affine_mod_11", *affine_action(11, 9)),
     ]:
         actual = run_images(tuple(image(w, identity, letters, mul) for w in (f, second)),
                             suffix, letters, mul, inv)
@@ -215,6 +248,8 @@ def replay(depth, output, power, mixed):
                 "affine_mod_5": power % 5 == 2, "dihedral_order_10": power % 5 == 3}
     if mixed:
         expected = dict.fromkeys(expected, True)
+    expected["five_point_probe"] = feedback
+    expected["affine_mod_11"] = not mixed and power % 11 == 8
     if depth >= 3:
         expected["magnus_degree_3"] = True
     for name, value in expected.items():
@@ -222,9 +257,10 @@ def replay(depth, output, power, mixed):
             raise ValueError(f"Unexpected endpoint agreement for {name}")
     if output is not None:
         output.write_text(json.dumps(prefix + extra + suffix, separators=(",", ":")) + "\n")
-    print(json.dumps({"depth": depth, "correction": "mixed" if mixed else power, "prefix_moves": len(prefix), "correction_moves": len(extra),
+    correction = "feedback" if feedback else ("mixed" if mixed else power)
+    print(json.dumps({"depth": depth, "correction": correction, "prefix_moves": len(prefix), "correction_moves": len(extra),
                       "suffix_moves": len(suffix),
-                      "right_multiplications": sum(2 <= m <= 5 for m in prefix + suffix),
+                      "right_multiplications": sum(2 <= m <= 5 for m in prefix + extra + suffix),
                       "total_moves": len(prefix) + len(extra) + len(suffix), "depth_word_length": len(k),
                       "exact_prefix_replay": True, "free_exit_miss": free_exit_miss, "endpoint_agreement": results}))
 
@@ -235,8 +271,10 @@ if __name__ == "__main__":
     parser.add_argument("--moves-json", type=Path, help="write the full chronological move list")
     correction = parser.add_mutually_exclusive_group()
     correction.add_argument("--mixed", action="store_true", help="use the two-factor correction")
+    correction.add_argument("--feedback", action="store_true",
+                            help="follow the mixed conjugation with the two-multiplication repair")
     correction.add_argument("--power", type=int, default=0, help="conjugate the second row by k to this power before the suffix")
     args = parser.parse_args()
     if args.depth < 0:
         parser.error("--depth must be nonnegative")
-    replay(args.depth, args.moves_json, args.power, args.mixed)
+    replay(args.depth, args.moves_json, args.power, args.mixed, args.feedback)

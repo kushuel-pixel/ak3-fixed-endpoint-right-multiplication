@@ -11,7 +11,7 @@ set_option maxRecDepth 12000
 def ten : F →* DihedralGroup 5 := FreeGroup.lift
   (fun i => if i=0 then DihedralGroup.sr 0 else DihedralGroup.r 1)
 
-private theorem ten_depthWord (n : ℕ) :
+theorem ten_depthWord (n : ℕ) :
     ten (depthWord n) = DihedralGroup.r 2 ∨ ten (depthWord n) = DihedralGroup.r 3 := by
   induction n with
   | zero => left; decide +kernel
@@ -94,18 +94,12 @@ private theorem eval_mixed {G : Type*} [Group G] (φ : F →* G) (n : ℕ)
 
 def threeTests := (seven.prod five).prod ten
 
-/-- Escape from the power-only obstruction, at every chosen depth, on a single
-official move list. The common quotient and all class-n nilpotent tests factor
-through π n by the preceding module. -/
-theorem mixed_endpoint (n : ℕ) :
-    ∃ ms : List Move, project ((π n).prod threeTests) (evalState (wordRun ms Endpoints.start)) =
-      project ((π n).prod threeTests) (evalState inputPair) := by
+/-- Exact second-row image of the mixed correction immediately before the 62-move suffix. -/
+theorem mixed_exit_image (n : ℕ) :
+    ((π n).prod threeTests) (mixed n * (e * depthWord n) * (mixed n)⁻¹) =
+    ((π n).prod threeTests) e := by
   let k := depthWord n
   let g := mixed n
-  obtain ⟨pre,hpre⟩ := finite_depth_exit n
-  obtain ⟨fix,hfix⟩ := Class31Map.conj_second g f (e*k)
-  have here : evalState (wordRun (pre ++ fix) Endpoints.start) = (f,g*(e*k)*g⁻¹) := by
-    rw [raw_append,eval_wordRun,hpre]; exact hfix
   have hz : π n k = 1 := (QuotientGroup.eq_one_iff _).mpr (depthWord_mem n)
   have hg : π n g = 1 := by simp [g,eval_mixed _ n 1 hz]
   have atDepth : π n (g*(e*k)*g⁻¹) = π n e := by simp [hg,hz]
@@ -118,11 +112,25 @@ theorem mixed_endpoint (n : ℕ) :
   have ht : ten (g*(e*k)*g⁻¹) = ten e := by
     rcases ten_depthWord n with h|h <;>
       simp only [map_mul,map_inv,g,k,eval_mixed _ _ _ h,h] <;> decide +kernel
+  exact Prod.ext atDepth (Prod.ext (Prod.ext hs hf) ht)
+
+/-- Escape from the power-only obstruction, at every chosen depth, on a single
+official move list. The common quotient and all class-n nilpotent tests factor
+through π n by the preceding module. -/
+theorem mixed_endpoint (n : ℕ) :
+    ∃ ms : List Move, project ((π n).prod threeTests) (evalState (wordRun ms Endpoints.start)) =
+      project ((π n).prod threeTests) (evalState inputPair) := by
+  let k := depthWord n
+  let g := mixed n
+  obtain ⟨pre,hpre⟩ := finite_depth_exit n
+  obtain ⟨fix,hfix⟩ := Class31Map.conj_second g f (e*k)
+  have here : evalState (wordRun (pre ++ fix) Endpoints.start) = (f,g*(e*k)*g⁻¹) := by
+    rw [raw_append,eval_wordRun,hpre]; exact hfix
   let φ := (π n).prod threeTests
   have near : project φ (evalState (wordRun (pre ++ fix) Endpoints.start)) =
       project φ (evalState targetPair) := by
     rw [here]
-    exact Prod.ext rfl (Prod.ext atDepth (Prod.ext (Prod.ext hs hf) ht))
+    exact Prod.ext rfl (mixed_exit_image n)
   refine ⟨(pre ++ fix) ++ backwardMoves, ?_⟩
   rw [raw_append,project_wordRun,near,← project_wordRun,backward_exact]
 

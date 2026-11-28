@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -53,6 +53,8 @@ lake env bash -ec '
 
 今回の検査では元のソースのうち `EndpointProjection` と `AK3SSevenReplayAll` が
 取り込むモジュールをビルドした。上の手順では既存の検証スクリプトで依存物を用意する。
+第二語のズレが3手目で第一語に現れる仕組みと、補正を入れる場所による手数の下限を検査した。[62手の前後の比較](deep-return-ja.md#第二語のズレが第一語へ移るまで)
+
 最後のモジュールは監査対象の宣言名と推移的公理を出力し、
 `propext`、`Classical.choice`、`Quot.sound` 以外があれば失敗する。
 
