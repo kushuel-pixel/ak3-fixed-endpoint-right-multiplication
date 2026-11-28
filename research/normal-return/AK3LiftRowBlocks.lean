@@ -209,17 +209,21 @@ theorem fixed_endpoint_of_three_blocks
   exact fixed_endpoint_iff_chain.mpr
     (((Relation.ReflTransGen.single (Change.first left)).tail (Change.second middle)).tail (Change.first right))
 
+/-- Conjugacy in the quotient persists in any image killing the fixed word. -/
+theorem conj_in_image {G : Type*} [Group G] (φ : F →* G) {v u w : F}
+    (hv : φ v = 1) (h : IsConj (rowProjection v u) (rowProjection v w)) :
+    IsConj (φ u) (φ w) := by
+  let lift := QuotientGroup.lift (rowNormal v) φ
+    (Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr hv))
+  have comp (t : F) : lift (rowProjection v t) = φ t := rfl
+  simpa only [comp] using lift.map_isConj h
+
 /-- Any action killing the fixed word sees the same signed conjugacy class
 at the ends of a block. -/
 theorem matches_in_image {G : Type*} [Group G] (φ : F →* G) {v u w : F}
     (hv : φ v = 1) (h : Matches v u w) : ∃ neg : Bool, IsConj (φ (Class31Entry.flip u neg)) (φ w) := by
-  have le : rowNormal v ≤ φ.ker :=
-    Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr hv)
-  let lift := QuotientGroup.lift (rowNormal v) φ le
   obtain ⟨neg,h⟩ := h
-  obtain ⟨z,hz⟩ := isConj_iff.mp h
-  have comp (t : F) : lift (rowProjection v t) = φ t := rfl
-  exact ⟨neg,isConj_iff.mpr ⟨lift z,by simpa only [map_mul,map_inv,comp] using congrArg lift hz⟩⟩
+  exact ⟨neg,conj_in_image φ hv h⟩
 
 open FirstExcursion in
 theorem middle_word_detected {u : F} (h : Matches u r e) :
@@ -238,7 +242,7 @@ open Lean in
 run_cmd do
   for n in [``block_iff_matches,``block_to_moves,``reach_iff_chain,``fixed_endpoint_iff_chain,
       ``matches_of_signed_conj,``three_blocks_iff,``fixed_endpoint_of_three_blocks,
-      ``matches_in_image,``middle_word_detected] do
+      ``conj_in_image,``matches_in_image,``middle_word_detected] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => [``propext,``Classical.choice,``Quot.sound].contains a) do
       throwError m!"unexpected axioms for {n}: {axs}"

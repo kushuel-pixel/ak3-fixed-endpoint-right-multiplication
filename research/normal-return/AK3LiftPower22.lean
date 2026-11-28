@@ -17,7 +17,7 @@ theorem images : probe f = (probe r)⁻¹ ∧ (probe r)^7 = 1 ∧
     (∀ i : Fin 14, probe r i ≠ i) ∧
     (∀ i : Fin 14, probe e i = i ↔ i = 1 ∨ i = 13) := by decide +kernel
 
-private theorem nonconjugate_of_fixed {α : Type*} {a b : Equiv.Perm α} {p : α}
+theorem nonconjugate_of_fixed {α : Type*} {a b : Equiv.Perm α} {p : α}
     (none : ∀ i, a i ≠ i) (fixed : b p = p) : ¬ IsConj a b := by
   rintro ⟨g,h⟩
   let c : Equiv.Perm α := g.val
@@ -36,14 +36,8 @@ theorem kills_candidate {k : ℤ} (hk : k % 7 = 1) : probe (powerCandidate k) = 
 
 /-- The right-hand quotient itself has two different conjugacy classes. -/
 theorem quotient_not_conjugate {k : ℤ} (hk : k % 7 = 1) :
-    ¬ IsConj (rowProjection (powerCandidate k) r) (rowProjection (powerCandidate k) e) := by
-  let lift := QuotientGroup.lift (rowNormal (powerCandidate k)) probe
-    (Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr (kills_candidate hk)))
-  have comp (w : F) : lift (rowProjection (powerCandidate k) w) = probe w := rfl
-  intro h
-  have mapped := lift.map_isConj h
-  rw [comp,comp] at mapped
-  exact separate mapped
+    ¬ IsConj (rowProjection (powerCandidate k) r) (rowProjection (powerCandidate k) e) :=
+  fun h => separate (conj_in_image probe (kills_candidate hk) h)
 
 theorem right_excluded {k : ℤ} (hk : k % 7 = 1) : ¬ Matches (powerCandidate k) r e :=
   fun h => quotient_not_conjugate hk ((right_iff_conj (power_left k)).mp h)
