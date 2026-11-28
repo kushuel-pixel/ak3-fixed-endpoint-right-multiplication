@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -58,6 +58,8 @@ lake env bash -ec '
 さらに、第一語を単位元に写す有限群すべてで同時に出口へ着く手列と、そのズレを拾う別の11点作用を検査した。[二つの11点検査の比較](deep-return-ja.md#どの有限検査が補正後のズレを見分けられるか)
 
 第一語が動く11点検査まで同じ手列で通す補正を構成した。整数直線・正多角形・5点の倍率3の作用を同時に合わせた後にも、別の5点作用に周期の差が残る。[新しい経路と追加の右乗法の下限](deep-return-ja.md#第一語が動く11点検査も同じ手列で通る)
+
+7手目で曲がると、以前の全検査を保ちながら短い出口まで第二語の周期2を一手ごとに維持できる。[早い分岐の証明と具体列](deep-return-ja.md#周期5を生む前に分岐する)
 
 最後のモジュールは監査対象の宣言名と推移的公理を出力し、
 `propext`、`Classical.choice`、`Quot.sound` 以外があれば失敗する。

@@ -371,7 +371,7 @@ theorem period_orders (n : ℕ) (a : F) :
   · rcases period_depth n with h|h <;> rw [h] <;> apply orderOf_eq_prime <;> decide +kernel
   · apply orderOf_eq_prime <;> decide +kernel
 
-private theorem joint_conjugator (n : ℕ) :
+theorem joint_conjugator (n : ℕ) :
     ∃ a : F, jointWord n = a*(near n*addition n)*a⁻¹ := by
   refine ⟨secondCorrection n*correction n*bridge n,?_⟩
   unfold jointWord corrected exitWord
@@ -409,6 +409,22 @@ theorem joint_free_miss (n : ℕ) (pre : List Move)
   obtain ⟨p,q⟩ := period_orders n a
   rw [eq,q] at p
   contradiction
+
+/-- Coordinates of the depth error used to compare subsequent branches. -/
+theorem depth_period_choices (n : ℕ) : periodTest (depthWord n) = periodTest liftY ∨
+    periodTest (depthWord n) = (periodTest liftY)⁻¹ := by
+  rw [show periodTest liftY = seed by decide +kernel]; exact period_depth n
+
+theorem polygon_depth_commutes (m n : ℕ) : Commute (polygon m (depthWord n)) (polygon m f) := by
+  have h : Commute (line (depthWord n)) (line f) := by
+    rw [line_depth,show line f = .r (-7) by decide +kernel]
+    change DihedralGroup.r _ = DihedralGroup.r _
+    exact congrArg DihedralGroup.r (add_comm _ _)
+  rw [← reduce_line]; exact h.map (reduceIndex m)
+
+theorem triple_depth_commutes (n : ℕ) : Commute (fiveTriple (depthWord n)) (fiveTriple f) := by
+  obtain ⟨i,_,h⟩ := triple_depth n
+  rw [h]; exact (by decide +kernel : ∀ j, translate j * fiveTriple f = fiveTriple f * translate j) i
 
 open Lean in
 run_cmd do
