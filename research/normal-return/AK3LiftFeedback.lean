@@ -49,18 +49,18 @@ private theorem degree_inv (χ : F →* Multiplicative ℤ) (a : F) :
 
 /-- Before the first counted move the watched exponent is zero and the other
 is a unit. After exactly one counted move the watched exponent is nonzero. -/
-private def guard (right : Bool) (χ : F →* Multiplicative ℤ) (d : ℕ) (p : GroupState) : ℕ → Prop
+private def guard (ψ : F →* P) (right : Bool) (χ : F →* Multiplicative ℤ) (d : ℕ) (p : GroupState) : ℕ → Prop
   | 0 => (degree χ (phase (!right) p) = 1 ∨ degree χ (phase (!right) p) = -1) ∧
-         degree χ (phase right p) = 0 ∧ (probe (phase right p))^d = 1
+         degree χ (phase right p) = 0 ∧ (ψ (phase right p))^d = 1
   | 1 => degree χ (phase right p) ≠ 0
   | _ => True
 
 private theorem inverse_conj_pow (u v : P) (d : ℕ) : (u⁻¹*v*u)^d = u⁻¹*v^d*u := by
   simpa only [inv_inv] using (conj_pow (a := u⁻¹) (b := v) (i := d))
 
-private theorem guard_step (right : Bool) (χ : F →* Multiplicative ℤ) (d : ℕ)
-    (p : GroupState) (m : Move) (i : ℕ) (hi : guard right χ d p i) :
-    guard right χ d (groupStep m p) (i + inc right m) := by
+private theorem guard_step (ψ : F →* P) (right : Bool) (χ : F →* Multiplicative ℤ) (d : ℕ)
+    (p : GroupState) (m : Move) (i : ℕ) (hi : guard ψ right χ d p i) :
+    guard ψ right χ d (groupStep m p) (i + inc right m) := by
   obtain ⟨a,b⟩ := p
   rcases i with _|(_|i)
   · cases right <;> cases m <;>
@@ -71,28 +71,37 @@ private theorem guard_step (right : Bool) (χ : F →* Multiplicative ℤ) (d : 
         Verify.X,Verify.Y,add_assoc]
   · cases right <;> cases m <;> trivial
 
-private theorem guard_run (right : Bool) (χ : F →* Multiplicative ℤ) (d : ℕ)
-    (ms : List Move) (p : GroupState) (i : ℕ) (hi : guard right χ d p i) :
-    guard right χ d (groupRun ms p) (i + count right ms) := by
+private theorem guard_run (ψ : F →* P) (right : Bool) (χ : F →* Multiplicative ℤ) (d : ℕ)
+    (ms : List Move) (p : GroupState) (i : ℕ) (hi : guard ψ right χ d p i) :
+    guard ψ right χ d (groupRun ms p) (i + count right ms) := by
   induction ms generalizing p i with
   | nil => cases right <;> simpa [count,aCount,bCount,groupRun] using hi
   | cons m ms ih =>
-    have h := ih _ _ (guard_step right χ d p m i hi)
+    have h := ih _ _ (guard_step ψ right χ d p m i hi)
     cases right <;> simpa only [count,inc,Bool.false_eq_true,↓reduceIte,groupRun,
       aCount,bCount,Nat.add_assoc] using h
 
-private theorem needs_two (right : Bool) (χ : F →* Multiplicative ℤ) (d : ℕ)
-    (ms : List Move) (p : GroupState) (hi : guard right χ d p 0)
+private theorem needs_two (ψ : F →* P) (right : Bool) (χ : F →* Multiplicative ℤ) (d : ℕ)
+    (ms : List Move) (p : GroupState) (hi : guard ψ right χ d p 0)
     (hz : degree χ (phase right (groupRun ms p)) = 0)
-    (hp : (probe (phase right (groupRun ms p)))^d ≠ 1) :
+    (hp : (ψ (phase right (groupRun ms p)))^d ≠ 1) :
     2 ≤ count right ms := by
-  have h := guard_run right χ d ms p 0 hi
+  have h := guard_run ψ right χ d ms p 0 hi
   simp only [Nat.zero_add] at h
   by_contra! small
   have hc : count right ms = 0 ∨ count right ms = 1 := by omega
   rcases hc with h₀|h₁
   · rw [h₀] at h; exact hp h.2.2
   · rw [h₁] at h; exact h hz
+
+/-- A second-row period incompatible with the target, plus the exponent
+return to zero, forces two writes into that row. -/
+theorem two_second_writes (ψ : F →* P) (d : ℕ) (ms : List Move) (p : GroupState)
+    (first : (yExp p.1).toAdd = 1 ∨ (yExp p.1).toAdd = -1)
+    (zero : (yExp p.2).toAdd = 0) (period : (ψ p.2)^d = 1)
+    (ends_zero : (yExp (groupRun ms p).2).toAdd = 0)
+    (ends_period : (ψ (groupRun ms p).2)^d ≠ 1) : 2 ≤ bCount ms :=
+  needs_two ψ true yExp d ms p ⟨first,zero,period⟩ ends_zero ends_period
 
 private theorem depth_y (n : ℕ) : yExp (depthWord n) = 1 := by
   have hr : yExp r = 1 := by change ey r = 0; exact ey_r
@@ -108,7 +117,7 @@ all 14 moves, including changes to the first row, are allowed during it. -/
 theorem exit_repair_needs_two (n : ℕ) (g : F) (ms : List Move)
     (hy : yExp (groupRun ms (before n g)).2 = yExp e)
     (hp : probe (groupRun ms (before n g)).2 = probe e) : 2 ≤ bCount ms := by
-  apply needs_two true yExp 4 ms (before n g)
+  apply needs_two probe true yExp 4 ms (before n g)
   · refine ⟨Or.inr ey_f, ?_, ?_⟩
     · change (yExp (g*(e*depthWord n)*g⁻¹)).toAdd = 0
       simp [e_y,depth_y]
@@ -125,7 +134,7 @@ theorem exit_repair_needs_two (n : ℕ) (g : F) (ms : List Move)
 theorem start_to_exit_needs_two (ms : List Move)
     (hit : wordRun ms Endpoints.start = targetPair) : 2 ≤ bCount ms := by
   have eq := (eval_wordRun ms Endpoints.start).symm.trans (congrArg evalState hit)
-  apply needs_two true yExp 4 ms (evalState Endpoints.start)
+  apply needs_two probe true yExp 4 ms (evalState Endpoints.start)
   · exact ⟨Or.inr ey_f,ey_r,by decide +kernel⟩
   · rw [eq]; change (yExp e).toAdd = 0; rw [e_y]; rfl
   · rw [eq]; change (probe e)^4 ≠ 1; decide +kernel
@@ -153,6 +162,12 @@ private theorem old_hidden (n : ℕ) : old n (hidden n) = 1 := by
 
 /-- Product of a conjugate of f and a conjugate of f inverse. -/
 def addition (n : ℕ) := w*f*w⁻¹ * ((w*hidden n)*f⁻¹*(w*hidden n)⁻¹)
+
+theorem repaired_exit_y (n : ℕ) : yExp (near n * addition n) = 1 := by
+  apply Multiplicative.toAdd.injective
+  simp only [near,addition,map_mul,map_inv,depth_y,e_y,toAdd_mul,
+    toAdd_inv,toAdd_one]
+  abel
 
 private def firstExit : P := Equiv.swap 1 4 * Equiv.swap 4 2
 private def secondExit : P := firstExit * Equiv.swap 2 3
@@ -290,7 +305,7 @@ set_option maxHeartbeats 1200000 in
 uses at least two multiplications into the first row. -/
 theorem postponed_repair_needs_two (n : ℕ) (ms : List Move)
     (hit : groupRun ms (afterSuffix n) = evalState inputPair) : 2 ≤ aCount ms := by
-  apply needs_two false xExp 2 ms (afterSuffix n)
+  apply needs_two probe false xExp 2 ms (afterSuffix n)
   · have h := after_degrees n
     refine ⟨Or.inl ?_, ?_, ?_⟩
     · exact (congrArg (fun p => Multiplicative.toAdd p.2) h).trans ex_b

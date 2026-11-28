@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -56,6 +56,8 @@ lake env bash -ec '
 第二語のズレが3手目で第一語に現れる仕組みと、補正を入れる場所による手数の下限を検査した。[62手の前後の比較](deep-return-ja.md#第二語のズレが第一語へ移るまで)
 
 さらに、第一語を単位元に写す有限群すべてで同時に出口へ着く手列と、そのズレを拾う別の11点作用を検査した。[二つの11点検査の比較](deep-return-ja.md#どの有限検査が補正後のズレを見分けられるか)
+
+第一語が動く11点検査まで同じ手列で通す補正を構成した。整数直線・正多角形・5点の倍率3の作用を同時に合わせた後にも、別の5点作用に周期の差が残る。[新しい経路と追加の右乗法の下限](deep-return-ja.md#第一語が動く11点検査も同じ手列で通る)
 
 最後のモジュールは監査対象の宣言名と推移的公理を出力し、
 `propext`、`Classical.choice`、`Quot.sound` 以外があれば失敗する。

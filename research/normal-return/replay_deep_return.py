@@ -170,7 +170,7 @@ def affine_action(modulus, slope):
     return (1, 0), letters, multiply, invert
 
 
-def five_point_action():
+def five_point_action(x=(0, 2, 3, 4, 1), y=(1, 2, 3, 4, 0)):
     identity = tuple(range(5))
 
     def multiply(a, b):
@@ -179,7 +179,7 @@ def five_point_action():
     def invert(a):
         return tuple(a.index(i) for i in identity)
 
-    letters = {"x": (0, 2, 3, 4, 1), "y": (1, 2, 3, 4, 0)}
+    letters = {"x": x, "y": y}
     for c in "xy":
         letters[c.upper()] = invert(letters[c])
     return identity, letters, multiply, invert
@@ -189,7 +189,9 @@ def conjugation_moves(word):
     return [SECOND_CONJ[c] for c in reversed(word)]
 
 
-def replay(depth, output, power, mixed, feedback=False):
+def replay(depth, output, power, mixed, feedback=False, polygon=False, joint=False):
+    polygon = polygon or joint
+    feedback = feedback or polygon
     mixed = mixed or feedback
     src = SOURCE.read_text()
     words = dict(re.findall(r'def (\w+) : Word := literal "([xXyY]+)"', src))
@@ -222,6 +224,26 @@ def replay(depth, output, power, mixed, feedback=False):
             raise ValueError("Incorrect two-multiplication repair")
         second = actual
         extra.extend(repair)
+    if polygon:
+        adjuster = commutator(r, f)
+        for _ in range(depth):
+            adjuster = commutator(r, adjuster)
+        bridge = commutator(reduce_word(k * 35), "x")
+        correction = reduce_word(adjuster * (180 * 3**depth))
+        frames = [bridge, correction]
+        if joint:
+            reverse_adjuster = commutator(r, f)
+            for _ in range(depth):
+                reverse_adjuster = inverse(commutator(r, reverse_adjuster))
+            square = reduce_word(f, "x", f, "x")
+            frames.append(reduce_word(commutator(reverse_adjuster, square) * 3))
+        for frame in frames:
+            moves = conjugation_moves(frame)
+            actual = replay_prefix(f, second, moves)
+            if actual != reduce_word(frame, second, inverse(frame)):
+                raise ValueError("Incorrect conjugation in the polygon route")
+            second = actual
+            extra.extend(moves)
     free_exit_miss = second != e
     # The fixed suffix itself can be replayed in the free group from Q.
     literal_letters = {c: c for c in "xXyY"}
@@ -239,6 +261,9 @@ def replay(depth, output, power, mixed, feedback=False):
         ("dihedral_order_10", *affine_action(5, -1)),
         ("five_point_probe", *five_point_action()),
         ("affine_mod_11", *affine_action(11, 9)),
+        ("reflection_mod_11", *affine_action(11, -1)),
+        ("triple_mod_5", *affine_action(5, 3)),
+        ("five_point_period", *five_point_action((0, 2, 1, 4, 3), (1, 3, 4, 2, 0))),
     ]:
         actual = run_images(tuple(image(w, identity, letters, mul) for w in (f, second)),
                             suffix, letters, mul, inv)
@@ -249,7 +274,12 @@ def replay(depth, output, power, mixed, feedback=False):
     if mixed:
         expected = dict.fromkeys(expected, True)
     expected["five_point_probe"] = feedback
-    expected["affine_mod_11"] = not mixed and power % 11 == 8
+    expected["affine_mod_11"] = polygon or (not mixed and power % 11 == 8)
+    if polygon:
+        expected["reflection_mod_11"] = True
+        expected["triple_mod_5"] = joint
+    if feedback:
+        expected["five_point_period"] = False
     if depth >= 3:
         expected["magnus_degree_3"] = True
     for name, value in expected.items():
@@ -257,7 +287,14 @@ def replay(depth, output, power, mixed, feedback=False):
             raise ValueError(f"Unexpected endpoint agreement for {name}")
     if output is not None:
         output.write_text(json.dumps(prefix + extra + suffix, separators=(",", ":")) + "\n")
-    correction = "feedback" if feedback else ("mixed" if mixed else power)
+    if joint:
+        correction = "joint"
+    elif polygon:
+        correction = "polygon"
+    elif feedback:
+        correction = "feedback"
+    else:
+        correction = "mixed" if mixed else power
     print(json.dumps({"depth": depth, "correction": correction, "prefix_moves": len(prefix), "correction_moves": len(extra),
                       "suffix_moves": len(suffix),
                       "right_multiplications": sum(2 <= m <= 5 for m in prefix + extra + suffix),
@@ -273,8 +310,12 @@ if __name__ == "__main__":
     correction.add_argument("--mixed", action="store_true", help="use the two-factor correction")
     correction.add_argument("--feedback", action="store_true",
                             help="follow the mixed conjugation with the two-multiplication repair")
+    correction.add_argument("--polygon", action="store_true",
+                            help="include both the finite crossing and the integer-line correction")
+    correction.add_argument("--joint", action="store_true",
+                            help="also correct the multiplication-by-three action on five points")
     correction.add_argument("--power", type=int, default=0, help="conjugate the second row by k to this power before the suffix")
     args = parser.parse_args()
     if args.depth < 0:
         parser.error("--depth must be nonnegative")
-    replay(args.depth, args.moves_json, args.power, args.mixed, args.feedback)
+    replay(args.depth, args.moves_json, args.power, args.mixed, args.feedback, args.polygon, args.joint)
