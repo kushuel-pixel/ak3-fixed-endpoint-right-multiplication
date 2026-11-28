@@ -29,6 +29,8 @@ $((0,-1,-3),(1,0,-5))$、目標の像は $((0,-1,-3),(1,0,-4))$。
 `m13` が第二語の中心座標だけを1増やす。逆列でそれぞれ1減らせる。
 この補正中、共通商の語対は各手で一定。自由群そのものでの固定端点到達は未決。
 
+続報では、任意の有限段での同時到達と、一つのべきで補正する手列全体の排除を検査した。[証明・深さ3の数値例・手列の生成](deep-return-ja.md)
+
 ## ソースと再検査
 
 一般補題は `AK3NormalReturn.lean`、公式手列への変換・誤差の更新式は `AK3Lift.lean`、
@@ -43,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
