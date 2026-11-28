@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -62,6 +62,8 @@ lake env bash -ec '
 7手目で曲がると、以前の全検査を保ちながら短い出口まで第二語の周期2を一手ごとに維持できる。[早い分岐の証明と具体列](deep-return-ja.md#周期5を生む前に分岐する)
 
 8手目で第一語を動かし、9手目で第二語に固定点を作れる。短い出口へ着くには、その第一語が途中で $f$ の正規閉包を出ている間に第二語へ右乗法する必要がある。[8手目の分岐と二通りの戻し方](deep-return-ja.md#第一語を動かす8手目とその第一語を使う9手目)
+
+27手で二つの5点作用の両行と指数和が同時に一致する。第一語には平行移動が残り、短い出口へ戻るすべての続きで、共通固定点を初めて作る共役の前後に第一語への右乗法が必要になる。[具体列と復帰の条件](deep-return-ja.md#27手目の第一語と二語の共通固定点)
 
 最後のモジュールは監査対象の宣言名と推移的公理を出力し、
 `propext`、`Classical.choice`、`Quot.sound` 以外があれば失敗する。

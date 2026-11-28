@@ -83,14 +83,14 @@ theorem e_has_fixed : HasFixed (action e) := by
   simp only [map_mul,map_inv,map_pow,at_x,at_y]
   decide +kernel
 
-private theorem fixed_inv (v : Equiv.Perm Point) : HasFixed v⁻¹ ↔ HasFixed v := by
+theorem fixed_inv (v : Equiv.Perm Point) : HasFixed v⁻¹ ↔ HasFixed v := by
   constructor
   · rintro ⟨p,h⟩
     exact ⟨p, (congrArg v h).symm.trans (v.apply_symm_apply p)⟩
   · rintro ⟨p,h⟩
     exact ⟨p, (congrArg v.symm h).symm.trans (v.symm_apply_apply p)⟩
 
-private theorem fixed_conj (g v : Equiv.Perm Point) : HasFixed (g*v*g⁻¹) ↔ HasFixed v := by
+theorem fixed_conj (g v : Equiv.Perm Point) : HasFixed (g*v*g⁻¹) ↔ HasFixed v := by
   constructor
   · rintro ⟨p,h⟩
     exact ⟨g.symm p,g.injective (h.trans (g.apply_symm_apply p).symm)⟩
@@ -99,13 +99,13 @@ private theorem fixed_conj (g v : Equiv.Perm Point) : HasFixed (g*v*g⁻¹) ↔ 
     change g (v (g.symm (g p))) = g p
     rw [g.symm_apply_apply,h]
 
-private theorem fixed_rev_conj (g v : Equiv.Perm Point) : HasFixed (g⁻¹*v*g) ↔ HasFixed v := by
+theorem fixed_rev_conj (g v : Equiv.Perm Point) : HasFixed (g⁻¹*v*g) ↔ HasFixed v := by
   simpa only [inv_inv] using fixed_conj g⁻¹ v
 
 private def seen (s : GroupState) := HasFixed (action s.2)
 
 /-- Locate the first change from false to true for a property of states. -/
-private theorem first_gain (P : GroupState → Prop) (ms : List Move) (s : GroupState)
+theorem first_gain (P : GroupState → Prop) (ms : List Move) (s : GroupState)
     (before : ¬P s) (after : P (groupRun ms s)) :
     ∃ l m r, ms = l ++ m :: r ∧ (∀ i, ¬P (groupRun (l.take i) s)) ∧
       P (groupStep m (groupRun l s)) := by
@@ -130,7 +130,7 @@ private theorem gain_step (m : Move) (s : GroupState) (before : ¬seen s)
 
 /-- A sequence without a first-row multiplication preserves whether the first
 word acts as the identity, even when the word itself is inverted or conjugated. -/
-private theorem first_unchanged (ms : List Move) (s : GroupState) (hz : aCount ms = 0) :
+theorem first_unchanged (ms : List Move) (s : GroupState) (hz : aCount ms = 0) :
     action (groupRun ms s).1 = 1 ↔ action s.1 = 1 := by
   induction ms generalizing s with
   | nil => rfl
