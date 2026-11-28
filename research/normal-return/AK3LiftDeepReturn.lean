@@ -36,7 +36,7 @@ private abbrev x := q X
 private abbrev y := q Y
 
 theorem f_form : f = (X⁻¹ * Y^3 * X) * (Y^4)⁻¹ := by decide +kernel
-private theorem r_form : r = X^2 * (Y^5)⁻¹ * X⁻¹ * Y^5 := by decide +kernel
+theorem r_form : r = X^2 * (Y^5)⁻¹ * X⁻¹ * Y^5 := by decide +kernel
 theorem e_form : e = X^2 * Y⁻¹ * X⁻¹ * Y := by decide +kernel
 
 private theorem relation : x⁻¹ * y^3 * x = y^4 := by
