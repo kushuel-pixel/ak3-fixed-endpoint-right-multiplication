@@ -133,13 +133,22 @@ private def cuts (br : Branch) (first neg : Bool) : List ℕ :=
 
 def stableLength : Branch → ℕ | .plus => 29 | .minus => 31
 
+/-- A cyclically reduced spelling of the selected signed row at move 28. -/
+def spelling (br : Branch) (first neg : Bool) :=
+  reduceAt (startSpell (raw br first neg)) (cuts br first neg)
+
+theorem spelling_certificate (br : Branch) (first neg : Bool) :
+    cyclicOK (spelling br first neg) = true ∧
+    (spelling br first neg).length = (if first then stableLength br else 13) ∧
+    IsConj (fPi (signed neg (row first (state (at28 br))))) (eval (spelling br first neg)) := by
+  refine ⟨?_,?_,(start_sound ..).trans (reduce_sound ..)⟩ <;>
+    cases br <;> cases first <;> cases neg <;> decide +kernel
+
 theorem certified_lengths (br : Branch) (first neg : Bool) :
     ∃ s : List Segment, cyclicOK s = true ∧
       s.length = (if first then stableLength br else 13) ∧
       IsConj (fPi (signed neg (row first (state (at28 br))))) (eval s) := by
-  let s := startSpell (raw br first neg)
-  refine ⟨reduceAt s (cuts br first neg),?_,?_,(start_sound ..).trans (reduce_sound ..)⟩ <;>
-    cases br <;> cases first <;> cases neg <;> decide +kernel
+  exact ⟨spelling br first neg,spelling_certificate br first neg⟩
 
 /-- The two rows at step 28 are never conjugate, for either orientation of
 either row, in the quotient where a successful first-row return must vanish. -/

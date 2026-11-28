@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -66,6 +66,8 @@ lake env bash -ec '
 27手で二つの5点作用の両行と指数和が同時に一致する。第一語には平行移動が残り、短い出口へ戻るすべての続きで、共通固定点を初めて作る共役の前後に第一語への右乗法が必要になる。[具体列と復帰の条件](deep-return-ja.md#27手目の第一語と二語の共通固定点)
 
 28手目の両枝で共通固定点を作り、すべての座標を戻すと、座標2で第一語に色交換が残る。商群の循環簡約長から、どちらの28手目からも第一語の復帰に追加の右乗法が少なくとも3回必要になる。[44手と45手の具体列と長さによる排除](deep-return-ja.md#28手目の二枝で共通固定点を作る)
+
+28手目の両枝について、3回で第一語が戻ると仮定すると、4本の境界語の間に平面的な配置が必要になる。循環簡約語の符号はどの配置とも合わず、復帰の最少回数は4か5に絞られる。[証明・形式化の範囲・配置検査の再実行](deep-return-ja.md#追加の右乗法3回では戻れない)
 
 最後のモジュールは監査対象の宣言名と推移的公理を出力し、
 `propext`、`Classical.choice`、`Quot.sound` 以外があれば失敗する。
