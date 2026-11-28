@@ -1,0 +1,58 @@
+# AK(3) の共通商と整数 Heisenberg 群での同時到達
+
+固定端点は ACC-P000039 の `(fWord,rWord)` と `inputPair`。共通商は
+$C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14操作を適用し、
+同じ手列の終点を二つの群に写す。
+
+## 結果
+
+* `exists_common_wordRun` は、共通商で終点像が一致する有限の公式手列の存在を証明する。
+  公式44手を逆にたどり、組紐関係とべき関係から、$C$ において短い出口語
+  $e$ が $f$ の正規閉包に属することを示す。空の第二行に $e$ を作った後、
+  既報の `backwardMoves` 62手をつなぐ。前半の手列には存在証明を用いている。
+* `extend_common_hit` は、共通商で着く任意の手列を接頭部として保存し、後ろに有限列を
+  付けて、共通商と整数 Heisenberg 群の両方で終点像を合わせる。
+  `exists_joint_wordRun` はこの存在を前提なしで述べる。
+* 自由群で実際に着く条件は、二語それぞれの左誤差（到着語 × 目標語の逆元）が
+  ともに単位元になること。`exact_iff_errors_one` は自由簡約語の等号まで含める。
+  `common_iff_errors_in_kernel` は共通商で一致する条件を二つの核所属で表す。
+  `error_step` は比較する二状態を同じ一手で動かしたときの誤差を14操作ごとに与える。
+
+三つの整数 $(i,j,k)$ の積には
+$(i+i', j+j', k+k'+ij')$ を使う。始点の像は
+$((0,-1,-3),(1,0,-5))$、目標の像は $((0,-1,-3),(1,0,-4))$。
+`m13` 一手でこれらの像は一致する。
+
+共通商での到達後、$y$ 指数と行列式から第二語の $x$ 指数は ±1。
+第二語の反転と第一語への右乗法で二つの指数ベクトルを目標値に合わせられる。
+次に `[m2,m12,m3,m13]` が第一語の中心座標だけを1増やし、
+`m13` が第二語の中心座標だけを1増やす。逆列でそれぞれ1減らせる。
+この補正中、共通商の語対は各手で一定。自由群そのものでの固定端点到達は未決。
+
+## ソースと再検査
+
+一般補題は `AK3NormalReturn.lean`、公式手列への変換・誤差の更新式は `AK3Lift.lean`、
+整数座標での補正は `AK3LiftHeisenberg.lean`、具体語への適用と公理監査は
+`AK3LiftEndpoints.lean` にある。Lean 4.35.0 とリポジトリの mathlib を使う。
+リポジトリのルートから次のように実行できる。
+
+~~~sh
+lake exe cache get
+lake env python3 verify.py --build-dir "$PWD/.lake/endpoint-replay" --jobs 4
+lake env bash -ec '
+  objects="$PWD/.lake/endpoint-replay"
+  export LEAN_PATH="$objects:$LEAN_PATH"
+  cd research/normal-return
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints; do
+    lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
+  done
+'
+~~~
+
+今回の検査では元のソースのうち `EndpointProjection` と `AK3SSevenReplayAll` が
+取り込むモジュールをビルドした。上の手順では既存の検証スクリプトで依存物を用意する。
+最後のモジュールは監査対象の宣言名と推移的公理を出力し、
+`propext`、`Classical.choice`、`Quot.sound` 以外があれば失敗する。
+
+[固定語と62手](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/blob/f778250bd0d4f8dd33f338599d0e1089e3e55b97/proof/AK3SSevenWords.lean) ·
+[公式44手](https://github.com/kushuel-pixel/ak3-scored399-submission/blob/main/AK3_SUBMISSION_2026-11-27_rev2/01_SUBMISSION_ja.md)
