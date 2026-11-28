@@ -1,0 +1,11 @@
+source modules=925 sha256=f249a29e7bdf91d59e2fc59a4588ef7a2f7a720646539c2ba10bef2edd1b5103
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "MoveForcingTerminal.olean" "MoveForcingTerminal.lean"
+'AK3.SSeven.Endpoint.SubSynthesis.fixed_endpoint_alternating_or_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Review034.olean" "Review034.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Import034.olean" "Import034.lean"
+'AK3.SSeven.Endpoint.SubSynthesis.fixed_endpoint_alternating_or_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,17 @@
+import AK3SSevenWords
+namespace AK3.SSeven
+open Verify.AtomicSemantics
+open AK3.EFactor (literal)
+def cut5 : WordState := (literal "xxYXyyyyyXYYYx",literal "YxyXX")
+def cut10 : WordState := (literal "xxYXyyyyyXYYYx",literal "XyyyyXYYYxxxYXyyyyyXYYYxx")
+def cut15 : WordState := (literal "xxYXyyyyyXYYYx",literal "xyyXyyyyXYYYxxxYXyyyyyXYYYxxYYX")
+def cut20 : WordState := (literal "xxYXyyyyyXYYYx",literal "yyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYY")
+def cut25 : WordState := (literal "xxYXyyyyyXYYYx",literal "yyyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYYY")
+def cut30 : WordState := (literal "xyxYXyyyyyXYYYxxYX",literal "xyyyyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYYYYX")
+def cut35 : WordState := (literal "yyyxYXyyyyyXYYYxxYYY",literal "xyyyyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYYYYX")
+def cut40 : WordState := (literal "xyyyxYXyyyyyXYYYxxyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYX",literal "xyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYYYYX")
+def cut45 : WordState := (literal "yyyxYXyyyyyXYYYxxyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYXyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYYYYx",literal "yyyyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYXyyyyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYxyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYXXyyyxYYYYYxyXYYY")
+def cut50 : WordState := (literal "yyyxYXyyyyyXYYYxxyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYXyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYYYYx",literal "xxYXyyyyyXYYYxxyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYXyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYYYYxyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYX")
+def cut55 : WordState := (literal "xxYXyyyyyXYYYxxyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYXyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYYYYxyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxxYXyyyyyXYYYxxyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYXyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYYYY",literal "xyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYXyyyyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYxyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYXXyyyxYYYYYxyXX")
+def cut60 : WordState := (literal "xyyyxYXyyyyyXYYYxxyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYXyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYYYYxyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYXyyyyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYxyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYXXyyyxYYYYYxyXX",literal "yyyyyyXXyyyxYYYYYxyXXXyyyxYYYYxYYYxYXyyyyyXYYYxxYYYxyyyXXyyyxYYYYYxyXyyyXyyyyXYYYxxxYXyyyyyXYYYxxYYYXXyyyxYYYYYxyXYYYX")
+end AK3.SSeven

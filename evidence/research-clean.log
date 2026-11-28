@@ -1,0 +1,1504 @@
+source modules=925 sha256=f249a29e7bdf91d59e2fc59a4588ef7a2f7a720646539c2ba10bef2edd1b5103
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartRightCosets.olean" "AK3RestartRightCosets.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartCosetLift.olean" "AK3RestartCosetLift.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Verify/Basic.olean" "Verify/Basic.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotRgs.olean" "AK3RestartSlotRgs.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotModel.olean" "AK3RestartSlotModel.lean"
+'Verify.conj_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitHNNLength.olean" "AK3WeightedExitHNNLength.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartCountSaturation.olean" "AK3RestartCountSaturation.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Verify/ResearchWords.olean" "Verify/ResearchWords.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitHNNGrowth.olean" "AK3WeightedExitHNNGrowth.lean"
+'Verify.ResearchWords.uFamily_three' depends on axioms: [propext, Quot.sound]
+'Verify.ResearchWords.vFamily_three' depends on axioms: [propext, Quot.sound]
+'Verify.ResearchWords.conj_family' depends on axioms: [propext, Quot.sound]
+'Verify.ResearchWords.conj_family_three' depends on axioms: [propext, Quot.sound]
+'Verify.ResearchWords.conj_example_as_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.ResearchWords.prefix_product' depends on axioms: [propext, Quot.sound]
+'Verify.ResearchWords.c_expansion' depends on axioms: [propext, Quot.sound]
+'Verify.ResearchWords.e_prefix_inverse_expansion' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotLedger.olean" "AK3RestartSlotLedger.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Verify/ReducedWords.olean" "Verify/ReducedWords.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotChecker.olean" "AK3RestartSlotChecker.lean"
+'Verify.WordTools.mk_replicate' depends on axioms: [propext, Quot.sound]
+'Verify.WordTools.reduced_replicate_append' depends on axioms: [propext]
+'Verify.WordTools.word_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.ReducedWords.mk_bWord' depends on axioms: [propext, Quot.sound]
+'Verify.ReducedWords.bWord_length' depends on axioms: [propext, Quot.sound]
+'Verify.ReducedWords.bWord_reduced' depends on axioms: [propext, Quot.sound]
+'Verify.ReducedWords.b_toWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.ReducedWords.b_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.ReducedWords.small_example_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartRgsEncode.olean" "AK3RestartRgsEncode.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Verify/ReducedC.olean" "Verify/ReducedC.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotRational.olean" "AK3RestartSlotRational.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotBase0000.olean" "AK3RestartSlotBase0000.lean"
+'Verify.ReducedC.mk_cCore' depends on axioms: [propext, Quot.sound]
+'Verify.ReducedC.cCore_length' depends on axioms: [propext, Quot.sound]
+'Verify.ReducedC.cCore_reduced' depends on axioms: [propext, Quot.sound]
+'Verify.ReducedC.mk_cWord' depends on axioms: [propext, Quot.sound]
+'Verify.ReducedC.cWord_length' depends on axioms: [propext, Quot.sound]
+'Verify.ReducedC.cWord_reduced' depends on axioms: [propext, Quot.sound]
+'Verify.ReducedC.c_toWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.ReducedC.c_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotBasePair0384.olean" "AK3RestartSlotBasePair0384.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotBasePair1152.olean" "AK3RestartSlotBasePair1152.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotBasePair1920.olean" "AK3RestartSlotBasePair1920.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotBasePair2688.olean" "AK3RestartSlotBasePair2688.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotBasePair3456.olean" "AK3RestartSlotBasePair3456.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotLineSound.olean" "AK3RestartSlotLineSound.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotOffsetSound.olean" "AK3RestartSlotOffsetSound.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartUnitModel.olean" "AK3RestartUnitModel.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotTurn12.olean" "AK3RestartSlotTurn12.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotTurnGroup0.olean" "AK3RestartSlotTurnGroup0.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotTurnGroup4.olean" "AK3RestartSlotTurnGroup4.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotTurnGroup8.olean" "AK3RestartSlotTurnGroup8.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Verify/CRightCancellation.olean" "Verify/CRightCancellation.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartThreeFiveFoldThin.olean" "AK3RestartThreeFiveFoldThin.lean"
+'Verify.CRightCancellation.cCore_decompose' depends on axioms: [propext]
+'Verify.CRightCancellation.cWord_decompose' depends on axioms: [propext]
+'Verify.CRightCancellation.cRightWord_last' depends on axioms: [propext]
+'Verify.CRightCancellation.cRightWord_length' depends on axioms: [propext, Quot.sound]
+'Verify.CRightCancellation.cRightWord_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.CRightCancellation.cRight_cancel_step' depends on axioms: [propext]
+'Verify.CRightCancellation.cRight_cancel_length' depends on axioms: [propext]
+'Verify.CRightCancellation.mk_cRightWord' depends on axioms: [propext, Quot.sound]
+'Verify.CRightCancellation.cRight_toWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.CRightCancellation.cRight_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotCapacitySound.olean" "AK3RestartSlotCapacitySound.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartUnitWindow0.olean" "AK3RestartUnitWindow0.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartUnitWindow1.olean" "AK3RestartUnitWindow1.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartUnitWindow2.olean" "AK3RestartUnitWindow2.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotComplete.olean" "AK3RestartSlotComplete.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Verify/RCoreObstruction.olean" "Verify/RCoreObstruction.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotPortAdapter.olean" "AK3RestartSlotPortAdapter.lean"
+'Verify.WordTools.norm_pow_of_cyclicallyReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.RCoreObstruction.mk_rWord' depends on axioms: [propext, Quot.sound]
+'Verify.RCoreObstruction.rWord_cyclicallyReduced' depends on axioms: [propext]
+'Verify.RCoreObstruction.r_toWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.RCoreObstruction.r_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.RCoreObstruction.r_pow_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.RCoreObstruction.ysq_pow_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.RCoreObstruction.no_r_conjugator' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Verify/ROperationConnection.olean" "Verify/ROperationConnection.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSlotSemanticsComplete.olean" "AK3RestartSlotSemanticsComplete.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartUnitComplete.olean" "AK3RestartUnitComplete.lean"
+'Verify.ROperationConnection.run_append' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.run_snd_fixed' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.run_fst_fixed' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.prefix_snd' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.middle43_fst' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.cTwo_inv' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.preCritical_fst' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.r8_snd' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.r13_snd' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.required_equation' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.branch_eq_run' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.branch_required' depends on axioms: [propext, Quot.sound]
+'Verify.ROperationConnection.branch_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Verify/AtomicSemantics.olean" "Verify/AtomicSemantics.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartUnitTransfer.olean" "AK3RestartUnitTransfer.lean"
+'Verify.AtomicSemantics.encodeLetter_inv' depends on axioms: [propext]
+'Verify.AtomicSemantics.encode_invRev' depends on axioms: [propext, Quot.sound]
+'Verify.AtomicSemantics.mk_wordConj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.AtomicSemantics.eval_wordStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.AtomicSemantics.wordStep_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.AtomicSemantics.eval_wordRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.AtomicSemantics.wordRun_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.AtomicSemantics.wordRun_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.AtomicSemantics.embed_id' does not depend on any axioms
+'Verify.AtomicSemantics.groupStep_embed' depends on axioms: [propext, Quot.sound]
+'Verify.AtomicSemantics.groupRun_embed' depends on axioms: [propext, Quot.sound]
+'Verify.AtomicSemantics.eval_wordRun_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.AtomicSemantics.eval_initialWords' depends on axioms: [propext, Quot.sound]
+'Verify.AtomicSemantics.wordBranch_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verify.AtomicSemantics.wordBranch_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3Class31Route.olean" "AK3Class31Route.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3FixedRelatorMoves.olean" "AK3FixedRelatorMoves.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3Class31Entry.olean" "AK3Class31Entry.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3Class31Map.olean" "AK3Class31Map.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3Class31Square.olean" "AK3Class31Square.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3Class31Height.olean" "AK3Class31Height.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3Class31Shear.olean" "AK3Class31Shear.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3Class31Orbit.olean" "AK3Class31Orbit.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartQuotientChain.olean" "AK3RestartQuotientChain.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartStabilizerChain.olean" "AK3RestartStabilizerChain.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartScalarAction.olean" "AK3RestartScalarAction.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartBandAlgebra.olean" "AK3RestartBandAlgebra.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartPointLabels.olean" "AK3RestartPointLabels.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartRefinedSpelling.olean" "AK3RestartRefinedSpelling.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartLastTwoAffineLabels.olean" "AK3RestartLastTwoAffineLabels.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartBandEndpoints.olean" "AK3RestartBandEndpoints.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartBandChains.olean" "AK3RestartBandChains.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSeedChains.olean" "AK3RestartSeedChains.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartCoMoving.olean" "AK3RestartCoMoving.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSignedTrace.olean" "AK3RestartSignedTrace.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNormalization.olean" "AK3RestartNormalization.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartYFreeAlgebra.olean" "AK3RestartYFreeAlgebra.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartHistorySeedSpan.olean" "AK3RestartHistorySeedSpan.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartHistoryPower.olean" "AK3RestartHistoryPower.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartYFreeSmooth.olean" "AK3RestartYFreeSmooth.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartPZeroBinding.olean" "AK3RestartPZeroBinding.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartYFreePeriod.olean" "AK3RestartYFreePeriod.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartRefinedControls.olean" "AK3RestartRefinedControls.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFamilyBinding.olean" "AK3RestartFamilyBinding.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartYFreeOrbit.olean" "AK3RestartYFreeOrbit.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFineHistory.olean" "AK3RestartFineHistory.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFineFactor.olean" "AK3RestartFineFactor.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartSpellingSigns.olean" "AK3RestartSpellingSigns.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartHeightOne.olean" "AK3RestartHeightOne.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartYFreeFinal.olean" "AK3RestartYFreeFinal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartActualPortsGeometry.olean" "AK3RestartActualPortsGeometry.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartActualPortsLines.olean" "AK3RestartActualPortsLines.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartActualPortsBands.olean" "AK3RestartActualPortsBands.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartScalarSeeds.olean" "AK3RestartScalarSeeds.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartActualRgs.olean" "AK3RestartActualRgs.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartActualPortsCapacity.olean" "AK3RestartActualPortsCapacity.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFineGeometry.olean" "AK3RestartFineGeometry.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFamilyBandOne.olean" "AK3RestartFamilyBandOne.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartRefinedGeometry.olean" "AK3RestartRefinedGeometry.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartRefinedHistory.olean" "AK3RestartRefinedHistory.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartActualPortAdapter.olean" "AK3RestartActualPortAdapter.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartScalarRWord.olean" "AK3RestartScalarRWord.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartRefinedWitness.olean" "AK3RestartRefinedWitness.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartThreeEndpoints.olean" "AK3RestartThreeEndpoints.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartThreeMergerThin.olean" "AK3RestartThreeMergerThin.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFamilyHistory.olean" "AK3RestartFamilyHistory.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartRefinedBound.olean" "AK3RestartRefinedBound.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartPointLabelKernel.olean" "AK3RestartPointLabelKernel.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartActualNoUnit.olean" "AK3RestartActualNoUnit.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartThreeTrace.olean" "AK3RestartThreeTrace.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFineSignature.olean" "AK3RestartFineSignature.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFineAtoms.olean" "AK3RestartFineAtoms.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFamilyFarSpelling.olean" "AK3RestartFamilyFarSpelling.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearNegTwoGeometry.olean" "AK3RestartNearNegTwoGeometry.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartLastTwoLabelTrace.olean" "AK3RestartLastTwoLabelTrace.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartLastTwoWeights.olean" "AK3RestartLastTwoWeights.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartLastTwoGeometry.olean" "AK3RestartLastTwoGeometry.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartThreeSaturation.olean" "AK3RestartThreeSaturation.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFineScan.olean" "AK3RestartFineScan.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartHeightBand.olean" "AK3RestartHeightBand.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFarExceptionScan.olean" "AK3RestartFarExceptionScan.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFarExceptionQTrace.olean" "AK3RestartFarExceptionQTrace.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightAffine.olean" "AK3RestartNearHeightAffine.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartLastTwoSlimScalar.olean" "AK3RestartLastTwoSlimScalar.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartLastTwoSeedKernel.olean" "AK3RestartLastTwoSeedKernel.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartLastTwoOrbitsArithmetic.olean" "AK3RestartLastTwoOrbitsArithmetic.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartThreePair.olean" "AK3RestartThreePair.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartHeightFar.olean" "AK3RestartHeightFar.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFarExceptionWitness.olean" "AK3RestartFarExceptionWitness.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightTrace.olean" "AK3RestartNearHeightTrace.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightFixedPart00.olean" "AK3RestartNearHeightFixedPart00.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightFixedPart01.olean" "AK3RestartNearHeightFixedPart01.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightFixedPart02.olean" "AK3RestartNearHeightFixedPart02.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightFixedPart03.olean" "AK3RestartNearHeightFixedPart03.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightFixedPart04.olean" "AK3RestartNearHeightFixedPart04.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightFixedPart05.olean" "AK3RestartNearHeightFixedPart05.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightFixedPart06.olean" "AK3RestartNearHeightFixedPart06.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightFixedPart07.olean" "AK3RestartNearHeightFixedPart07.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearNegTwoScan.olean" "AK3RestartNearNegTwoScan.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartLastTwoLabelExclusion.olean" "AK3RestartLastTwoLabelExclusion.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartThreeChronology.olean" "AK3RestartThreeChronology.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFineResidue.olean" "AK3RestartFineResidue.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFarExceptionFinal.olean" "AK3RestartFarExceptionFinal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightUpper.olean" "AK3RestartNearHeightUpper.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightFixed.olean" "AK3RestartNearHeightFixed.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartLastTwoSlimChronology.olean" "AK3RestartLastTwoSlimChronology.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartThreeJoined.olean" "AK3RestartThreeJoined.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFamilyNearSpelling.olean" "AK3RestartFamilyNearSpelling.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartHeightFarComplete.olean" "AK3RestartHeightFarComplete.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightResidue.olean" "AK3RestartNearHeightResidue.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartLastTwoResidualComplete.olean" "AK3RestartLastTwoResidualComplete.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartFamilyAllSpelling.olean" "AK3RestartFamilyAllSpelling.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearHeightFilter.olean" "AK3RestartNearHeightFilter.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartNearNegTwoFinal.olean" "AK3RestartNearNegTwoFinal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartAllLiteral.olean" "AK3RestartAllLiteral.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartStep13.olean" "AK3RestartStep13.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartExitCore.olean" "AK3RestartExitCore.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartKnownBlock.olean" "AK3RestartKnownBlock.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartExitCyclic.olean" "AK3RestartExitCyclic.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartObserved39.olean" "AK3RestartObserved39.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartExitEndpoints.olean" "AK3RestartExitEndpoints.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RestartObserved6672.olean" "AK3RestartObserved6672.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitAction.olean" "AK3WeightedExitAction.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitHistory.olean" "AK3WeightedExitHistory.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitMoving.olean" "AK3WeightedExitMoving.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitTerminal.olean" "AK3WeightedExitTerminal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitMovingTerminal.olean" "AK3WeightedExitMovingTerminal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitOneLive.olean" "AK3WeightedExitOneLive.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitThree.olean" "AK3WeightedExitThree.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitBoundaryDrift.olean" "AK3WeightedExitBoundaryDrift.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitThreeControls.olean" "AK3WeightedExitThreeControls.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitBoundaryPrefix.olean" "AK3WeightedExitBoundaryPrefix.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitBrittonSpelling.olean" "AK3WeightedExitBrittonSpelling.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitDihedral.olean" "AK3WeightedExitDihedral.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitAffine37.olean" "AK3WeightedExitAffine37.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitDihedralPrefix.olean" "AK3WeightedExitDihedralPrefix.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitHNNBinding.olean" "AK3WeightedExitHNNBinding.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalNormalInterior.olean" "AK3TerminalNormalInterior.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitAffine37Prefix.olean" "AK3WeightedExitAffine37Prefix.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalNormalTail.olean" "AK3TerminalNormalTail.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitMixed259.olean" "AK3WeightedExitMixed259.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalNormalWrap.olean" "AK3TerminalNormalWrap.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3WeightedExitHNNClose.olean" "AK3WeightedExitHNNClose.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalNormalFuel.olean" "AK3TerminalNormalFuel.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3LeadingNPower.olean" "AK3LeadingNPower.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RawCN.olean" "AK3RawCN.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3LeadingNCore.olean" "AK3LeadingNCore.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RawCNRoutes.olean" "AK3RawCNRoutes.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3LeadingNRaw.olean" "AK3LeadingNRaw.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalEuclid.olean" "AK3TerminalEuclid.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalCriterion.olean" "AK3TerminalCriterion.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3LeadingNCyclicCore.olean" "AK3LeadingNCyclicCore.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalQuotient.olean" "AK3TerminalQuotient.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalLift.olean" "AK3TerminalLift.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3LeadingNCyclicRaw.olean" "AK3LeadingNCyclicRaw.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalFrontierMacro.olean" "AK3TerminalFrontierMacro.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalAffineArith.olean" "AK3TerminalAffineArith.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalAffineModel.olean" "AK3TerminalAffineModel.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3LeadingNSurvivor.olean" "AK3LeadingNSurvivor.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalAffineExact.olean" "AK3TerminalAffineExact.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3LeadingNSurvivorRaw.olean" "AK3LeadingNSurvivorRaw.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalAffineRows.olean" "AK3TerminalAffineRows.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YSeamLocal.olean" "AK3YSeamLocal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YSeamCycle.olean" "AK3YSeamCycle.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YSeamRepresent.olean" "AK3YSeamRepresent.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YSeamTarget.olean" "AK3YSeamTarget.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YSeamRoutes.olean" "AK3YSeamRoutes.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalCyclicRow.olean" "AK3TerminalCyclicRow.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalCyclicUnified.olean" "AK3TerminalCyclicUnified.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YCycleCoordinate.olean" "AK3YCycleCoordinate.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalNormalRow.olean" "AK3TerminalNormalRow.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalCyclicGCD.olean" "AK3TerminalCyclicGCD.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YCycleAxis.olean" "AK3YCycleAxis.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalNormalEnd.olean" "AK3TerminalNormalEnd.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YCycleGlobal.olean" "AK3YCycleGlobal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalFrontierFixture.olean" "AK3TerminalFrontierFixture.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YCycleLift.olean" "AK3YCycleLift.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalFrontierScreen.olean" "AK3TerminalFrontierScreen.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YCycleTerminal.olean" "AK3YCycleTerminal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YCycleRoutes.olean" "AK3YCycleRoutes.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalFrontierAll.olean" "AK3TerminalFrontierAll.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YCycleDouble.olean" "AK3YCycleDouble.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalPhysicalAll.olean" "AK3TerminalPhysicalAll.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YCycleBoundary.olean" "AK3YCycleBoundary.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalPhysicalInventory.olean" "AK3TerminalPhysicalInventory.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YBoundaryRun.olean" "AK3YBoundaryRun.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YBoundaryPiece.olean" "AK3YBoundaryPiece.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YBoundaryCycle.olean" "AK3YBoundaryCycle.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YBoundaryGroup.olean" "AK3YBoundaryGroup.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalPrepBase.olean" "AK3TerminalPrepBase.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YBoundaryRoutes.olean" "AK3YBoundaryRoutes.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalPrepShort.olean" "AK3TerminalPrepShort.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YBoundaryDouble.olean" "AK3YBoundaryDouble.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YBoundaryThreeCore.olean" "AK3YBoundaryThreeCore.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YBoundaryThreeTyped.olean" "AK3YBoundaryThreeTyped.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3YBoundaryThreeRoutes.olean" "AK3YBoundaryThreeRoutes.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalPrepFast.olean" "AK3TerminalPrepFast.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RawP13Gauge.olean" "AK3RawP13Gauge.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RawP13Routes.olean" "AK3RawP13Routes.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3RawP13Exact.olean" "AK3RawP13Exact.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalPrepWindow16.olean" "AK3TerminalPrepWindow16.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalPrepWindow32.olean" "AK3TerminalPrepWindow32.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalPrepWindow48.olean" "AK3TerminalPrepWindow48.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalObservedSeed.olean" "AK3TerminalObservedSeed.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalPrepEnd.olean" "AK3TerminalPrepEnd.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalAllPrepCyclicBase.olean" "AK3TerminalAllPrepCyclicBase.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalAllPrepCyclic.olean" "AK3TerminalAllPrepCyclic.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalAllPrepTransfer.olean" "AK3TerminalAllPrepTransfer.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalAllPrepObserved.olean" "AK3TerminalAllPrepObserved.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalObservedGauges.olean" "AK3TerminalObservedGauges.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalObservedRoutes.olean" "AK3TerminalObservedRoutes.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSMData.olean" "AK3TerminalSPSMData.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSMRowBase.olean" "AK3TerminalSPSMRowBase.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSMRowsW0.olean" "AK3TerminalSPSMRowsW0.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSMRowsW27.olean" "AK3TerminalSPSMRowsW27.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSMRowsW54.olean" "AK3TerminalSPSMRowsW54.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSMRowsW81.olean" "AK3TerminalSPSMRowsW81.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSMChecks.olean" "AK3TerminalSPSMChecks.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSME3Walk.olean" "AK3TerminalSPSME3Walk.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EUniqueBridgeCore.olean" "AK3EUniqueBridgeCore.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSME3Potential.olean" "AK3TerminalSPSME3Potential.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicReader.olean" "AK3ESymbolicReader.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EUniqueBridgeFixture.olean" "AK3EUniqueBridgeFixture.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSME3FreeCyclic.olean" "AK3TerminalSPSME3FreeCyclic.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3TerminalSPSME3Graft.olean" "AK3TerminalSPSME3Graft.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicSpecialize.olean" "AK3ESymbolicSpecialize.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESignedLoopsCore.olean" "AK3ESignedLoopsCore.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicTopology.olean" "AK3ESymbolicTopology.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESignedGraft.olean" "AK3ESignedGraft.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESignedBridge.olean" "AK3ESignedBridge.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicTopology00.olean" "AK3ESymbolicTopology00.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicTopologyShard01.olean" "AK3ESymbolicTopologyShard01.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicTopologyShard05.olean" "AK3ESymbolicTopologyShard05.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicTopologyShard09.olean" "AK3ESymbolicTopologyShard09.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicTopologyShard13.olean" "AK3ESymbolicTopologyShard13.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicTopologyShard17.olean" "AK3ESymbolicTopologyShard17.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicTopologyShard21.olean" "AK3ESymbolicTopologyShard21.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicShortAll.olean" "AK3ESymbolicShortAll.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESymbolicCollarBound.olean" "AK3ESymbolicCollarBound.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ECollarLongGraph.olean" "AK3ECollarLongGraph.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ECollarWalk.olean" "AK3ECollarWalk.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ECollarDecompose.olean" "AK3ECollarDecompose.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ECollarEmbed.olean" "AK3ECollarEmbed.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ECollarTransport.olean" "AK3ECollarTransport.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESignedSwitch.olean" "AK3ESignedSwitch.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ECollarAll.olean" "AK3ECollarAll.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ECollarPositiveAll.olean" "AK3ECollarPositiveAll.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EMixedPetal.olean" "AK3EMixedPetal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESignedSwitchPair.olean" "AK3ESignedSwitchPair.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3ESignedSwitchSync.olean" "AK3ESignedSwitchSync.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EMixedTrack.olean" "AK3EMixedTrack.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EMixedShift.olean" "AK3EMixedShift.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EMixedTape.olean" "AK3EMixedTape.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapCrossFactor.olean" "AK3EOverlapCrossFactor.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EMixedUnique.olean" "AK3EMixedUnique.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapRigidity.olean" "AK3EOverlapRigidity.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapResidual.olean" "AK3EOverlapResidual.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapSourceSigned.olean" "AK3EOverlapSourceSigned.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapExposedCircuits.olean" "AK3EOverlapExposedCircuits.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapPetalOrbit.olean" "AK3EOverlapPetalOrbit.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapPetalArrival.olean" "AK3EOverlapPetalArrival.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapTrackCrossing.olean" "AK3EOverlapTrackCrossing.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapRowExposure.olean" "AK3EOverlapRowExposure.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapCyclicVisits.olean" "AK3EOverlapCyclicVisits.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapArbitraryRow.olean" "AK3EOverlapArbitraryRow.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EOverlapRowTerminal.olean" "AK3EOverlapRowTerminal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EThetaGraph.olean" "AK3EThetaGraph.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EThetaArmRank.olean" "AK3EThetaArmRank.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EThetaNoSigned.olean" "AK3EThetaNoSigned.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EThetaMixedEnvelope.olean" "AK3EThetaMixedEnvelope.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EThetaGerms.olean" "AK3EThetaGerms.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EThetaLeftAligned.olean" "AK3EThetaLeftAligned.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisCycle.olean" "AK3EAxisCycle.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisRebase.olean" "AK3EAxisRebase.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisPlacement.olean" "AK3EAxisPlacement.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisDisjoint.olean" "AK3EAxisDisjoint.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisCyclicCore.olean" "AK3EAxisCyclicCore.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisBackslide.olean" "AK3EAxisBackslide.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisMixedAlignment.olean" "AK3EAxisMixedAlignment.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisOrientation.olean" "AK3EAxisOrientation.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisWedge.olean" "AK3EAxisWedge.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisAlignedEnvelope.olean" "AK3EAxisAlignedEnvelope.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisCrossingPlacement.olean" "AK3EAxisCrossingPlacement.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisPetalLaps.olean" "AK3EAxisPetalLaps.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EAxisPetalDegree.olean" "AK3EAxisPetalDegree.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EFactorCore.olean" "AK3EFactorCore.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EFactorCollar.olean" "AK3EFactorCollar.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3EFactorFixture.olean" "AK3EFactorFixture.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenWords.olean" "AK3SSevenWords.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenSheet.olean" "AK3SSevenSheet.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "EndpointDegrees.olean" "EndpointDegrees.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenBoundaries.olean" "AK3SSevenBoundaries.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenReplay0T3.olean" "AK3SSevenReplay0T3.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenReplay3T6.olean" "AK3SSevenReplay3T6.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenReplay6T9.olean" "AK3SSevenReplay6T9.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenRouteCert.olean" "AK3SSevenRouteCert.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenData.olean" "AK3SSevenData.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotWords.olean" "AK3SSevenHotWords.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFast.olean" "AK3SSevenFast.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenAction.olean" "AK3SSevenAction.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFastParts.olean" "AK3SSevenFastParts.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHot45T47.olean" "AK3SSevenHot45T47.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHot47T49.olean" "AK3SSevenHot47T49.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHot49T51.olean" "AK3SSevenHot49T51.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHot51T53.olean" "AK3SSevenHot51T53.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHot53T55.olean" "AK3SSevenHot53T55.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHot55T57.olean" "AK3SSevenHot55T57.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHot57T59.olean" "AK3SSevenHot57T59.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHot59T61.olean" "AK3SSevenHot59T61.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenLastRepr.olean" "AK3SSevenLastRepr.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenGeneration.olean" "AK3SSevenGeneration.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenControls.olean" "AK3SSevenControls.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFastb0.olean" "AK3SSevenFastb0.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFastb1.olean" "AK3SSevenFastb1.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFastb2.olean" "AK3SSevenFastb2.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFastb3.olean" "AK3SSevenFastb3.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFastb4.olean" "AK3SSevenFastb4.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFastb5.olean" "AK3SSevenFastb5.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFastb6.olean" "AK3SSevenFastb6.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFastA0.olean" "AK3SSevenFastA0.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenLastA.olean" "AK3SSevenLastA.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenAllB.olean" "AK3SSevenAllB.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenKills.olean" "AK3SSevenKills.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenLastB.olean" "AK3SSevenLastB.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCommonKernel.olean" "AK3SSevenCommonKernel.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "EndpointProjection.olean" "EndpointProjection.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCommonAction.olean" "AK3SSevenCommonAction.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "EndpointRowBounds.olean" "EndpointRowBounds.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCommonFinal.olean" "AK3SSevenCommonFinal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHot61T62.olean" "AK3SSevenHot61T62.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenQf.olean" "AK3SSevenQf.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RelativePresentation.olean" "RelativePresentation.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenEuler.olean" "AK3SSevenEuler.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "EndpointParity.olean" "EndpointParity.lean"
+'AK3.SSeven.Relative.collapse_relative_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AlternatingCenter.olean" "AlternatingCenter.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SignedScheduleCheck.olean" "SignedScheduleCheck.lean"
+'AK3.SignedScheduleCheck.signed_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SignedScheduleCheck.center_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SignedScheduleCheck.first_row_center_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SignedScheduleCheck.paired_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SignedScheduleCheck.signed_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SignedScheduleCheck.fixed_inversion_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SignedScheduleCheck.opposite_conjugates_comm' depends on axioms: [propext]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "PairedAAFivePoint.olean" "PairedAAFivePoint.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RelativeProducts.olean" "RelativeProducts.lean"
+'AK3.SSeven.Relative.literal_product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.Relative.collapse_has_nonempty_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvMass.olean" "AK3SSevenCurvMass.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SixSchedule.olean" "SixSchedule.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "MoveForcingSynthesis.olean" "MoveForcingSynthesis.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RelativeTapes.olean" "RelativeTapes.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDartPerms.olean" "AK3SSevenCurvDartPerms.lean"
+'AK3.SSeven.Endpoint.SubSynthesis.consolidated' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvEndpoints.olean" "AK3SSevenCurvEndpoints.lean"
+'AK3.SSeven.Relative.literal_ambient' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.Relative.relativeFaceTape_eval' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.Relative.collapse_literal_tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDiagram.olean" "AK3SSevenCurvDiagram.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenReplayAll.olean" "AK3SSevenReplayAll.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SixCatalogue.olean" "SixCatalogue.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "PairedAAExact.olean" "PairedAAExact.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeparatedAACertificate.olean" "SeparatedAACertificate.lean"
+'AK3.SSeven.Endpoint.exact_six_word_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RelativeBoundary.olean" "RelativeBoundary.lean"
+'AK3.SSeven.Relative.rawBack_val' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.Relative.collapse_minimal_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDartInterval.olean" "AK3SSevenCurvDartInterval.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvRay.olean" "AK3SSevenCurvRay.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveCore.olean" "AK3SSevenFiveCore.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenRayControls.olean" "AK3SSevenRayControls.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenTwoPath.olean" "AK3SSevenTwoPath.lean"
+'AK3.SSeven.Endpoint.PairedAAExact.no_paired_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenTerminalAudit.olean" "AK3SSevenTerminalAudit.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FreeCap.olean" "FreeCap.lean"
+'AK3.SSeven.FreeCap.collapse_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RelativeFaceSpelling.olean" "RelativeFaceSpelling.lean"
+'AK3.SSeven.Relative.polygon_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.Relative.negative_outgoing_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDartFirst.olean" "AK3SSevenCurvDartFirst.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny.olean" "AK3SSevenFiveTiny.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "NoncrossingCap.olean" "NoncrossingCap.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDartPartition.olean" "AK3SSevenCurvDartPartition.lean"
+'AK3.SSeven.FreeCap.add_pair' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.extend_cap' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.collapse_noncrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny0R0T10.olean" "AK3SSevenFiveTiny0R0T10.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny0R10T20.olean" "AK3SSevenFiveTiny0R10T20.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny0R20T30.olean" "AK3SSevenFiveTiny0R20T30.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny0R30T38.olean" "AK3SSevenFiveTiny0R30T38.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny1R0T10.olean" "AK3SSevenFiveTiny1R0T10.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny1R10T20.olean" "AK3SSevenFiveTiny1R10T20.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny1R20T30.olean" "AK3SSevenFiveTiny1R20T30.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny1R30T40.olean" "AK3SSevenFiveTiny1R30T40.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny1R40T50.olean" "AK3SSevenFiveTiny1R40T50.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTiny1R50T58.olean" "AK3SSevenFiveTiny1R50T58.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ClosedCap.olean" "ClosedCap.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDartFaces.olean" "AK3SSevenCurvDartFaces.lean"
+'AK3.SSeven.FreeCap.add_exception_letter' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.collapse_closed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.collapse_minimal_closed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenFiveTinyAll.olean" "AK3SSevenFiveTinyAll.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CapVertices.olean" "CapVertices.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDartCounts.olean" "AK3SSevenCurvDartCounts.lean"
+'AK3.SSeven.FreeCap.Vertex.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenRank.olean" "AK3SSevenRank.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CapVertexEquiv.olean" "CapVertexEquiv.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHighData.olean" "AK3SSevenHighData.lean"
+'AK3.SSeven.FreeCap.Vertex.same_fiber' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Vertex.vertexEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDomination.olean" "AK3SSevenCurvDomination.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CapEuler.olean" "CapEuler.lean"
+'AK3.SSeven.FreeCap.Vertex.reduction_cap' does not depend on any axioms
+'AK3.SSeven.FreeCap.Vertex.cap_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Vertex.collapse_cap_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CapMatching.olean" "CapMatching.lean"
+'AK3.SSeven.FreeCap.Vertex.cap_no_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Vertex.cap_uses_every_side' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Vertex.cap_labels' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CapSeal.olean" "CapSeal.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvCalCore.olean" "AK3SSevenCurvCalCore.lean"
+'AK3.SSeven.FreeCap.Vertex.cap_no_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Vertex.collapse_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh0R0T26.olean" "AK3SSevenHigh0R0T26.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh0R26T52.olean" "AK3SSevenHigh0R26T52.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh0R52T78.olean" "AK3SSevenHigh0R52T78.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh0R78T104.olean" "AK3SSevenHigh0R78T104.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh0R104T130.olean" "AK3SSevenHigh0R104T130.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh0R130T156.olean" "AK3SSevenHigh0R130T156.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh0R156T182.olean" "AK3SSevenHigh0R156T182.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh0R182T208.olean" "AK3SSevenHigh0R182T208.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh1R0T26.olean" "AK3SSevenHigh1R0T26.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh1R26T52.olean" "AK3SSevenHigh1R26T52.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh1R52T78.olean" "AK3SSevenHigh1R52T78.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh1R78T104.olean" "AK3SSevenHigh1R78T104.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh1R104T130.olean" "AK3SSevenHigh1R104T130.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh1R130T156.olean" "AK3SSevenHigh1R130T156.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh1R156T182.olean" "AK3SSevenHigh1R156T182.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHigh1R182T208.olean" "AK3SSevenHigh1R182T208.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ScaffoldWalk.olean" "ScaffoldWalk.lean"
+'AK3.SSeven.FreeCap.Scaffold.Walk.back' depends on axioms: [propext]
+'AK3.SSeven.FreeCap.Scaffold.chain_walk' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Scaffold.chain_key' does not depend on any axioms
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvCalData.olean" "AK3SSevenCurvCalData.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvCalSound.olean" "AK3SSevenCurvCalSound.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHighAll.olean" "AK3SSevenHighAll.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ScaffoldFaces.olean" "ScaffoldFaces.lean"
+'AK3.SSeven.FreeCap.Scaffold.outer_letters' depends on axioms: [propext]
+'AK3.SSeven.FreeCap.Scaffold.outer_walk' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Scaffold.inner_letters' depends on axioms: [propext]
+'AK3.SSeven.FreeCap.Scaffold.inner_walk' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvAudit.olean" "AK3SSevenCurvAudit.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ScaffoldPairing.olean" "ScaffoldPairing.lean"
+'AK3.SSeven.FreeCap.Scaffold.allDarts_perm' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Scaffold.core_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Scaffold.opposite_present' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ScaffoldAttach.olean" "ScaffoldAttach.lean"
+'AK3.SSeven.FreeCap.Scaffold.scaffoldOpposite_ne' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Scaffold.pair_boundary_darts' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Scaffold.collapse_scaffold' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ScaffoldAudit.olean" "ScaffoldAudit.lean"
+'AK3.SSeven.FreeCap.Scaffold.dart_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Scaffold.inner_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SurgeryReturn.olean" "SurgeryReturn.lean"
+'AK3.SSeven.FreeCap.Surgery.Wiring.reverse_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Surgery.Wiring.sewnOpposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SurgeryMatching.olean" "SurgeryMatching.lean"
+'AK3.SSeven.FreeCap.Surgery.paired_unique' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Surgery.mate_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SurgeryLabels.olean" "SurgeryLabels.lean"
+'AK3.SSeven.FreeCap.Surgery.Wiring.sewn_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Surgery.Wiring.sewn_no_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SurgeryScaffold.olean" "SurgeryScaffold.lean"
+'AK3.SSeven.FreeCap.Surgery.capStep_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Surgery.actual_label' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Surgery.concreteWiring' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SurgerySeal.olean" "SurgerySeal.lean"
+'AK3.SSeven.FreeCap.Surgery.keep_iff_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Surgery.inner_sewn_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Surgery.collapse_sewn' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FaceIndex.olean" "FaceIndex.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvCalCheck.olean" "AK3SSevenCurvCalCheck.lean"
+'AK3.SSeven.FreeCap.SewnCount.placeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SewnCount.face_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FaceOrbits.olean" "FaceOrbits.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvCalPacked.olean" "AK3SSevenCurvCalPacked.lean"
+'AK3.SSeven.FreeCap.SewnCount.same_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SewnCount.face_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SewnIncidence.olean" "SewnIncidence.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvCalBind.olean" "AK3SSevenCurvCalBind.lean"
+'AK3.SSeven.FreeCap.SewnCount.opposite_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SewnCount.edgeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SewnCount.vertexEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R0T8.olean" "AK3SSevenCalPackF0R0T8.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R8T16.olean" "AK3SSevenCalPackF0R8T16.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R16T24.olean" "AK3SSevenCalPackF0R16T24.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R24T32.olean" "AK3SSevenCalPackF0R24T32.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R32T40.olean" "AK3SSevenCalPackF0R32T40.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R40T48.olean" "AK3SSevenCalPackF0R40T48.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R48T56.olean" "AK3SSevenCalPackF0R48T56.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R56T64.olean" "AK3SSevenCalPackF0R56T64.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R64T72.olean" "AK3SSevenCalPackF0R64T72.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R72T80.olean" "AK3SSevenCalPackF0R72T80.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R80T88.olean" "AK3SSevenCalPackF0R80T88.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R88T96.olean" "AK3SSevenCalPackF0R88T96.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R96T104.olean" "AK3SSevenCalPackF0R96T104.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R104T112.olean" "AK3SSevenCalPackF0R104T112.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R112T120.olean" "AK3SSevenCalPackF0R112T120.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R120T128.olean" "AK3SSevenCalPackF0R120T128.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R128T136.olean" "AK3SSevenCalPackF0R128T136.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R136T144.olean" "AK3SSevenCalPackF0R136T144.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R144T152.olean" "AK3SSevenCalPackF0R144T152.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R152T160.olean" "AK3SSevenCalPackF0R152T160.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R160T168.olean" "AK3SSevenCalPackF0R160T168.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R168T176.olean" "AK3SSevenCalPackF0R168T176.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R176T184.olean" "AK3SSevenCalPackF0R176T184.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R184T186.olean" "AK3SSevenCalPackF0R184T186.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R186T188.olean" "AK3SSevenCalPackF0R186T188.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R188T192.olean" "AK3SSevenCalPackF0R188T192.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R192T200.olean" "AK3SSevenCalPackF0R192T200.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF0R200T208.olean" "AK3SSevenCalPackF0R200T208.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R0T8.olean" "AK3SSevenCalPackF1R0T8.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R8T16.olean" "AK3SSevenCalPackF1R8T16.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R16T20.olean" "AK3SSevenCalPackF1R16T20.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R20T24.olean" "AK3SSevenCalPackF1R20T24.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R24T32.olean" "AK3SSevenCalPackF1R24T32.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R32T40.olean" "AK3SSevenCalPackF1R32T40.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R40T48.olean" "AK3SSevenCalPackF1R40T48.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R48T56.olean" "AK3SSevenCalPackF1R48T56.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R56T64.olean" "AK3SSevenCalPackF1R56T64.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R64T72.olean" "AK3SSevenCalPackF1R64T72.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R72T80.olean" "AK3SSevenCalPackF1R72T80.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R80T88.olean" "AK3SSevenCalPackF1R80T88.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R88T96.olean" "AK3SSevenCalPackF1R88T96.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R96T104.olean" "AK3SSevenCalPackF1R96T104.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R104T112.olean" "AK3SSevenCalPackF1R104T112.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R112T120.olean" "AK3SSevenCalPackF1R112T120.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R120T128.olean" "AK3SSevenCalPackF1R120T128.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R128T136.olean" "AK3SSevenCalPackF1R128T136.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R136T144.olean" "AK3SSevenCalPackF1R136T144.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R144T152.olean" "AK3SSevenCalPackF1R144T152.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R152T160.olean" "AK3SSevenCalPackF1R152T160.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R160T168.olean" "AK3SSevenCalPackF1R160T168.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R168T176.olean" "AK3SSevenCalPackF1R168T176.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R176T184.olean" "AK3SSevenCalPackF1R176T184.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R184T192.olean" "AK3SSevenCalPackF1R184T192.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R192T200.olean" "AK3SSevenCalPackF1R192T200.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCalPackF1R200T208.olean" "AK3SSevenCalPackF1R200T208.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvShort.olean" "AK3SSevenCurvShort.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeparatedAAExact.olean" "SeparatedAAExact.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SewnLedger.olean" "SewnLedger.lean"
+'AK3.SSeven.FreeCap.SewnCount.V_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SewnCount.E_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SewnCount.euler_iff_vertex_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SwitchOrbit.olean" "SwitchOrbit.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvCalAll.olean" "AK3SSevenCurvCalAll.lean"
+'AK3.SSeven.FreeCap.Switch.split_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Switch.switch_toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SwitchMerge.olean" "SwitchMerge.lean"
+'AK3.SSeven.FreeCap.Switch.mergedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SwitchCount.olean" "SwitchCount.lean"
+'AK3.SSeven.FreeCap.Switch.card_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Switch.card_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "BandComponent.olean" "BandComponent.lean"
+'AK3.SSeven.FreeCap.Switch.component_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Switch.component_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "BandEuler.olean" "BandEuler.lean"
+'AK3.SSeven.FreeCap.Switch.band_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Switch.band_preserves_zero_of_same_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CapCycleSplit.olean" "CapCycleSplit.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvCalAudit.olean" "AK3SSevenCurvCalAudit.lean"
+'AK3.SSeven.FreeCap.CapSchedule.split_at_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.CapSchedule.split_perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDigits.olean" "AK3SSevenCurvDigits.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CapLayout.olean" "CapLayout.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvMask.olean" "AK3SSevenCurvMask.lean"
+'AK3.SSeven.FreeCap.CapSchedule.split_alive' depends on axioms: [propext]
+'AK3.SSeven.FreeCap.CapSchedule.Layout.one_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CapStep.olean" "CapStep.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvVecLogic.olean" "AK3SSevenCurvVecLogic.lean"
+'AK3.SSeven.FreeCap.CapSchedule.Layout.remove_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CapRun.olean" "CapRun.lean"
+'AK3.SSeven.Endpoint.SeparatedAAExact.no_two_A_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "MoveForcingClose.olean" "MoveForcingClose.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvTriCheck.olean" "AK3SSevenCurvTriCheck.lean"
+'AK3.SSeven.FreeCap.CapSchedule.Safe.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.CapSchedule.run_from_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.CapSchedule.safe_from_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ExactSchedule.olean" "ExactSchedule.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvVecFour.olean" "AK3SSevenCurvVecFour.lean"
+'AK3.SSeven.FreeCap.CapSchedule.collapse_exterior_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.CapSchedule.exterior_deficit_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DoubleBoundary.olean" "DoubleBoundary.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvVectorHeavy.olean" "AK3SSevenCurvVectorHeavy.lean"
+'AK3.SSeven.FreeCap.BandOverlay.overlay_port_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandOverlay.inner_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandOverlay.overlay_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiftSchedule.olean" "LiftSchedule.lean"
+'AK3.SSeven.FreeCap.BandOverlay.trace_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandOverlay.trace_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandOverlay.trace_keeps_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Rotation.olean" "Rotation.lean"
+'AK3.SSeven.FreeCap.BandOverlay.rotation_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandOverlay.safe_selects_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ExactOverlay.olean" "ExactOverlay.lean"
+'AK3.SSeven.FreeCap.BandOverlay.attachEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandOverlay.actual_overlay_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandOverlay.collapse_overlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "BandOpposite.olean" "BandOpposite.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotFour.olean" "AK3SSevenCurvHotFour.lean"
+'AK3.SSeven.Endpoint.SubSynthesis.excluded_not_on_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.Endpoint.SubSynthesis.fixed_endpoint_alternating_or_eight_of_nonconjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AK3.SSeven.FreeCap.BandOverlay.band_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandOverlay.actual_edges_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "BandGraph.olean" "BandGraph.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FixedGaps.olean" "FixedGaps.lean"
+'AK3.SSeven.FreeCap.Region.toRegion' depends on axioms: [Quot.sound]
+'AK3.SSeven.FreeCap.Region.grow_surjective' depends on axioms: [Quot.sound]
+'AK3.SSeven.FreeCap.Region.erased_one_region' depends on axioms: [Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotFourSym.olean" "AK3SSevenCurvHotFourSym.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RegionCharges.olean" "RegionCharges.lean"
+'AK3.SSeven.FreeCap.BandDeletion.face_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandDeletion.faces_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ComponentDelete.olean" "ComponentDelete.lean"
+'AK3.SSeven.FreeCap.Region.paired_region_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Region.only_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandDeletion.comp_snoc' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.BandDeletion.comp_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotFourFlat.olean" "AK3SSevenCurvHotFourFlat.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DeleteEuler.olean" "DeleteEuler.lean"
+'AK3.SSeven.FreeCap.BandDeletion.gap_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandDeletion.gap_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandDeletion.delete_last_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotFourEdge.olean" "AK3SSevenCurvHotFourEdge.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DeleteAnywhere.olean" "DeleteAnywhere.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotFourCases.olean" "AK3SSevenCurvHotFourCases.lean"
+'AK3.SSeven.FreeCap.BandDeletion.band_perm_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandDeletion.delete_middle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DeleteMany.olean" "DeleteMany.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R0T6.olean" "AK3SSevenHotFourSlices0R0T6.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R6T12.olean" "AK3SSevenHotFourSlices0R6T12.lean"
+'AK3.SSeven.FreeCap.BandDeletion.erase_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R12T18.olean" "AK3SSevenHotFourSlices0R12T18.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R18T24.olean" "AK3SSevenHotFourSlices0R18T24.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R24T30.olean" "AK3SSevenHotFourSlices0R24T30.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R30T33.olean" "AK3SSevenHotFourSlices0R30T33.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R33T34.olean" "AK3SSevenHotFourSlices0R33T34.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotFourSorted.olean" "AK3SSevenCurvHotFourSorted.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AddAndErase.olean" "AddAndErase.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R34T35.olean" "AK3SSevenHotFourSlices0R34T35.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R35T39.olean" "AK3SSevenHotFourSlices0R35T39.lean"
+'AK3.SSeven.FreeCap.BandDeletion.append_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BandDeletion.safe_then_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R39T40.olean" "AK3SSevenHotFourSlices0R39T40.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R40T42.olean" "AK3SSevenHotFourSlices0R40T42.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R42T43.olean" "AK3SSevenHotFourSlices0R42T43.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R43T44.olean" "AK3SSevenHotFourSlices0R43T44.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R44T45.olean" "AK3SSevenHotFourSlices0R44T45.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R45T47.olean" "AK3SSevenHotFourSlices0R45T47.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R47T51.olean" "AK3SSevenHotFourSlices0R47T51.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R51T52.olean" "AK3SSevenHotFourSlices0R51T52.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R52T53.olean" "AK3SSevenHotFourSlices0R52T53.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R53T54.olean" "AK3SSevenHotFourSlices0R53T54.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R54T62.olean" "AK3SSevenHotFourSlices0R54T62.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R62T64.olean" "AK3SSevenHotFourSlices0R62T64.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R64T65.olean" "AK3SSevenHotFourSlices0R64T65.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R65T70.olean" "AK3SSevenHotFourSlices0R65T70.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R70T72.olean" "AK3SSevenHotFourSlices0R70T72.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R72T79.olean" "AK3SSevenHotFourSlices0R72T79.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R79T81.olean" "AK3SSevenHotFourSlices0R79T81.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R81T85.olean" "AK3SSevenHotFourSlices0R81T85.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R85T86.olean" "AK3SSevenHotFourSlices0R85T86.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R86T87.olean" "AK3SSevenHotFourSlices0R86T87.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R87T88.olean" "AK3SSevenHotFourSlices0R87T88.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R88T89.olean" "AK3SSevenHotFourSlices0R88T89.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R89T90.olean" "AK3SSevenHotFourSlices0R89T90.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R90T92.olean" "AK3SSevenHotFourSlices0R90T92.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R92T93.olean" "AK3SSevenHotFourSlices0R92T93.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R93T100.olean" "AK3SSevenHotFourSlices0R93T100.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R100T103.olean" "AK3SSevenHotFourSlices0R100T103.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R103T104.olean" "AK3SSevenHotFourSlices0R103T104.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R104T107.olean" "AK3SSevenHotFourSlices0R104T107.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R107T108.olean" "AK3SSevenHotFourSlices0R107T108.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R108T112.olean" "AK3SSevenHotFourSlices0R108T112.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R112T113.olean" "AK3SSevenHotFourSlices0R112T113.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R113T115.olean" "AK3SSevenHotFourSlices0R113T115.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R115T120.olean" "AK3SSevenHotFourSlices0R115T120.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R120T125.olean" "AK3SSevenHotFourSlices0R120T125.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R125T127.olean" "AK3SSevenHotFourSlices0R125T127.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R127T129.olean" "AK3SSevenHotFourSlices0R127T129.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R129T132.olean" "AK3SSevenHotFourSlices0R129T132.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R132T139.olean" "AK3SSevenHotFourSlices0R132T139.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R139T147.olean" "AK3SSevenHotFourSlices0R139T147.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R147T155.olean" "AK3SSevenHotFourSlices0R147T155.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices0R155T160.olean" "AK3SSevenHotFourSlices0R155T160.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R0T1.olean" "AK3SSevenHotFourSlices1R0T1.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R1T4.olean" "AK3SSevenHotFourSlices1R1T4.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R4T6.olean" "AK3SSevenHotFourSlices1R4T6.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R6T7.olean" "AK3SSevenHotFourSlices1R6T7.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R7T9.olean" "AK3SSevenHotFourSlices1R7T9.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R9T19.olean" "AK3SSevenHotFourSlices1R9T19.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R19T22.olean" "AK3SSevenHotFourSlices1R19T22.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R22T25.olean" "AK3SSevenHotFourSlices1R22T25.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R25T26.olean" "AK3SSevenHotFourSlices1R25T26.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R26T27.olean" "AK3SSevenHotFourSlices1R26T27.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R27T30.olean" "AK3SSevenHotFourSlices1R27T30.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R30T31.olean" "AK3SSevenHotFourSlices1R30T31.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R31T32.olean" "AK3SSevenHotFourSlices1R31T32.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R32T34.olean" "AK3SSevenHotFourSlices1R32T34.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R34T35.olean" "AK3SSevenHotFourSlices1R34T35.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R35T36.olean" "AK3SSevenHotFourSlices1R35T36.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R36T37.olean" "AK3SSevenHotFourSlices1R36T37.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R37T43.olean" "AK3SSevenHotFourSlices1R37T43.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R43T44.olean" "AK3SSevenHotFourSlices1R43T44.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R44T45.olean" "AK3SSevenHotFourSlices1R44T45.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R45T52.olean" "AK3SSevenHotFourSlices1R45T52.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R52T57.olean" "AK3SSevenHotFourSlices1R52T57.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R57T58.olean" "AK3SSevenHotFourSlices1R57T58.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R58T65.olean" "AK3SSevenHotFourSlices1R58T65.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R65T68.olean" "AK3SSevenHotFourSlices1R65T68.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R68T70.olean" "AK3SSevenHotFourSlices1R68T70.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R70T71.olean" "AK3SSevenHotFourSlices1R70T71.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R71T72.olean" "AK3SSevenHotFourSlices1R71T72.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R72T73.olean" "AK3SSevenHotFourSlices1R72T73.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R73T74.olean" "AK3SSevenHotFourSlices1R73T74.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R74T77.olean" "AK3SSevenHotFourSlices1R74T77.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R77T79.olean" "AK3SSevenHotFourSlices1R77T79.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R79T80.olean" "AK3SSevenHotFourSlices1R79T80.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R80T85.olean" "AK3SSevenHotFourSlices1R80T85.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R85T93.olean" "AK3SSevenHotFourSlices1R85T93.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R93T100.olean" "AK3SSevenHotFourSlices1R93T100.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R100T105.olean" "AK3SSevenHotFourSlices1R100T105.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R105T109.olean" "AK3SSevenHotFourSlices1R105T109.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R109T110.olean" "AK3SSevenHotFourSlices1R109T110.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R110T111.olean" "AK3SSevenHotFourSlices1R110T111.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R111T119.olean" "AK3SSevenHotFourSlices1R111T119.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R119T127.olean" "AK3SSevenHotFourSlices1R119T127.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R127T136.olean" "AK3SSevenHotFourSlices1R127T136.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R136T139.olean" "AK3SSevenHotFourSlices1R136T139.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R139T140.olean" "AK3SSevenHotFourSlices1R139T140.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R140T142.olean" "AK3SSevenHotFourSlices1R140T142.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R142T143.olean" "AK3SSevenHotFourSlices1R142T143.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotFourSlices1R143T146.olean" "AK3SSevenHotFourSlices1R143T146.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ExactPartners.olean" "ExactPartners.lean"
+'AK3.SSeven.FreeCap.ScaffoldBands.used_onPairs' does not depend on any axioms
+'AK3.SSeven.FreeCap.ScaffoldBands.pointwise_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ScaffoldList.olean" "ScaffoldList.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotFourComplete01.olean" "AK3SSevenCurvHotFourComplete01.lean"
+'AK3.SSeven.FreeCap.ScaffoldBands.scaffold_pair_rule' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.ScaffoldBands.scaffold_ports' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.ScaffoldBands.scaffold_ports_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AugmentedList.olean" "AugmentedList.lean"
+'AK3.SSeven.FreeCap.ScaffoldBands.base_band_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ScaffoldBands.augmented_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ScaffoldBands.actual_safe_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "BaseConnected.olean" "BaseConnected.lean"
+'AK3.SSeven.FreeCap.ScaffoldBands.base_inner_to_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ScaffoldBands.base_component_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "BaseFaceCount.olean" "BaseFaceCount.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotThree.olean" "AK3SSevenCurvHotThree.lean"
+'AK3.SSeven.FreeCap.BaseZero.augmentedFaceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BaseZero.base_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CyclicWalk.olean" "CyclicWalk.lean"
+'AK3.SSeven.FreeCap.BaseZero.walk_wrap' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.BaseZero.outer_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BaseZero.inner_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "VertexLabels.olean" "VertexLabels.lean"
+'AK3.SSeven.FreeCap.BaseZero.rotation_preserves_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BaseZero.core_target_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "NodeInventory.olean" "NodeInventory.lean"
+'AK3.SSeven.FreeCap.BaseZero.nodes_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BaseZero.nodes_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BaseZero.nodes_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CloseBase.olean" "CloseBase.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotThreeCover.olean" "AK3SSevenCurvHotThreeCover.lean"
+'AK3.SSeven.FreeCap.BaseZero.vertex_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BaseZero.base_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.BaseZero.collapse_seam_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SlotReturn.olean" "SlotReturn.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotThreeLocal.olean" "AK3SSevenCurvHotThreeLocal.lean"
+'AK3.SSeven.FreeCap.SlotPrune.first_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SlotPrune.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SlotOrbit.olean" "SlotOrbit.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotThreeFirstData0.olean" "AK3SSevenCurvHotThreeFirstData0.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotThreePackedRoster.olean" "AK3SSevenCurvHotThreePackedRoster.lean"
+'AK3.SSeven.FreeCap.SlotPrune.project_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SlotPrune.retainedOrbitEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotThreeFirstData1.olean" "AK3SSevenCurvHotThreeFirstData1.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SlotFaces.olean" "SlotFaces.lean"
+'AK3.SSeven.FreeCap.SlotPrune.track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SlotPrune.prune_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotThreeSuffix.olean" "AK3SSevenCurvHotThreeSuffix.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ExactPrune.olean" "ExactPrune.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "EmptyOrbits.olean" "EmptyOrbits.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R0T24.olean" "AK3SSevenHotThreeSlices0R0T24.lean"
+'AK3.SSeven.FreeCap.SlotPrune.exact_retained_mates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SlotPrune.exact_face_prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R24T59.olean" "AK3SSevenHotThreeSlices0R24T59.lean"
+'AK3.SSeven.FreeCap.SlotPrune.misses_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SlotPrune.missing_cycle_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R59T85.olean" "AK3SSevenHotThreeSlices0R59T85.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R85T115.olean" "AK3SSevenHotThreeSlices0R85T115.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R115T131.olean" "AK3SSevenHotThreeSlices0R115T131.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R131T157.olean" "AK3SSevenHotThreeSlices0R131T157.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R157T176.olean" "AK3SSevenHotThreeSlices0R157T176.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R176T203.olean" "AK3SSevenHotThreeSlices0R176T203.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R203T222.olean" "AK3SSevenHotThreeSlices0R203T222.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R222T246.olean" "AK3SSevenHotThreeSlices0R222T246.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R246T290.olean" "AK3SSevenHotThreeSlices0R246T290.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R290T306.olean" "AK3SSevenHotThreeSlices0R290T306.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R306T341.olean" "AK3SSevenHotThreeSlices0R306T341.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R341T371.olean" "AK3SSevenHotThreeSlices0R341T371.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R371T398.olean" "AK3SSevenHotThreeSlices0R371T398.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R398T408.olean" "AK3SSevenHotThreeSlices0R398T408.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R408T432.olean" "AK3SSevenHotThreeSlices0R408T432.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R432T457.olean" "AK3SSevenHotThreeSlices0R432T457.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R457T489.olean" "AK3SSevenHotThreeSlices0R457T489.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R489T512.olean" "AK3SSevenHotThreeSlices0R489T512.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R512T556.olean" "AK3SSevenHotThreeSlices0R512T556.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices0R556T566.olean" "AK3SSevenHotThreeSlices0R556T566.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R0T8.olean" "AK3SSevenHotThreeRoster0R0T8.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R8T20.olean" "AK3SSevenHotThreeRoster0R8T20.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R20T32.olean" "AK3SSevenHotThreeRoster0R20T32.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R32T44.olean" "AK3SSevenHotThreeRoster0R32T44.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R44T56.olean" "AK3SSevenHotThreeRoster0R44T56.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R56T68.olean" "AK3SSevenHotThreeRoster0R56T68.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R68T80.olean" "AK3SSevenHotThreeRoster0R68T80.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R80T92.olean" "AK3SSevenHotThreeRoster0R80T92.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R92T104.olean" "AK3SSevenHotThreeRoster0R92T104.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R104T116.olean" "AK3SSevenHotThreeRoster0R104T116.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R116T128.olean" "AK3SSevenHotThreeRoster0R116T128.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R128T140.olean" "AK3SSevenHotThreeRoster0R128T140.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R140T152.olean" "AK3SSevenHotThreeRoster0R140T152.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R152T164.olean" "AK3SSevenHotThreeRoster0R152T164.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R164T176.olean" "AK3SSevenHotThreeRoster0R164T176.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R176T188.olean" "AK3SSevenHotThreeRoster0R176T188.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R188T192.olean" "AK3SSevenHotThreeRoster0R188T192.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R192T200.olean" "AK3SSevenHotThreeRoster0R192T200.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster0R200T208.olean" "AK3SSevenHotThreeRoster0R200T208.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R0T20.olean" "AK3SSevenHotThreeSlices1R0T20.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R20T48.olean" "AK3SSevenHotThreeSlices1R20T48.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R48T89.olean" "AK3SSevenHotThreeSlices1R48T89.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R89T110.olean" "AK3SSevenHotThreeSlices1R89T110.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R110T134.olean" "AK3SSevenHotThreeSlices1R110T134.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R134T171.olean" "AK3SSevenHotThreeSlices1R134T171.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R171T206.olean" "AK3SSevenHotThreeSlices1R171T206.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R206T214.olean" "AK3SSevenHotThreeSlices1R206T214.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R214T245.olean" "AK3SSevenHotThreeSlices1R214T245.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R245T271.olean" "AK3SSevenHotThreeSlices1R245T271.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R271T290.olean" "AK3SSevenHotThreeSlices1R271T290.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R290T314.olean" "AK3SSevenHotThreeSlices1R290T314.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R314T351.olean" "AK3SSevenHotThreeSlices1R314T351.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R351T363.olean" "AK3SSevenHotThreeSlices1R351T363.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R363T374.olean" "AK3SSevenHotThreeSlices1R363T374.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R374T389.olean" "AK3SSevenHotThreeSlices1R374T389.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R389T419.olean" "AK3SSevenHotThreeSlices1R389T419.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R419T429.olean" "AK3SSevenHotThreeSlices1R419T429.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R429T448.olean" "AK3SSevenHotThreeSlices1R429T448.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R448T453.olean" "AK3SSevenHotThreeSlices1R448T453.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R453T465.olean" "AK3SSevenHotThreeSlices1R453T465.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R465T477.olean" "AK3SSevenHotThreeSlices1R465T477.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R477T495.olean" "AK3SSevenHotThreeSlices1R477T495.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R495T514.olean" "AK3SSevenHotThreeSlices1R495T514.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R514T540.olean" "AK3SSevenHotThreeSlices1R514T540.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R540T584.olean" "AK3SSevenHotThreeSlices1R540T584.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R584T608.olean" "AK3SSevenHotThreeSlices1R584T608.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R608T617.olean" "AK3SSevenHotThreeSlices1R608T617.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeSlices1R617T619.olean" "AK3SSevenHotThreeSlices1R617T619.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R0T12.olean" "AK3SSevenHotThreeRoster1R0T12.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R12T24.olean" "AK3SSevenHotThreeRoster1R12T24.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R24T36.olean" "AK3SSevenHotThreeRoster1R24T36.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R36T48.olean" "AK3SSevenHotThreeRoster1R36T48.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R48T60.olean" "AK3SSevenHotThreeRoster1R48T60.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R60T72.olean" "AK3SSevenHotThreeRoster1R60T72.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R72T84.olean" "AK3SSevenHotThreeRoster1R72T84.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R84T96.olean" "AK3SSevenHotThreeRoster1R84T96.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R96T108.olean" "AK3SSevenHotThreeRoster1R96T108.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R108T120.olean" "AK3SSevenHotThreeRoster1R108T120.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R120T132.olean" "AK3SSevenHotThreeRoster1R120T132.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R132T144.olean" "AK3SSevenHotThreeRoster1R132T144.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R144T156.olean" "AK3SSevenHotThreeRoster1R144T156.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R156T168.olean" "AK3SSevenHotThreeRoster1R156T168.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R168T180.olean" "AK3SSevenHotThreeRoster1R168T180.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R180T192.olean" "AK3SSevenHotThreeRoster1R180T192.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R192T204.olean" "AK3SSevenHotThreeRoster1R192T204.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenHotThreeRoster1R204T208.olean" "AK3SSevenHotThreeRoster1R204T208.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "OrbitBalance.olean" "OrbitBalance.lean"
+'AK3.SSeven.FreeCap.SlotPrune.orbit_card_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SlotPrune.lost_card_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotThreeComplete0.olean" "AK3SSevenCurvHotThreeComplete0.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ComponentBalance.olean" "ComponentBalance.lean"
+'AK3.SSeven.FreeCap.SlotPrune.mixEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SlotPrune.comp_card_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "EulerTransfer.olean" "EulerTransfer.lean"
+'AK3.SSeven.FreeCap.SlotPrune.prune_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SlotPrune.actual_prune_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SlotPrune.collapse_pruned_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FiberCensus.olean" "FiberCensus.lean"
+'AK3.SSeven.FreeCap.ComponentCensus.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ComponentCensus.nonnegative_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "BandCensus.olean" "BandCensus.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvHotThreeComplete1.olean" "AK3SSevenCurvHotThreeComplete1.lean"
+'AK3.SSeven.FreeCap.ComponentCensus.edge_same' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.ComponentCensus.sum_pieceGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ComponentCensus.piece_gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ActualCensus.olean" "ActualCensus.lean"
+'AK3.SSeven.FreeCap.ComponentCensus.collapse_components_ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FiberOrbits.olean" "FiberOrbits.lean"
+'AK3.SSeven.FreeCap.ComponentCensus.orbitFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ComponentCensus.local_v_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ComponentCensus.local_f_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FiberConnected.olean" "FiberConnected.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDartVertex.olean" "AK3SSevenCurvDartVertex.lean"
+'AK3.SSeven.FreeCap.ComponentCensus.fiber_connected' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FiberBands.olean" "FiberBands.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDartChart.olean" "AK3SSevenCurvDartChart.lean"
+'AK3.SSeven.FreeCap.ComponentCensus.local_e_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ComponentCensus.local_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ComponentCensus.local_comp_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FiberMate.olean" "FiberMate.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AK3SSevenCurvDartSphere.olean" "AK3SSevenCurvDartSphere.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FaceCoordinates.olean" "FaceCoordinates.lean"
+'AK3.SSeven.FreeCap.ComponentCensus.local_used_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ComponentCensus.bands_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ComponentCensus.all_pieces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ActualComponents.olean" "ActualComponents.lean"
+'AK3.SSeven.FreeCap.ComponentCensus.collapse_each_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RegionChange.olean" "RegionChange.lean"
+'AK3.SSeven.FreeCap.FaceRegions.deletionRegionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.FaceRegions.prunedRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ExactRegions.olean" "ExactRegions.lean"
+'AK3.SSeven.Curvature.advance_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.Curvature.advance_reverse_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "MarkedIntervals.olean" "MarkedIntervals.lean"
+'AK3.SSeven.FreeCap.FaceRegions.after_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.FaceRegions.innerRegion_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.FaceRegions.reducedFaceRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RegionCoverage.olean" "RegionCoverage.lean"
+'AK3.SSeven.Curvature.MarkedRelativeMap.internal_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.Curvature.MarkedRelativeMap.interval_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.Curvature.MarkedRelativeMap.certified_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ActualWeights.olean" "ActualWeights.lean"
+'AK3.SSeven.FreeCap.FaceRegions.every_region_has_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.FaceRegions.original_face_has_pruned_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FaceReading.olean" "FaceReading.lean"
+'AK3.SSeven.FreeCap.FaceRegions.readings_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.FaceRegions.exception_region_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.FaceRegions.collapse_with_region_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CoeffBands.olean" "CoeffBands.lean"
+'AK3.SSeven.Curvature.endpoints_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.Curvature.MarkedRelativeMap.interval_mass_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.Curvature.MarkedRelativeMap.vertexChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DiagramMass.olean" "DiagramMass.lean"
+'AK3.SSeven.FreeCap.CoeffErasure.coeff_both_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.CoeffErasure.stable_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DeletedQuotient.olean" "DeletedQuotient.lean"
+'AK3.SSeven.FreeCap.CoeffErasure.component_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.CoeffErasure.exact_global_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ExactCharges.olean" "ExactCharges.lean"
+'AK3.SSeven.Curvature.MarkedRelativeMap.actual_interval_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "MarkedSphere.olean" "MarkedSphere.lean"
+'AK3.SSeven.FreeCap.CoeffErasure.erased_coefficients_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.CoeffErasure.marked_charge_after_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CoeffLedger.olean" "CoeffLedger.lean"
+'AK3.SSeven.Curvature.no_marked_relative_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RawSigns.olean" "RawSigns.lean"
+'AK3.SSeven.FreeCap.CoeffErasure.five_face_zero' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.CoeffErasure.collapse_stable_region_ledger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AK3.SSeven.FreeCap.CoeffErasure.stable_pieces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DualCount.olean" "DualCount.lean"
+'AK3.SSeven.Curvature.factor_same_from_raw_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.Curvature.signedMarkedMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Incidence.dual_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Incidence.partition_boundary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "BoundaryCharges.olean" "BoundaryCharges.lean"
+'AK3.SSeven.FreeCap.Incidence.boundaryToRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Incidence.boundary_events_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Incidence.region_charge_from_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ActualCount.olean" "ActualCount.lean"
+'AK3.SSeven.FreeCap.Incidence.full_comp_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Incidence.incidence_boundary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "IncGraph.olean" "IncGraph.lean"
+'AK3.SSeven.FreeCap.Incidence.half_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Incidence.incidence_is_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ActualTree.olean" "ActualTree.lean"
+'AK3.SSeven.FreeCap.Incidence.exact_incidence_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Incidence.exact_incidence_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SummedCharges.olean" "SummedCharges.lean"
+'AK3.SSeven.FreeCap.Incidence.sum_charge_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Incidence.actual_boundary_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "WeightedLeaf.olean" "WeightedLeaf.lean"
+'AK3.SSeven.FreeCap.Incidence.active_acyclic' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Incidence.active_leaf_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ExtractException.olean" "ExtractException.lean"
+'AK3.SSeven.FreeCap.Incidence.extract_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ActualException.olean" "ActualException.lean"
+'AK3.SSeven.FreeCap.Incidence.collapse_exception_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiteralCorners.olean" "LiteralCorners.lean"
+'AK3.SSeven.FreeCap.LiteralCorners.literal_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralCorners.coefficient_negative' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralCorners.signed_scaffold_spelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AnchoredMate.olean" "AnchoredMate.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CornerRouting.olean" "CornerRouting.lean"
+'AK3.SSeven.FreeCap.LiteralCorners.route_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralCorners.route_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralCorners.cornerEvents_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Anchored.read_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Anchored.sewn_stable_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CornerBalance.olean" "CornerBalance.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AnchoredFaces.olean" "AnchoredFaces.lean"
+'AK3.SSeven.FreeCap.LiteralCorners.split_boundary_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralCorners.nonzero_hit_has_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralCorners.collapse_corner_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleCharges.olean" "DipoleCharges.lean"
+'AK3.SSeven.FreeCap.Anchored.exception_read_inner' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.Anchored.unhit_row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AnchoredComponent.olean" "AnchoredComponent.lean"
+'AK3.SSeven.FreeCap.LiteralCorners.mirrored_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralCorners.erasing_mirror_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Anchored.closed_faces_hit_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Anchored.collapse_has_anchored_stable_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AnchoredGaps.olean" "AnchoredGaps.lean"
+'AK3.SSeven.FreeCap.Anchored.literal_gap_right_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Anchored.unhit_face_one_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AnchoredDemand.olean" "AnchoredDemand.lean"
+'AK3.SSeven.FreeCap.Anchored.demand_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Anchored.relator_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AnchoredSeal.olean" "AnchoredSeal.lean"
+'AK3.SSeven.FreeCap.Anchored.literal_demand_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Anchored.collapse_literal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SewnLocalEuler.olean" "SewnLocalEuler.lean"
+'AK3.SSeven.FreeCap.Anchored.smoothing_zero_of_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Anchored.inactive_interval_smoothing_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamDual.olean" "SeamDual.lean"
+'AK3.SSeven.FreeCap.Seam.gap_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.actual_dual_base_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamPull.olean" "SeamPull.lean"
+'AK3.SSeven.FreeCap.Seam.pull_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.pull_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamMatching.olean" "SeamMatching.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamOrder.olean" "SeamOrder.lean"
+'AK3.SSeven.FreeCap.Seam.matching_gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.pull_append_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.sublist_adjacent_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamStep.olean" "SeamStep.lean"
+'AK3.SSeven.FreeCap.Seam.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamAlternating.olean" "SeamAlternating.lean"
+'AK3.SSeven.FreeCap.Seam.lift_cancel_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamSchedule.olean" "SeamSchedule.lean"
+'AK3.SSeven.FreeCap.Seam.stage_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.exact_seam_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamPruned.olean" "SeamPruned.lean"
+'AK3.SSeven.FreeCap.Seam.exact_inner_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.exact_inner_seam_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamSigned.olean" "SeamSigned.lean"
+'AK3.SSeven.FreeCap.Seam.spliced_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.signed_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.scheduled_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamPortMate.olean" "SeamPortMate.lean"
+'AK3.SSeven.FreeCap.Seam.fromStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamGaps.olean" "SeamGaps.lean"
+'AK3.SSeven.FreeCap.Seam.literal_gap_right_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.unhit_face_one_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamDemand.olean" "SeamDemand.lean"
+'AK3.SSeven.FreeCap.Seam.demand_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.relator_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamDemandSeal.olean" "SeamDemandSeal.lean"
+'AK3.SSeven.FreeCap.Seam.literal_demand_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Seam.collapse_literal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamSeal.olean" "SeamSeal.lean"
+'AK3.SSeven.FreeCap.Seam.exact_inner_planar_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SplitSeam.olean" "SplitSeam.lean"
+'AK3.SSeven.FreeCap.SeamBoundary.regionTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SeamBoundary.boundary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ForestCard.olean" "ForestCard.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RegionGluing.olean" "RegionGluing.lean"
+'AK3.SSeven.FreeCap.SeamBoundary.coefficient_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SeamBoundary.coefficient_region_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SeamBoundary.acyclic_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RegionWeight.olean" "RegionWeight.lean"
+'AK3.SSeven.FreeCap.SeamBoundary.region_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "BoundaryWeight.olean" "BoundaryWeight.lean"
+'AK3.SSeven.FreeCap.SeamBoundary.boundary_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SeamBoundary.weight_has_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SeamForest.olean" "SeamForest.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiteralBoundary.olean" "LiteralBoundary.lean"
+'AK3.SSeven.FreeCap.SeamBoundary.charged_boundary_has_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "MirrorBoundary.olean" "MirrorBoundary.lean"
+'AK3.SSeven.FreeCap.SeamBoundary.compEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SeamBoundary.partition_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SeamBoundary.remove_mirrored_pair_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SingleBoundary.olean" "SingleBoundary.lean"
+'AK3.SSeven.FreeCap.SeamBoundary.component_one_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.SeamBoundary.collapse_single_literal_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleComponent.olean" "DipoleComponent.lean"
+'AK3.SSeven.FreeCap.Dipole.comp_join_after_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Dipole.comp_split_or_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleEuler.olean" "DipoleEuler.lean"
+DipoleEuler.lean:7:0: warning: automatically included section variable(s) unused in theorem `AK3.SSeven.FreeCap.Dipole.switched_faces`:
+  [Finite D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AK3.SSeven.FreeCap.Dipole.switched_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Dipole.split_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleContract.olean" "DipoleContract.lean"
+'AK3.SSeven.FreeCap.Dipole.contract_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleNested.olean" "DipoleNested.lean"
+'AK3.SSeven.FreeCap.Dipole.nested_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Dipole.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipolePackets.olean" "DipolePackets.lean"
+'AK3.SSeven.FreeCap.Dipole.packet_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleSuppress.olean" "DipoleSuppress.lean"
+'AK3.SSeven.FreeCap.Dipole.interval_of_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Dipole.suppress_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleGap.olean" "DipoleGap.lean"
+'AK3.SSeven.FreeCap.Dipole.interval_gap_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Dipole.splice_common_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Dipole.mirrored_turn_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleSurgery.olean" "DipoleSurgery.lean"
+'AK3.SSeven.FreeCap.Dipole.exact_contract_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Dipole.dipole_surgery' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipolePruned.olean" "DipolePruned.lean"
+'AK3.SSeven.FreeCap.Dipole.original_outside_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.Dipole.remove_empty_packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleSeal.olean" "DipoleSeal.lean"
+'AK3.SSeven.FreeCap.Dipole.remove_two_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleCanonical.olean" "DipoleCanonical.lean"
+'AK3.SSeven.FreeCap.Dipole.mirror_shape' depends on axioms: [propext]
+'AK3.SSeven.FreeCap.Dipole.mirror_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleMirror.olean" "DipoleMirror.lean"
+'AK3.SSeven.FreeCap.Dipole.remove_reversed_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleBothGaps.olean" "DipoleBothGaps.lean"
+'AK3.SSeven.FreeCap.Dipole.both_packet_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "DipoleLabels.olean" "DipoleLabels.lean"
+'AK3.SSeven.FreeCap.Dipole.suppression_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiteralMirrorTable.olean" "LiteralMirrorTable.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.all_literal_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralMirror.mirror_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RowMirror.olean" "RowMirror.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.row_sign' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralMirror.actual_mirror_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CutMirror.olean" "CutMirror.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.cut_inv' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralMirror.cut_last' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "PhysicalClock.olean" "PhysicalClock.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.clock_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralMirror.cut_read' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiteralPairing.olean" "LiteralPairing.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.literal_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralMirror.literal_pairs_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ActualRotation.olean" "ActualRotation.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.away_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralMirror.surgical_rotation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "OffsetPair.olean" "OffsetPair.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.paired_at_reverse_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiteralApplication.olean" "LiteralApplication.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.literal_tasks_nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralMirror.literal_tasks_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CommonWrap.olean" "CommonWrap.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ActualSeamDipole.olean" "ActualSeamDipole.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.actual_seam_dipole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralMirror.common_packet_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiteralMirror.actual_common_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "WrappedCharges.olean" "WrappedCharges.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.common_literal_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiteralMirrorSeal.olean" "LiteralMirrorSeal.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.actual_literal_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SurvivingSlots.olean" "SurvivingSlots.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "PhysicalGap.olean" "PhysicalGap.lean"
+'AK3.SSeven.FreeCap.ReducedPreparation.exact_removed_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ReducedPreparation.surviving_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ReducedPreparation.exception_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SupportTransfer.olean" "SupportTransfer.lean"
+'AK3.SSeven.FreeCap.LiteralMirror.actual_after_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ReducedPreparation.suppression_preserves_other_ports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AK3.SSeven.FreeCap.ReducedPreparation.actual_support_preserved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SurvivingRows.olean" "SurvivingRows.lean"
+'AK3.SSeven.FreeCap.ReducedPreparation.brought_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ReducedPreparation.surviving_exception_letter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AK3.SSeven.FreeCap.ReducedPreparation.strictly_fewer_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RestrictedMatching.olean" "RestrictedMatching.lean"
+'AK3.SSeven.FreeCap.ReducedPreparation.outside_inverse_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AK3.SSeven.FreeCap.ReducedPreparation.surviving_exception_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ReducedOrbit.olean" "ReducedOrbit.lean"
+'AK3.SSeven.FreeCap.ReducedPreparation.reduced_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ReadyReduced.olean" "ReadyReduced.lean"
+'AK3.SSeven.FreeCap.ReducedPreparation.ready_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "PaddedEuler.olean" "PaddedEuler.lean"
+'AK3.SSeven.FreeCap.ReducedPreparation.padded_from_pruned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ReducedPreparation.padding_preserves_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "PaddedReduction.olean" "PaddedReduction.lean"
+'AK3.SSeven.FreeCap.ReducedPreparation.padded_literal_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ReductionLedgerSeed.olean" "ReductionLedgerSeed.lean"
+'AK3.SSeven.FreeCap.ReducedPreparation.padded_row_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.ReducedPreparation.reduced_inner_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveBoundary.olean" "LiveBoundary.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.coefficient_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.coefficient_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveRegionBalance.olean" "LiveRegionBalance.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.total_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.live_region_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveSelect.olean" "LiveSelect.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.select_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveCorners.olean" "LiveCorners.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "AfterDipoleSelect.olean" "AfterDipoleSelect.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.after_dipole_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.actual_dipole_reselect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.live_rim_is_literal_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveCornerSeal.olean" "LiveCornerSeal.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.actual_dipole_corner_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveInitial.olean" "LiveInitial.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.initial_literal_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveMinimum.olean" "LiveMinimum.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.live_count_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.minimum_literal_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveSurgeryRotation.olean" "LiveSurgeryRotation.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.liveAway_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.live_surgical_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.live_distinct_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveSurgery.olean" "LiveSurgery.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.remove_live_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveDescent.olean" "LiveDescent.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.live_dipole_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.minimum_no_live_dipole' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "MinimumReduced.olean" "MinimumReduced.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.literal_sign_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.minimum_is_literal_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.reduced_literal_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "MarkedRowSeed.olean" "MarkedRowSeed.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.rowMark_exact' depends on axioms: [propext, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.stable_row_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.live_marked_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RawMarkSeparation.olean" "RawMarkSeparation.lean"
+'AK3.SSeven.FreeCap.LiveBoundary.raw_marks_force_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.LiveBoundary.raw_mark_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RawChartCore.olean" "RawChartCore.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChartCheck0.olean" "ChartCheck0.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChartCheck1.olean" "ChartCheck1.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChartCheck2.olean" "ChartCheck2.lean"
+'AK3.SSeven.FreeCap.RawChart.check1' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChartCheck3.olean" "ChartCheck3.lean"
+'AK3.SSeven.FreeCap.RawChart.check0' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChartCheck4.olean" "ChartCheck4.lean"
+'AK3.SSeven.FreeCap.RawChart.check2' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChartCheck5.olean" "ChartCheck5.lean"
+'AK3.SSeven.FreeCap.RawChart.check3' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChartCheck6.olean" "ChartCheck6.lean"
+'AK3.SSeven.FreeCap.RawChart.check4' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RawCoefficientLedger.olean" "RawCoefficientLedger.lean"
+'AK3.SSeven.FreeCap.RawChart.check5' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CoeffCheck0.olean" "CoeffCheck0.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CoeffCheck1.olean" "CoeffCheck1.lean"
+'AK3.SSeven.FreeCap.RawChart.check6' depends on axioms: [propext, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CoeffCheck2.olean" "CoeffCheck2.lean"
+'AK3.SSeven.FreeCap.RawChart.coeff_check1' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CoeffCheck3.olean" "CoeffCheck3.lean"
+'AK3.SSeven.FreeCap.RawChart.coeff_check0' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CoeffCheck4.olean" "CoeffCheck4.lean"
+'AK3.SSeven.FreeCap.RawChart.coeff_check3' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CoeffCheck5.olean" "CoeffCheck5.lean"
+'AK3.SSeven.FreeCap.RawChart.coeff_check2' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CoeffCheck6.olean" "CoeffCheck6.lean"
+'AK3.SSeven.FreeCap.RawChart.coeff_check4' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RawChartVerified.olean" "RawChartVerified.lean"
+'AK3.SSeven.FreeCap.RawChart.coeff_check5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.port_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.inverse_chart_forces_raw_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "MarkedEdgeAdapter.olean" "MarkedEdgeAdapter.lean"
+'AK3.SSeven.FreeCap.RawChart.coeff_check6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.chart_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.chart_reduced_at_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ActualChartStep.olean" "ActualChartStep.lean"
+'AK3.SSeven.FreeCap.RawChart.chart_next_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.chart_band_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ActualStableDarts.olean" "ActualStableDarts.lean"
+'AK3.SSeven.FreeCap.RawChart.actualDarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.dart_chart_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.dart_chart_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "StableRimStep.olean" "StableRimStep.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChartDartLaws.olean" "ChartDartLaws.lean"
+'AK3.SSeven.FreeCap.RawChart.dart_chart_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.dart_chart_opposite_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.stable_retained_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.vertex_on_actual_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveVertexReturn.olean" "LiveVertexReturn.lean"
+'AK3.SSeven.FreeCap.RawChart.live_vertex_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveVertexOrbits.olean" "LiveVertexOrbits.lean"
+'AK3.SSeven.FreeCap.RawChart.vertex_same_iff_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.rimFromVertex_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SelectedRims.olean" "SelectedRims.lean"
+'AK3.SSeven.FreeCap.RawChart.selected_rim_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.selectedVertexRimEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SelectedMap.olean" "SelectedMap.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CoeffRouteBinding.olean" "CoeffRouteBinding.lean"
+'AK3.SSeven.FreeCap.RawChart.chosen_chart_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.chosen_chart_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.chosen_vertices_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "StableEuler.olean" "StableEuler.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SelectedSuppression.olean" "SelectedSuppression.lean"
+'AK3.SSeven.FreeCap.RawChart.raw_first_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.firstCorner_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "LiveCornerTotal.olean" "LiveCornerTotal.lean"
+'AK3.SSeven.FreeCap.RawChart.keepChosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.compressed_keeps_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.selected_stable_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "StableFaceOrbits.olean" "StableFaceOrbits.lean"
+'AK3.SSeven.FreeCap.RawChart.checked_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.actual_corner_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "RimPhase.olean" "RimPhase.lean"
+'AK3.SSeven.FreeCap.RawChart.chosen_faces_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "StableEdgeCount.olean" "StableEdgeCount.lean"
+'AK3.SSeven.FreeCap.RawChart.phase_on_rim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.selected_phase_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.chosen_edge_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.exact_chosen_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChosenEulerAfterSuppression.olean" "ChosenEulerAfterSuppression.lean"
+'AK3.SSeven.FreeCap.RawChart.chosen_euler_after_suppression' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "OrbitCoordinates.olean" "OrbitCoordinates.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChosenConnected.olean" "ChosenConnected.lean"
+'AK3.SSeven.FreeCap.RawChart.orbitCoords_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.orbitCoords_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.chosen_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "ChosenVertexPhase.olean" "ChosenVertexPhase.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "CompressionFaces.olean" "CompressionFaces.lean"
+'AK3.SSeven.FreeCap.RawChart.compressedFacesEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.chosenCompressedFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.chosen_rim_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.fixed_vertex_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.ordinary_not_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "KeptDegree.olean" "KeptDegree.lean"
+'AK3.SSeven.FreeCap.RawChart.ordinary_kept_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.exceptional_seed_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "SkipCancellation.olean" "SkipCancellation.lean"
+'AK3.SSeven.FreeCap.RawChart.skipped_turn_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.markedChosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "KeptCounts.olean" "KeptCounts.lean"
+'AK3.SSeven.FreeCap.RawChart.card_kept_darts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.exact_compressed_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "FaceCoordinatesChosen.olean" "FaceCoordinatesChosen.lean"
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "VertexCoordinatesChosen.olean" "VertexCoordinatesChosen.lean"
+'AK3.SSeven.FreeCap.RawChart.geometricVertexPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.geometric_vertex_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.geometric_ordinary_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "GeometricPhase.olean" "GeometricPhase.lean"
+'AK3.SSeven.FreeCap.RawChart.ray_index_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.physicalFaceIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "GeometricFaces.olean" "GeometricFaces.lean"
+'AK3.SSeven.FreeCap.RawChart.geometric_phase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.geometric_ordinary_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.geometricFacePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.geometric_face_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.geometric_face_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "TerminalAssembly.olean" "TerminalAssembly.lean"
+'AK3.SSeven.FreeCap.RawChart.chosen_curvature_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.yQ_ne_one_by_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.FreeCap.RawChart.common_nonconjugate_by_curvature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "EndpointReplay.olean" "EndpointReplay.lean"
+'AK3.SSeven.literal_route_and_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "EndpointConclusion.olean" "EndpointConclusion.lean"
+'AK3.SSeven.Endpoint.fixed_endpoint_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AK3.SSeven.Endpoint.fixed_endpoint_word_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "MoveForcingTerminal.olean" "MoveForcingTerminal.lean"
+'AK3.SSeven.Endpoint.SubSynthesis.fixed_endpoint_alternating_or_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+"$LEAN_BIN" -j1 -s 32768 -T 1000000 -o "Import034.olean" "Import034.lean"
+'AK3.SSeven.Endpoint.SubSynthesis.fixed_endpoint_alternating_or_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
