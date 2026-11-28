@@ -47,12 +47,17 @@ theorem matrix_images :
     matrixProbe f * (matrixProbe r)^3 = 1 ∧ (matrixProbe r)^9 = 1 ∧
     (matrixProbe r : M).trace = 3 ∧ (matrixProbe e : M).trace = 10 := by decide +kernel
 
+/-- Traces in any finite matrix dimension agree for conjugate units. -/
+theorem trace_of_conjugate {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommSemiring R]
+    {A B : (Matrix ι ι R)ˣ} (h : IsConj A B) : (A : Matrix ι ι R).trace = (B : Matrix ι ι R).trace := by
+  obtain ⟨g,heq⟩ := isConj_iff.mp h
+  have traces := congrArg (fun a : (Matrix ι ι R)ˣ => (a : Matrix ι ι R).trace) heq
+  exact (Matrix.trace_units_conj g (A : Matrix ι ι R)).symm.trans traces
+
 private theorem matrix_separates : ¬ IsConj (matrixProbe r) (matrixProbe e) := by
   intro h
-  obtain ⟨g,heq⟩ := isConj_iff.mp h
-  have traces := congrArg (fun a : Mˣ => (a : M).trace) heq
-  change (((g : M) * (matrixProbe r : M) * (↑g⁻¹ : M))).trace = (matrixProbe e : M).trace at traces
-  rw [Matrix.trace_units_conj,matrix_images.2.2.1,matrix_images.2.2.2] at traces
+  have traces := trace_of_conjugate h
+  rw [matrix_images.2.2.1,matrix_images.2.2.2] at traces
   exact (by decide : (3 : ZMod 19) ≠ 10) traces
 
 private theorem kills_at_residue {G : Type*} [Group G] (φ : F →* G) {m a : ℕ}

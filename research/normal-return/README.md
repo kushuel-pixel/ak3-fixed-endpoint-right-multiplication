@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -84,3 +84,5 @@ lake env bash -ec '
 同じ14点で生成元の作用を変えると、指数40を含む $k\equiv4\pmod{12}$ も排除できる。今回は $r$ が2点を固定し、$e$ が全点を動かす。[指数40の証明と前の作用との比較](deep-return-ja.md#指数40を同じ14点の別の作用で排除する)
 
 指数48では、30点の置換と19を法とする行列の両方が右の区間を排除する。二つの検査が効く指数は異なり、合わせると周期2520に残る剰余は35個になる。[指数48の二つの証明](deep-return-ja.md#指数48を二つの有限群で排除する)
+
+指数54で見つけた二つの行列検査を加えると、右の区間を渡れる指数は180の非零倍数に限られる。有限検査に残る剰余と、その先を見分けられる有限群の条件も検証した。[指数54と180の倍数条件](deep-return-ja.md#指数54を排除すると180の倍数が残る)

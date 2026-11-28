@@ -269,6 +269,17 @@ theorem finite_conj_at_zero {G : Type*} [Group G] [Finite G] (φ : F →* G) (hf
     _ = ((φ Y)^3)⁻¹ * (φ e * (φ Y)^4) := by rw [hr]; group
     _ = φ e := by rw [move]; group
 
+/-- A finite probe cannot separate the two final words if the middle word
+and the power used to form it both commute with the image of every word. -/
+theorem finite_conj_of_central_power {G : Type*} [Group G] [Finite G] {k : ℤ} (φ : F →* G)
+    (middle : ∀ w, Commute (φ (powerCandidate k)) (φ w))
+    (power : ∀ w, Commute ((φ r)^k) (φ w)) : IsConj (φ r) (φ e) := by
+  have cancel : φ (powerCandidate k) * ((φ r)^k)⁻¹ = φ f := by simp [powerCandidate]
+  apply transfer_from_killed (u := f) (Or.inl ey_f) φ _ finite_conj_at_zero
+  intro w
+  rw [← cancel]
+  exact (middle w).mul_left (power w).inv_left
+
 /-- For any bound on the size of the finite target groups, all multiples
 of B! pass these necessary right-hand conjugacy tests simultaneously. -/
 theorem bounded_finite_tests {G : Type*} [Group G] [Finite G] (B : ℕ) (t : ℤ)
@@ -277,17 +288,17 @@ theorem bounded_finite_tests {G : Type*} [Group G] [Finite G] (B : ℕ) (t : ℤ
     IsConj (φ r) (φ e) := by
   have period : (φ r)^B.factorial = 1 := orderOf_dvd_iff_pow_eq_one.mp
     ((orderOf_dvd_natCard _).trans (Nat.dvd_factorial Nat.card_pos size))
-  have same : φ (powerCandidate ((B.factorial : ℤ)*t)) = φ f := by
-    rw [powerCandidate,map_mul,map_zpow,zpow_mul,zpow_natCast,period,one_zpow,mul_one]
-  rw [same] at central
-  exact transfer_from_killed (u := f) (Or.inl ey_f) φ central finite_conj_at_zero
+  apply finite_conj_of_central_power φ central
+  intro w
+  rw [zpow_mul,zpow_natCast,period,one_zpow]
+  exact Commute.one_left _
 
 open Lean in
 run_cmd do
   for n in [``left_height,``right_iff_conj,``central_image_test,``fails_one_generator,
       ``power_left,``cyclic_right,``cyclic_not_left,``power_sieve,
       ``small_powers_excluded,``first_positive_survivor,``sieve_period,``survivors_per_period,
-      ``finite_conj_at_zero,``bounded_finite_tests] do
+      ``finite_conj_at_zero,``finite_conj_of_central_power,``bounded_finite_tests] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => [``propext,``Classical.choice,``Quot.sound].contains a) do
       throwError m!"unexpected axioms for {n}: {axs}"
