@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -78,3 +78,5 @@ lake env bash -ec '
 任意の経路で、どちらかの行に短い出口語 $e$ が共役・反転を許して現れることと、元の固定端点への到達が同値になる。第二語が $e$ になった時点の第一語は、第二語を固定したまま $f$ に戻せる。[一行だけを目標にできる理由と次の問い](deep-return-ja.md#どちらかの行に出口語が現れるか)
 
 同じ中間語 $u$ を二つの区間で使うと、第二語を合わせる際の符号が一意に決まる。二つの無限族を両側から絞り、有限群の大きさに上限を設けた共役検査の限界も証明した。[中間語の条件と具体的な排除](deep-return-ja.md#同じ中間語を両側から絞る)
+
+前の11作用を通った $u=f r^{22}$ は、14点の作用で右の区間から排除される。同じ証明は $k\equiv1\pmod7$ のすべてに適用できる。[固定点で指数22を排除する証明](deep-return-ja.md#指数22を14点の固定点で排除する)
