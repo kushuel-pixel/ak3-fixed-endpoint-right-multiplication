@@ -133,7 +133,7 @@ theorem relative_turn :
 
 theorem first_displacement : action (state route).1 (0,false) = (-511/192,true) := by decide +kernel
 
-private theorem affine_coordinate (w : F) :
+theorem affine_coordinate (w : F) :
     ∃ a c : ℚ, ∀ p : Point, (action w p).1 = a*p.1+c := by
   induction w using FreeGroup.induction_on with
   | one => exact ⟨1,0,fun p => by simp⟩
@@ -271,7 +271,7 @@ private theorem guard_run (ms : List Move) (p : GroupState) (n : ℕ) (h : guard
   | cons m ms ih =>
     simpa only [groupRun,aCount,Nat.add_assoc] using ih _ _ (guard_step m p n h)
 
-private theorem normal_x {w : F} (hw : w ∈ fNormal) : ex w = 0 := by
+theorem normal_x {w : F} (hw : w ∈ fNormal) : ex w = 0 := by
   let χ : F →* Multiplicative ℤ := FreeGroup.lift (fun i => Multiplicative.ofAdd (if i=0 then 1 else 0))
   have hf : χ f = 1 := ex_f
   have incl : fNormal ≤ χ.ker := Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr hf)
