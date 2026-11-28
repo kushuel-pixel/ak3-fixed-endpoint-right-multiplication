@@ -16,6 +16,8 @@ This is a necessary condition for reaching the specified endpoint. Existence of 
 
 ## Reproduce
 
+On Windows, use `git clone -c core.longpaths=true https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication.git` to enable long paths for this checkout.
+
 Use Git, elan, Python 3, and GNU Make in a POSIX shell. The repository pins Lean 4.35.0 and the mathlib revision. All 925 project modules needed by the theorem are plain Lean sources in [proof/](proof/). Run from the repository root.
 
 ```sh
