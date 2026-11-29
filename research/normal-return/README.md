@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -112,5 +112,9 @@ $k=6$ では、補正に $B$ を一つ入れる位置を自由に選べる場合
 $B$ を逆向きに一つ入れた $u=fr^k A^i B^{-1} A^\ell$ は、$6\mid k$ なら、すべての整数 $i,\ell$ で第一段を通り、同じ $u$ を固定する第二段は不達になる。新しい11点作用では $A$ の像は恒等置換、$f$ と $B$ の像は同じ位数4の置換である。$6\mid k$ なら $r^k$ も恒等置換になるので、$B^{-1}$ が $f$ をちょうど打ち消す。一方、$r^6$ は恒等置換で $e^6$ は点を動かす。前回と合わせ、$k=6$ の補正語を $A^{\pm1},B^{\pm1}$ で書いて第二段を渡るには、$B$ または $B^{-1}$ の文字が合計で少なくとも二つ必要になる。[逆向きの証明と正負を合わせた定理](AK3LiftInverseCorrection.lean)
 
 任意の符号付き補正語 $w(A,B)$ について、$s_A,s_B$ をそれぞれの正味の個数とする。11点作用で $fr^k w(A,B)$ が全点を固定する条件は、ちょうど $k\equiv0\pmod6$ かつ $s_B\equiv3\pmod4$。このとき、$A$ と $B^4$ の正規閉包の任意の元を右に掛けても不達が続く。さらに $k\equiv6\pmod{18}$ では、第二段を渡るなら、同じ $w$ で $s_A\not\equiv0\pmod7$ と $s_B\not\equiv3\pmod4$ の両方が必要になる。前者は以前の9点作用から従う。たとえば $k=6$ の $AB$ は両方の個数条件を満たすが、前回の全配置の定理がこれを排除する。[11点検査の正確な範囲と二つの必要条件](AK3LiftInverseCorrection.lean)
+
+$k=6$ で $B$ と $B^{-1}$ の間に $A^j$ を挟むと、$BA^jB^{-1}$ と $B^{-1}A^jB$ は、どちらも全整数 $j$ で第一段を通り、同じ第一語を固定した第二段は不達になる。前者では $j$ を7で、後者では4で割った余りをそれぞれ覆った。$j=3$ で二語の正味の個数は同じ $(3,0)$ になる。法7の一つの作用では前者の中間語が $6I$ に写り、$r,e$ のトレースは5と2になる。別の作用では後者の中間語が $6I$ に写り、トレースは4と6になる。それぞれ反対向きの中間語はスカラー行列にならない。[正負の向きと同じ指数を比較するLean証明](AK3LiftOppositePair.lean)
+
+$fr^k B^h A^j B^{-h}$ への拡張も証明した。順向きは $k\equiv6\pmod{63},\ h\equiv1\pmod{84}$、逆向きは $k\equiv6\pmod8,\ h\equiv-1\pmod{276}$ で同じ結論になる。また $k\equiv6\pmod{60}$ で内側の $j$ が9の倍数なら、$fr^k A^i(gA^jg^{-1})A^\ell$ の $i,\ell$ を任意の整数、$g$ を元の自由群の任意の語にしても第二段は不達になる。これは以前の $A^9$ の共役を許した定理から従う。[周期を動かした定理と外側にも補正を入れる場合](AK3LiftOppositePair.lean)
 
 三段経路で両側を通れる補正 $c$ の存在は未決。原始語が初めて現れる右乗法4回目の枝では、別担当が同じ補正で三つの係数を同時に0にできるかを調べている。[別担当の対象と検証範囲](https://github.com/kushuel-pixel/vesta-lean-verification/blob/ed6c3190e69b4149beb393dcc70f7732a28a25c9/research/ak3-central-edges/2026-11-21/AK3_HOME_EXIT_PRIMITIVE_FOUR_2026-11-29/18-triple/START_HERE_ja.md)
