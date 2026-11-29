@@ -33,20 +33,45 @@ private theorem read {G : Type*} [Group G] (φ : F →* G) {m : ℕ} (h : (φ dx
     (Set.singleton_subset_iff.mpr (by change φ (dx^m) = 1; rwa [map_pow]))
   exact congrArg (QuotientGroup.lift _ φ sub) same
 
+private theorem normal_of_same_image {m : ℕ} {v c : F} (hv : v ∈ rowNormal dx)
+    (same : rowProjection (dx^m) c = rowProjection (dx^m) v) : c ∈ rowNormal dx := by
+  let π := rowProjection dx
+  have ha : π dx = 1 := (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure (Set.mem_singleton _))
+  exact (QuotientGroup.eq_one_iff _).mp
+    ((read π (by rw [ha,one_pow]) same).trans ((QuotientGroup.eq_one_iff _).mpr hv))
+
 /-- A certificate for any correction word v also excludes every correction with
 the same image modulo Aᵐ. The conjugators in v are unrestricted. -/
 theorem of_separating_action {G : Type*} [Group G] (φ : F →* G) (k : ℤ) {m : ℕ} {v c : F}
     (hv : v ∈ rowNormal dx) (period : (φ dx)^m = 1) (killed : φ (powerCandidate k * v) = 1)
     (apart : ¬ IsConj (φ r) (φ e)) (same : rowProjection (dx^m) c = rowProjection (dx^m) v) :
     Block r f (powerCandidate k * c) ∧ ¬ Block (powerCandidate k * c) r e := by
-  let π := rowProjection dx
-  have ha : π dx = 1 := (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure (Set.mem_singleton _))
-  have hc : c ∈ rowNormal dx := (QuotientGroup.eq_one_iff _).mp
-    ((read π (by rw [ha,one_pow]) same).trans ((QuotientGroup.eq_one_iff _).mpr hv))
-  obtain ⟨left,right⟩ := AnchorWords.arbitrary_correction k hc
+  obtain ⟨left,right⟩ := AnchorWords.arbitrary_correction k (normal_of_same_image hv same)
   refine ⟨left,fun path => apart (conj_in_image φ ?_ (right.mp path))⟩
   rw [map_mul,read φ period same,← map_mul]
   exact killed
+
+/-- Central images suffice, including when the two endpoint images are
+distinguished by a linear invariant before quotienting by the center. -/
+theorem of_central_action {G : Type*} [Group G] (φ : F →* G) (k : ℤ) {m : ℕ} {v c : F}
+    (hv : v ∈ rowNormal dx) (period : (φ dx)^m ∈ Subgroup.center G)
+    (middle : φ (powerCandidate k * v) ∈ Subgroup.center G) (apart : ¬ IsConj (φ r) (φ e))
+    (same : rowProjection (dx^m) c = rowProjection (dx^m) v) :
+    Block r f (powerCandidate k * c) ∧ ¬ Block (powerCandidate k * c) r e := by
+  let q := QuotientGroup.mk' (Subgroup.center G)
+  let ψ := q.comp φ
+  have per : (ψ dx)^m = 1 := by
+    change (q (φ dx))^m = 1
+    rw [← map_pow]
+    exact (QuotientGroup.eq_one_iff _).mpr period
+  have central : φ (powerCandidate k * c) ∈ Subgroup.center G := by
+    apply (QuotientGroup.eq_one_iff _).mp
+    change ψ (powerCandidate k * c) = 1
+    rw [map_mul,read ψ per same,← map_mul]
+    exact (QuotientGroup.eq_one_iff _).mpr middle
+  have left := (AnchorWords.arbitrary_correction k (normal_of_same_image hv same)).1
+  exact ⟨left, fun right => apart (central_image_test ((block_iff_matches ..).mp left)
+    ((block_iff_matches ..).mp right) φ (fun w => (Subgroup.mem_center_iff.mp central (φ w)).symm))⟩
 
 abbrev Point := Fin 4 × ZMod 5
 
@@ -79,7 +104,7 @@ private theorem apart : ¬ IsConj (action r) (action e) := by
 
 def correction (g : F) (i j l : ℤ) : F := dx^i * (g * dx^j * g⁻¹) * dx^l
 
-private theorem correction_mem (g : F) (i j l : ℤ) : correction g i j l ∈ rowNormal dx := by
+theorem correction_mem (g : F) (i j l : ℤ) : correction g i j l ∈ rowNormal dx := by
   let N := rowNormal dx
   have ha : dx ∈ N := Subgroup.subset_normalClosure (Set.mem_singleton _)
   exact N.mul_mem (N.mul_mem (N.zpow_mem ha i)
@@ -206,7 +231,7 @@ theorem exists_killed_iff (i j l : ℤ) :
 
 open Lean in
 run_cmd do
-  for n in [``lift_mul, ``lift_fixed_iff, ``of_separating_action, ``readings,
+  for n in [``lift_mul, ``lift_fixed_iff, ``of_separating_action, ``of_central_action, ``correction_mem, ``readings,
       ``exceptional_class, ``all_mod_three, ``exceptional_x_powers, ``conjugator_class_mod_three,
       ``exists_killed_iff] do
     let axs ← collectAxioms n

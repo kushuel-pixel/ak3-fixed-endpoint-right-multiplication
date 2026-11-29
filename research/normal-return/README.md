@@ -10,7 +10,7 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 
 ### Lean 統合の参照点
 
-クラウドキットの基準は `093e85a` の `AK3LiftOuterPowers`。今回の拡張を統合するには、Lean 4.35.0 でその後に `AK3LiftAnchorWords`、`AK3LiftXSquare`、`AK3LiftCubicCover`、`AK3LiftThreeCycles` の順でビルドする。各ファイル末尾で主要定理の公理依存を検査する。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
+クラウドキットの基準は `093e85a` の `AK3LiftOuterPowers`。今回の拡張を統合するには、Lean 4.35.0 でその後に `AK3LiftAnchorWords`、`AK3LiftXSquare`、`AK3LiftCubicCover`、`AK3LiftThreeCycles`、`AK3LiftYConjugator` の順でビルドする。各ファイル末尾で主要定理の公理依存を検査する。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
 
 ### 統合後にもう一度問う不達
 
@@ -60,7 +60,24 @@ $j=1$ とし、$d=(i+\ell)\bmod 3$ で下表の作用を一つ選ぶ。$g$ が�
 
 **この判定は共役を何個掛けても使える。** 一つの行を選び、積の各因子 $g_t A^{k_t}g_t^{-1}$ で $g_t A g_t^{-1}$ が $a,b,b^{-1}$ のどれに写るかを読む。$a$ の符号付き指数和を $m$、$b$ の符号付き指数和を $n$ とすると、その行で中間語が消えるのは $m\equiv d,\ n\equiv1\pmod3$ のときに限る。例えば $H_+=g_+Ag_+^{-1}$、$H_-=g_-Ag_-^{-1}$ とすると、補正 $H_+ A H_- A^{-1} H_+$ は $d=0$ の行で排除される。因子の順序を変えても同じである。[任意長の積の判定 `product_test_iff`、`excludes_product`](AK3LiftThreeCycles.lean)
 
-次の具体例は $g=y,\ j=1,\ (i,\ell)=(2,0)$。20点の作用では和が2のため中間語が消えず、今回の6点の作用でも $y$ は指定の3点を目標に送らない。別の作用でこの中間語を消しつつ $r,e$ を区別できるかが残る。[3作用での $y$ の読み `generator_y_misses`](AK3LiftThreeCycles.lean)
+### 共役語 $g=y$ の全指数と平方の挿入
+
+**$g=y,\ j=1,\ (i,\ell)=(2,0)$ では第一段に到達し、第二段は不達である。** 中間語は $u=TA^2 yAy^{-1}$。20点と6点の置換で残ったこの例を、法83の可逆な2次行列で判定した。$x,y$ の像をそれぞれ $\left(\begin{smallmatrix}0&82\\1&19\end{smallmatrix}\right),\left(\begin{smallmatrix}22&35\\2&7\end{smallmatrix}\right)$ とすると、$A^2=-I$、$u=I$。$r,e$ のトレースは $75,39$ で、第二段に必要な共役が成り立たない。[指定例の行列値 `readings_210`](AK3LiftYConjugator.lean)
+
+**$g=y$ を固定すれば、すべての整数 $i,j,\ell$ で同じ結論になる。** $F/N_2$ で $A^i(yA^jy^{-1})A^\ell$ と同じ像を持つ任意の補正 $c$ にも適用できる。$j$ が偶数なら商で内側の $A^j$ が消え、既存の平方補正の定理を使う。奇数なら下表の該当する一行を使う。各行で $A^2=-I$、中間語はスカラー行列に写り、$r,e$ はトレースで区別できる。[全指数と平方補正 `all_mod_two`](AK3LiftYConjugator.lean)
+
+| $(i\bmod2,\ell\bmod2)$ | 行列の法 | $\operatorname{tr}(r),\operatorname{tr}(e)$ | 共役語 $y^{1+Pt}$ に使える周期 $P$ |
+|---|---:|---|---:|
+| $(0,0)$ | 83 | 75, 39 | 41 |
+| $(0,1)$ | 443 | 294, 99 | 221 |
+| $(1,0)$ | 19 | 12, 14 | 19 |
+| $(1,1)$ | 751 | 617, 194 | 375 |
+
+各行で $\varphi(y)^P$ は $\varphi(A)$ と可換であり、共役語を任意の整数 $t$ について $y^{1+Pt}$ に替えられる。例えば指定例と同じ偶奇なら $g=y^{-40}$ でもよい。より一般に選んだ作用で $\varphi(y)^{-1}\varphi(g)$ と $\varphi(A)$ が可換な場合、同じ判定が使える。商 $F/N_2$ で $g=A^a y A^b$ となる語に対しては、外側の指数を $i+a,\ell-a$ にずらすと全指数の結論が従う。[共役語の判定 `of_reading`、`y_powers`、`conjugator_class`](AK3LiftYConjugator.lean)
+
+**$j\equiv1\pmod3$ では、$A^{\pm3}$ の共役を何個挿入しても、外側の全9配置で第二段は不達である。** 指定例 $(2,1,0)\bmod3$ には13点の置換を使う。$x=(1\;2\;5\;4\;7\;8\;3\;9\;12)(6\;10)$、$y=(0\;1\;2\;3\;4)(5\;6\;7\;8\;9)(10\;11\;12)$ とすると、$A^3$ と $TA^2 y A y^{-1}$ はともに恒等置換に写る。$r$ の位数は8、$e$ は42なので共役になれない。この行では $y^{15t+1}$ もすべて同じ読みになる。残る8配置には7点の置換を一つ、法 $11,17,19,31,53,127,797$ の行列を一つずつ用いた。[13点の証拠と全9配置の証明 `cubic_readings`、`one_mod_three`](AK3LiftYConjugator.lean)
+
+次は $g=y,\ j\equiv2\pmod3$ でも、$F/N_3$ で同じ像を持つ**すべての補正語**について不達を示せるか。例えば $(i,j,\ell)=(0,2,1)$ の補正 $yA^2y^{-1}A$ を出発点にできる。挿入前の語については上記の全指数の定理で第二段不達が確定している。
 
 ### 共役を任意個に広げる問い
 
@@ -196,7 +213,7 @@ $4\mid j$ のとき、外側の和 $i+\ell$ が奇数なら法251の既存の証
 
 同じ二つの作用は、中央の $gA^jg^{-1}$ を $A^2$ の正規閉包に属する任意の語 $v$ に替えても効く。つまり、$A^2$ と $A^{-2}$ の共役を任意個、任意の順で掛けても、$fr^6 A^i v A^\ell$ は第一段を通り、第二段は不達になる（`square_corrections`）。[正規閉包に対する証明](AK3LiftOuterPowers.lean)
 
-再検査は下の「ソースと再検査」にあるコマンドをリポジトリのルートから実行する。`AK3LiftOuterPowers` が行列・置換の値と剰余類の被覆を検査し、続く `AK3LiftAnchorWords` が任意長の語への拡張と七つの置換作用を検査する。`AK3LiftXSquare` が共役語 $x^2$ の被覆を検査し、`AK3LiftCubicCover` が $F/N_3$ で残った剰余類と20点の作用の判定範囲を検査する。続く `AK3LiftThreeCycles` が3サイクルの移動と任意長の積の判定を検査する。各ファイルで公理を監査する。別担当が進めている「同じ補正で三つの係数を同時に0にできるか」の資料は、このREADME末尾にある。
+再検査は下の「ソースと再検査」にあるコマンドをリポジトリのルートから実行する。`AK3LiftOuterPowers` が行列・置換の値と剰余類の被覆を検査し、続く `AK3LiftAnchorWords` が任意長の語への拡張と七つの置換作用を検査する。`AK3LiftXSquare` が共役語 $x^2$ の被覆を検査し、`AK3LiftCubicCover` が $F/N_3$ で残った剰余類と20点の作用の判定範囲を検査する。続く `AK3LiftThreeCycles` が3サイクルの移動と任意長の積の判定を検査する。`AK3LiftYConjugator` は $g=y$ の四つの偶奇配置と、$j\equiv1\pmod3$ の外側の全9配置を検査する。各ファイルで公理を監査する。別担当が進めている「同じ補正で三つの係数を同時に0にできるか」の資料は、このREADME末尾にある。
 
 ## 結果
 
@@ -239,7 +256,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers AK3LiftAnchorWords AK3LiftXSquare AK3LiftCubicCover AK3LiftThreeCycles; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers AK3LiftAnchorWords AK3LiftXSquare AK3LiftCubicCover AK3LiftThreeCycles AK3LiftYConjugator; do
     lean -j1 -s 32768 -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
