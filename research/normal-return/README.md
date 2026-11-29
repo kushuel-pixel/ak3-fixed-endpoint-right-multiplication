@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -94,3 +94,11 @@ lake env bash -ec '
 指数を動かすと、全ての整数で中間語を止めつつ二語の固定位置を追える。元の二色を戻すと、全ての $k\ge100$ で固定点の差を残せる一方、中間語も色を動かす。負の最初の候補では二語とも固定点を持つ。[全整数のLean証明と正負の候補の検査](deep-return-ja.md#指数を動かして二色のズレを追う)
 
 色を座標ごとに塗り直すと、$k=1$ の実数直線で中間語を全点で止め、原点に二色の差を残せる。正負の最初の候補 $\pm183783600$ は有限直線の塗り直しで両方とも排除でき、$|k|<367567200$ の全域で右の区間は不達になる。[塗り方・検査の再実行・実数上の構成](deep-return-ja.md#中間語が全点の色を保つ塗り直し)
+
+第一語を途中で動かせる場合も、$u=fr^k$、$|k|<367567200$ として $(u,r)$ から第二語が $e$ に達するには、$u$ の正規閉包の外にある第一語を第二語へ掛ける一手が要る。終点で第一語がその正規閉包に戻る場合、その一手の前後に第一語への右乗法が必要になる。[公式手列での必要条件](AK3ReviewNormalClosure.lean)
+
+三段の経路では、第一段を終えたのと同じ語を第二段で固定する。$fr^k$ と $x^k y^{-1}$ の指数和はいずれも $(k,-1)$ だが、$|k|<367567200$ では前者は第一段だけ、後者は第二段だけを通れる。$k=2$ では、第一段を両方とも通る二語でも9点検査の反応が分かれ、10点検査では両方の第二段を排除できる。[同じ中間語での接続条件と具体例](AK3LiftSameMiddle.lean)
+
+三段経路の中間語は、共役と反転をそろえると $fr^k c$ と書ける。補正 $c$ は $[x,r]$ と $[y,r]$ の正規閉包をちょうど全体として動く。$k\equiv6\pmod 9$ では、$[y,r]$ と $[x,r]^7$ の共役や逆元を任意順に何個掛けても、第二段は不達。$k\equiv6\pmod{90}$ では、補正 $[x,r^{10}]$ が9点で動いても、10点では第二段が落ちる。補正 $[x,r]$ は同じ指数で両方の作用を動かすが、別の9点作用が第二段を排除する。この作用は $6\mid k$、$j\equiv1\pmod 9$ の全域で $fr^k[x,r]^j$ を排除する。[中間語を漏れなく表す定理と置換作用の証明](AK3LiftMiddleCorrections.lean)
+
+三段経路で両側を通れる補正 $c$ の存在は未決。原始語が初めて現れる右乗法4回目の枝では、別担当が同じ補正で三つの係数を同時に0にできるかを調べている。[別担当の対象と検証範囲](https://github.com/kushuel-pixel/vesta-lean-verification/blob/ed6c3190e69b4149beb393dcc70f7732a28a25c9/research/ak3-central-edges/2026-11-21/AK3_HOME_EXIT_PRIMITIVE_FOUR_2026-11-29/18-triple/START_HERE_ja.md)
