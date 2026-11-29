@@ -1,4 +1,4 @@
-import AK3LiftOppositePair
+import AK3LiftElevenMatrix
 
 /-! Unrestricted exterior powers of A around the conjugate of an interior A-power. -/
 namespace AK3.Lift.OuterPowers
@@ -961,6 +961,38 @@ theorem eleven_dvd_inner (g : F) (i j l : ℤ) (hj : j % 11 = 0)
     Block r f u ∧ ¬ Block u r e :=
   eleven_power_corrections i l (conjugated_power_mem g j hj) h₁
 
+/-- All exterior sums are excluded, including one modulo eleven. -/
+theorem eleventh_power_corrections (i l : ℤ) {v : F}
+    (hv : v ∈ Subgroup.normalClosure ({dx^(11 : ℕ)} : Set F)) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  by_cases hs : (i+l) % 11 = 1
+  · obtain ⟨G,inst,φ,period,base,apart⟩ := ElevenCertificate.witness
+    exact central_inner_group (m := 11) (a := 1) φ (central_of_one period)
+      (central_of_one (by simpa only [pow_one] using base)) apart i l hv hs
+  · exact eleven_power_corrections i l hv hs
+
+/-- Every multiple of eleven fails the second block for every conjugator. -/
+theorem eleven_dvd_inner_all (g : F) (i j l : ℤ) (hj : j % 11 = 0) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e :=
+  eleventh_power_corrections i l (conjugated_power_mem g j hj)
+
+/-- The interior exponent of any word in this family passing the right block is coprime to 2310. -/
+theorem necessary_coprime_2310 (g : F) (i j l : ℤ)
+    (right : Block (powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)) r e) :
+    Nat.Coprime j.natAbs 2310 := by
+  have atPrime (p : ℕ) (hp : Nat.Prime p) (exclude : j % p = 0 → False) : Nat.Coprime j.natAbs p :=
+    (hp.coprime_iff_not_dvd.mpr (fun h => exclude (Int.emod_eq_zero_of_dvd (Int.natCast_dvd.mpr h)))).symm
+  change Nat.Coprime j.natAbs (2 * 3 * 5 * 7 * 11)
+  simp only [Nat.coprime_mul_iff_right]
+  refine ⟨⟨⟨⟨?_,?_⟩,?_⟩,?_⟩,?_⟩
+  · exact atPrime 2 (by decide) (fun h => (even_inner g i j l h).2 right)
+  · exact atPrime 3 (by decide) (fun h => (three_dvd_inner g i j l h).2 right)
+  · exact atPrime 5 (by decide) (fun h => (five_dvd_inner g i j l h).2 right)
+  · exact atPrime 7 (by decide) (fun h => (seven_dvd_inner g i j l h).2 right)
+  · exact atPrime 11 (by decide) (fun h => (eleven_dvd_inner_all g i j l h).2 right)
+
 /-- Move just one exterior A from left to right, leaving both signed counts fixed. -/
 theorem placement_readings :
     let φ := action leftX leftY
@@ -983,7 +1015,8 @@ run_cmd do
       ``cube_corrections, ``three_dvd_inner, ``necessary_inner_exponent,
       ``fifth_power_corrections, ``five_dvd_inner, ``both_five_mod_six, ``both_orientations,
       ``squared_one_mod_three, ``necessary_squared_conjugator, ``two_mod_seven_obstruction,
-      ``squared_conjugator_errors, ``squared_conjugator, ``eleven_power_corrections, ``eleven_dvd_inner, ``placement_readings] do
+      ``squared_conjugator_errors, ``squared_conjugator, ``eleven_power_corrections, ``eleven_dvd_inner,
+      ``eleventh_power_corrections, ``eleven_dvd_inner_all, ``necessary_coprime_2310, ``placement_readings] do
     let axs ← collectAxioms n
     unless axs.all ([``propext,``Classical.choice,``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
