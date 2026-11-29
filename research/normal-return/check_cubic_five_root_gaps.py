@@ -36,6 +36,36 @@ def ideal_pivots(cube, interval, paths, zero):
     return echelon(rows, zero)
 
 
+def chain_action(model, roots, path):
+    """Solve the middle relation and diagonalize y on one maximal subset chain."""
+    vertices = [0]
+    for i in path:
+        vertices.append(vertices[-1] | (1 << i))
+    x = model.diag([prod((a for i, a in enumerate(roots) if not s & (1 << i)), start=model.one)
+                    for s in vertices])
+    size = len(vertices)
+    identity = model.diag([model.one] * size)
+    u = identity.copy()
+    for i in range(size-1):
+        u[i, i+1] = model.one
+    bands = [[(i, i+k) for i in range(size-k)] for k in range(2, size)]
+    y = complete_middle(model, x, POWER(x, 6), u, bands)
+    middle, a, z, r, e, d = model.words(x, y)
+    check(np.array_equal(middle, identity), "full middle relation")
+    basis = eigenbasis(y, model)
+    inv = model.inverse(basis)
+    n = inv @ d @ basis - identity
+    check(all(n[i, j] == model.zero for i in range(size) for j in range(size) if j-i < 2),
+          "D-I starts in degree two")
+    return vertices, y, a, z, r, e, d, basis, inv, n
+
+
+def gap_directions(y, n, endpoint, max_gap, zero):
+    """Top entries of the shifted commutators, scaled by the endpoint difference."""
+    return [endpoint * sum((n[0, i]*n[i, 5]*((y[i, i]/y[5, 5])**j - (y[0, 0]/y[i, i])**j)
+                            for i in (2, 3)), zero) for j in range(1, max_gap+1)]
+
+
 def main():
     field = fq_default_ctx(modulus=fmpz_mod_poly_ctx(3)(F14), var="t")
     model = Paths(field)
@@ -60,23 +90,8 @@ def main():
     cube, word = defaultdict(dict), defaultdict(dict)
     gaps, repaired = {}, {}
     for p in permutations(range(5)):
-        vertices = [0]
-        for i in p:
-            vertices.append(vertices[-1] | (1 << i))
-        x = model.diag([prod((a for i, a in enumerate(roots) if not s & (1 << i)), start=one)
-                        for s in vertices])
-        u = identity.copy()
-        for i in range(5):
-            u[i, i+1] = one
-        bands = [[(i, i+k) for i in range(6-k)] for k in range(2, 6)]
-        y = complete_middle(model, x, POWER(x, 6), u, bands)
-        middle, a, z, r, e, d = model.words(x, y)
-        check(np.array_equal(middle, identity), "full middle relation")
+        vertices, y, a, z, r, e, d, _, _, n = chain_action(model, roots, p)
         yi, di = model.inverse(y), model.inverse(d)
-        basis = eigenbasis(y, model)
-        n = model.inverse(basis) @ d @ basis - identity
-        check(all(n[i, j] == zero for i in range(6) for j in range(6) if j-i < 2),
-              "D-I starts in degree two")
         check(all(PowerBasis(field, y[i, i]/y[i+4, i+4]).evaluate(modulus) == zero for i in (0, 1)),
               "quartet modulus kills both degree-four eigenvalues")
 
@@ -104,8 +119,7 @@ def main():
         # Multiplying by the quartet modulus leaves only its top eigencoordinate.
         # The unitriangular eigenbasis fixes the top matrix unit.
         endpoint = scale * (left[5, 5] - e[0, 0]*w[5, 5])
-        gaps[p] = [endpoint * sum((n[0, i]*n[i, 5]*((y[i, i]/y[5, 5])**j - (y[0, 0]/y[i, i])**j)
-                                  for i in (2, 3)), zero) for j in range(1, 21)]
+        gaps[p] = gap_directions(y, n, endpoint, 20, zero)
 
     check(len(cube) == 243 and len(gaps) == 120, "all five-root intervals and maximal paths")
     for interval, terms in cube.items():
