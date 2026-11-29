@@ -8,11 +8,11 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 
 作業ブランチは `research/normal-return-lift`。いま調べている問いは、第二語を $r$ に固定して第一語を $f$ から $u$ に変えたあと、**その同じ $u$ を固定して第二語を $r$ から $e$ に変えられるか**。どちらの段も手数と途中の語長に上限はない。Lean では前者を `Block r f u`、後者を `Block u r e` と書く。[一段の操作の定義](AK3LiftRowBlocks.lean)
 
-いま残っている $g=y$ の三乗挿入の問いでは、27配置のうち $(0,2,1)\bmod3$ だけが候補に残る。180点の作用で $z_0$ を、標数3の29次の作用で $z_1$ を排除した。次の補正に必要な条件は二つある。[次に調べる補正の必要条件](#次に調べる補正の必要条件)・[残る一配置の目標・必要条件・足場](#残る一配置を調べる足場)
+いま残っている $g=y$ の三乗挿入の問いでは、27配置のうち $(0,2,1)\bmod3$ だけが候補に残る。180点と29次の両方を通る三因子の語 $z_2$ を、57次の作用で排除した。現在の具体例は、180点と九つの標数3の作用をすべて通る $z_*$。この語が固定商 $Q$ でも共役するかが次の問いである。[三因子の語と次の境界の候補](#三因子の語と次の境界の候補)・[残る一配置の目標・必要条件・足場](#残る一配置を調べる足場)
 
 ### Lean 統合の参照点
 
-クラウドキットの基準は `093e85a` の `AK3LiftOuterPowers`。今回の拡張を統合するには、Lean 4.35.0 でその後に `AK3LiftAnchorWords`、`AK3LiftXSquare`、`AK3LiftCubicCover`、`AK3LiftThreeCycles`、`AK3LiftYConjugator`、`AK3LiftCubicTarget`、`AK3LiftCubicConjugators`、`AK3LiftCubicTrial`、`AK3LiftCubicSecondTrial` の順でビルドする。各ファイル末尾で主要定理の公理依存を検査する。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
+クラウドキットの基準は `093e85a` の `AK3LiftOuterPowers`。今回の拡張を統合するには、Lean 4.35.0 でその後に `AK3LiftAnchorWords`、`AK3LiftXSquare`、`AK3LiftCubicCover`、`AK3LiftThreeCycles`、`AK3LiftYConjugator`、`AK3LiftCubicTarget`、`AK3LiftCubicConjugators`、`AK3LiftCubicTrial`、`AK3LiftCubicSecondTrial`、`AK3LiftCubicJointTrial`、`AK3LiftCubicShiftEquation` の順でビルドする。各ファイル末尾で主要定理の公理依存を検査する。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
 
 ### 統合後にもう一度問う不達
 
@@ -134,7 +134,29 @@ $z=(\prod_j D_{k_j}^{n_j})z_0$ とおき、同じ積を二つの作用で調べ�
 - **180点の作用では偶奇で完全に判定できる。** $k_j\equiv t\pmod 4$ ごとに $n_j$ を足した偶奇を $b_t$ とする。$zrz^{-1}=e$ がこの作用で成立するのは、$(b_0,b_1,b_2,b_3)$ が $(1,1,1,0)$ または $(1,1,0,1)$ のときに限る。特に異なる三つ以上の剰余類で奇数回が必要になる。[全添字・全整数回の同値定理 `shift_test_iff`](AK3LiftCubicTrial.lean)
 - **29次の作用は、添字 $-6,\ldots,6$ と合同な13類で作った部分群全体を排除する。** 法は $597871$ で、この作用で $y^{597871}=1$。これらの添字では各 $D_k$ が一つの行ベクトルを保存する。$z_0rz_0^{-1}$ はその行で測った値が非零の固定点を持ち、$e$ の固定点では値が零になる。従って、この13類の $D_k$ と逆元を任意順に何個掛けても $z_0$ を直せない。さらにどの添字でも $D_k^3$ はこの作用で消える。従って成功するリストには、**13類の外の添字で、回数が3の倍数でない項**が少なくとも一つ必要になる。[二つの条件を同じ挿入後の共役語から導く `necessary_shift_conditions`](AK3LiftCubicSecondTrial.lean)
 
-例えば $D_{236381}^{-1}z_0$ はこの29次の作用で $r$ を $e$ に共役するが、180点の作用では失敗する。$z_1$ は逆の組み合わせになる。次に残る問いは、上の二条件を同時に満たす積のうち、$Q$ 自身で共役に成功するものがあるか。$D_k$ を使う形は候補を探す一族であり、任意の挿入で実際に第二段を渡れるかも未解決である。[二つの作用を区別する具体例](AK3LiftCubicSecondTrial.lean)
+例えば $D_{236381}^{-1}z_0$ はこの29次の作用で $r$ を $e$ に共役するが、180点の作用では失敗する。$z_1$ は逆の組み合わせになる。以下では、両作用に同時に成功する積を追う。[二つの作用を区別する具体例](AK3LiftCubicSecondTrial.lean)
+
+### 三因子の語と次の境界の候補
+
+$$
+z_2=D_{120}^{-1}D_{-59}D_{-37}z_0 .
+$$
+
+$z_2$ は180点の作用と以前の29次の作用で、ともに $r$ を $e$ に共役する。180点の偶奇は $(1,1,0,1)$ で、同じ判定を通るには少なくとも三つの添字類が必要になる。この語は因子数でその下限を達成する。次に二組の28座標で同次座標を共有する57次の作用を作った。最初の組は以前の29次の作用と同じ行列で、二組目は $x$ の対角成分を $(t^{10},t^9,1)$、$y$ の係数 $c$ を $1091285$ とする。$Tv$ と $A^3$ は単位行列に写るが、$z_2r$ と $ez_2$ の $(28,56)$ 成分（0始まり）はそれぞれ $1,0$。よって $Q$ で $z_2rz_2^{-1}\ne e$。許されるどの三乗挿入の後でも、第二段の共役語に $z_2$ は使えない。[以前の両作用での等式](AK3LiftCubicSecondTrial.lean)・[固定商と挿入後の不等式](AK3LiftCubicJointTrial.lean)
+
+**Lean での一括排除。** $k=-13,\ldots,13\pmod{597871}$ の27類では各 $D_k$ が57次の同じ行ベクトルを保存する。$z_0rz_0^{-1}$ と $e$ の固定点でその行の値が異なるので、この27類から選んだ積では回数・順序・逆元を自由にしても第二段を渡れない。どの $D_k^3$ もこの作用で消えるため、通過には27類の外で回数が3の倍数でない項が要る。[部分群全体の排除と必要条件](AK3LiftCubicJointTrial.lean)
+
+**九つの作用による厳密計算。** 係数環と三つの上三角成分は以前の29次の作用と同じ形式にして、$x,y$ のパラメータを九通り選ぶ。各作用で $Tv=A^3=1$ を行列で検査する。積 $z=(\prod_j D_{k_j}^{n_j})z_0$ に対し $P(s)=\sum_j n_js^{k_j}$ と置くと、各作用での共役条件は
+$$
+(\alpha-1)P(\beta)=1,\qquad \alpha=e_{00},\quad\beta=y_{00}.
+$$
+実際、$D$ は上三角の右上に単元 $d$ を足す平行移動である。$y$ による共役はその量を $\beta$ 倍し、$e$ による共役は $\alpha$ 倍する。従って共役後に $e$ と比較した差は $d(1+(1-\alpha)P(\beta))$ になる。この導出を Lean の `conjugates_iff` で、可換環上の平行移動を忠実に表す任意の作用について証明した。さらに $Tv=A^3=1$ を満たす作用では、任意の三乗挿入に対する第二段の共役語にこの式が必要になる。[全添字・全整数回数の条件付き定理](AK3LiftCubicShiftEquation.lean)
+
+- 九つの式を標数3の126個の成分に展開すると、添字がすべて **$[-59,58]$** にあっても、すべて **$[-58,59]$** にあっても解はない。各区間に対し、その全118本の列を0、右辺を1に送る行を検査した。すべての作用で $\beta^{2391484}=1$ なので、この排除は添字をそれぞれ独立に法 $2391484$ で移した場合にも成り立つ。
+- **$[-59,59]$** に広げると、180点と九つの行列作用を同時に通る具体的な $z_*$ がある。添字の昇順に `boundary_word()` の回数を取り、積の右に $z_0$ を置く。非零の項は77個。両端を一つずつ落とした上の結果から、この族で同時通過するための最小の $\max_j |k_j|$ は59で、半径59では両端の添字が必要になる。
+- これらの118列の排除と77項の通過は、Python標準ライブラリによる有限体上の厳密計算で確認した。再検査はリポジトリのルートで `python3 research/normal-return/check_cubic_shift_window.py` を実行する。プログラムは二つの行の全内積を照合し、$z_*$ の共役等式を九つの作用で直接掛け直す。[係数・排除証明書・通過する語](check_cubic_shift_window.py)
+
+**次の問い。** この $z_*$ は固定商 $Q$ で $z_*rz_*^{-1}=e$ を満たすか。$D_k$ による補正は共役語を探す一族であり、残る配置で実際に第二段を渡れるかも引き続き未解決である。
 
 ### 他の担当の証明との照合
 
@@ -275,7 +297,7 @@ $4\mid j$ のとき、外側の和 $i+\ell$ が奇数なら法251の既存の証
 
 同じ二つの作用は、中央の $gA^jg^{-1}$ を $A^2$ の正規閉包に属する任意の語 $v$ に替えても効く。つまり、$A^2$ と $A^{-2}$ の共役を任意個、任意の順で掛けても、$fr^6 A^i v A^\ell$ は第一段を通り、第二段は不達になる（`square_corrections`）。[正規閉包に対する証明](AK3LiftOuterPowers.lean)
 
-再検査は下の「ソースと再検査」にあるコマンドをリポジトリのルートから実行する。`AK3LiftOuterPowers` が行列・置換の値と剰余類の被覆を検査し、続く `AK3LiftAnchorWords` が任意長の語への拡張と七つの置換作用を検査する。`AK3LiftXSquare` が共役語 $x^2$ の被覆を検査し、`AK3LiftCubicCover` が $F/N_3$ で残った剰余類と20点の作用の判定範囲を検査する。続く `AK3LiftThreeCycles` が3サイクルの移動と任意長の積の判定を検査する。`AK3LiftYConjugator` は $g=y$ の四つの偶奇配置と、$j\equiv1\pmod3$ の外側の全9配置、$j\equiv2\pmod3$ の8配置と残る1配置での挿入条件を検査する。`AK3LiftCubicTarget` は残る一配置の固定商と両順序の全反復回数、`AK3LiftCubicConjugators` は13語の部分群に対する共役語の排除と、交換子部分群が可換な像での共役を検査する。`AK3LiftCubicTrial` は180点の作用で法4の偶奇条件を検査し、`AK3LiftCubicSecondTrial` は29次の作用で補正の部分群を排除する。各ファイルで公理を監査する。別担当が進めている「同じ補正で三つの係数を同時に0にできるか」の資料は、このREADME末尾にある。
+再検査は下の「ソースと再検査」にあるコマンドをリポジトリのルートから実行する。`AK3LiftOuterPowers` が行列・置換の値と剰余類の被覆を検査し、続く `AK3LiftAnchorWords` が任意長の語への拡張と七つの置換作用を検査する。`AK3LiftXSquare` が共役語 $x^2$ の被覆を検査し、`AK3LiftCubicCover` が $F/N_3$ で残った剰余類と20点の作用の判定範囲を検査する。続く `AK3LiftThreeCycles` が3サイクルの移動と任意長の積の判定を検査する。`AK3LiftYConjugator` は $g=y$ の四つの偶奇配置と、$j\equiv1\pmod3$ の外側の全9配置、$j\equiv2\pmod3$ の8配置と残る1配置での挿入条件を検査する。`AK3LiftCubicTarget` は残る一配置の固定商と両順序の全反復回数、`AK3LiftCubicConjugators` は13語の部分群に対する共役語の排除と、交換子部分群が可換な像での共役を検査する。`AK3LiftCubicTrial` は180点の作用で法4の偶奇条件を検査し、`AK3LiftCubicSecondTrial` は29次の作用で13類の部分群を、`AK3LiftCubicJointTrial` は57次の作用で27類の部分群を排除する。`AK3LiftCubicShiftEquation` は、平行移動の読みが成立する任意の作用で積全体の共役条件を一つの式に帰着する。各ファイルで公理を監査する。別担当が進めている「同じ補正で三つの係数を同時に0にできるか」の資料は、このREADME末尾にある。
 
 ## 結果
 
@@ -318,7 +340,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers AK3LiftAnchorWords AK3LiftXSquare AK3LiftCubicCover AK3LiftThreeCycles AK3LiftYConjugator AK3LiftCubicTarget AK3LiftCubicConjugators AK3LiftCubicTrial AK3LiftCubicSecondTrial; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers AK3LiftAnchorWords AK3LiftXSquare AK3LiftCubicCover AK3LiftThreeCycles AK3LiftYConjugator AK3LiftCubicTarget AK3LiftCubicConjugators AK3LiftCubicTrial AK3LiftCubicSecondTrial AK3LiftCubicJointTrial AK3LiftCubicShiftEquation; do
     lean -j1 -s 32768 -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '

@@ -28,7 +28,7 @@ private def shift (a : ℕ) : ℕ :=
 
 /-- Two fourteen-coordinate vectors and a homogeneous coordinate. The five
 arguments encode the entries (00,01,02,11,12) of an upper triangular matrix. -/
-private def blocks (a b c d e : ℕ) : T := Table.from 29 3 fun i j =>
+def blocks (a b c d e : ℕ) : T := Table.from 29 3 fun i j =>
   if i < 14 then
     if j < 14 then trit (shift^[j] a) i
     else if j < 28 then trit (shift^[j-14] b) i else trit c i
@@ -55,29 +55,37 @@ private def unit (a b : T) (hl : a*b = 1 := by decide +kernel)
 /-- The triangular action in 29 homogeneous coordinates over the field of three elements. -/
 def at29 : F →* Tˣ := FreeGroup.lift fun i => if i = 0 then unit xMat xiMat else unit yMat yiMat
 
-private structure Reading (w : F) where
-  value : T
-  sound : (at29 w).val = value
+section Readings
+variable {n : ℕ} [Fact (n * (3*3) < base)]
 
-private def Reading.mul {u v : F} (a : Reading u) (b : Reading v) : Reading (u*v) :=
+structure MatrixReading (rep : F →* (Table n 3)ˣ) (w : F) where
+  value : Table n 3
+  sound : (rep w).val = value
+
+variable {rep : F →* (Table n 3)ˣ}
+
+def MatrixReading.mul {u v : F} (a : MatrixReading rep u) (b : MatrixReading rep v) : MatrixReading rep (u*v) :=
   ⟨a.value*b.value, by rw [map_mul,Units.val_mul,a.sound,b.sound]⟩
 
-local infixl:70 " ⋄ " => Reading.mul
-
-private def Reading.pow {u : F} (a : Reading u) (n : ℕ) : Reading (u^n) :=
+def MatrixReading.pow {u : F} (a : MatrixReading rep u) (n : ℕ) : MatrixReading rep (u^n) :=
   ⟨a.value^n, by rw [map_pow,Units.val_pow_eq_pow_val,a.sound]⟩
 
-private def Reading.cache {u : F} (a : Reading u) (v : T)
-    (h : a.value = v := by decide +kernel) : Reading u := ⟨v,a.sound.trans h⟩
+def MatrixReading.cache {u : F} (a : MatrixReading rep u) (v : Table n 3)
+    (h : a.value = v := by decide +kernel) : MatrixReading rep u := ⟨v,a.sound.trans h⟩
 
-private def Reading.rev {u : F} (a : Reading u) (b : T)
-    (hb : b*a.value = 1 := by decide +kernel) : Reading u⁻¹ := by
+def MatrixReading.rev {u : F} (a : MatrixReading rep u) (b : Table n 3)
+    (hb : b*a.value = 1 := by decide +kernel) : MatrixReading rep u⁻¹ := by
   refine ⟨b, ?_⟩
   rw [map_inv]
-  apply (at29 u).isUnit.mul_left_inj.mp
+  apply (rep u).isUnit.mul_left_inj.mp
   rw [← Units.val_mul,inv_mul_cancel,Units.val_one,a.sound,hb]
 
-private def Reading.rename {u v : F} (a : Reading u) (h : u = v) : Reading v := ⟨a.value, h ▸ a.sound⟩
+def MatrixReading.rename {u v : F} (a : MatrixReading rep u) (h : u = v) : MatrixReading rep v := ⟨a.value, h ▸ a.sound⟩
+
+end Readings
+
+private abbrev Reading := MatrixReading at29
+local infixl:70 " ⋄ " => MatrixReading.mul
 
 private def rx : Reading X := ⟨xMat,rfl⟩
 private def ry : Reading Y := ⟨yMat,rfl⟩
@@ -356,10 +364,39 @@ theorem single_shift_fails_at_180 : at180 (singleShiftTrial*r*singleShiftTrial�
   rw [exampleIndex_def]
   decide +kernel
 
+/-- A trial whose three shifts occupy the residue classes 0, 1, 3 modulo four. -/
+def tripleTrial : F :=
+  (Y^120 * discrepancy⁻¹ * (Y⁻¹)^120) * ((Y⁻¹)^59 * discrepancy * Y^59) *
+    ((Y⁻¹)^37 * discrepancy * Y^37) * trialWord
+
+theorem triple_as_shifts : tripleTrial = shiftProduct [(120,-1),(-59,1),(-37,1)] * trialWord := by
+  simp [tripleTrial,shiftProduct,translateD,mul_assoc]
+
+theorem triple_at_180 : at180 (tripleTrial*r*tripleTrial⁻¹) = at180 e := by
+  rw [triple_as_shifts]
+  exact (shift_test_iff _).mpr (by decide +kernel)
+
+private def factor1 : Reading (Y^120 * discrepancy⁻¹ * (Y⁻¹)^120) :=
+  ((ry.pow 120) ⋄ rdi ⋄ (ryi.pow 120)).cache tri(1,0,476098,1,0)
+
+private def factor2 : Reading ((Y⁻¹)^59 * discrepancy * Y^59) :=
+  ((ryi.pow 59) ⋄ rd ⋄ (ry.pow 59)).cache tri(1,0,413905,1,0)
+
+private def factor3 : Reading ((Y⁻¹)^37 * discrepancy * Y^37) :=
+  ((ryi.pow 37) ⋄ rd ⋄ (ry.pow 37)).cache tri(1,0,2250337,1,0)
+
+private def tripleRead : Reading tripleTrial :=
+  (factor1 ⋄ factor2 ⋄ factor3 ⋄ rz).cache tri(1,4714935,3230054,1,3448171)
+
+theorem triple_at_29 : at29 (tripleTrial*r*tripleTrial⁻¹) = at29 e := by
+  let common := tri(81,2871313,4242212,27,2170495)
+  exact conjugates_of_reading tripleRead ((by decide +kernel : tripleRead.value*rr.value = common).trans
+    (by decide +kernel : re.value*tripleRead.value = common).symm)
+
 open Lean in
 run_cmd do
   for n in [``excludes_corrections,``corrected_fails,``excludes_after_insertions,``corrected_fails_after_insertions,``necessary_shift_conditions,
-      ``corrected_fails_at_29,``single_shift_at_29,``single_shift_fails_at_180] do
+      ``corrected_fails_at_29,``single_shift_at_29,``single_shift_fails_at_180,``triple_at_180,``triple_at_29] do
     let axs ← collectAxioms n
     unless axs.all ([``propext, ``Classical.choice, ``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
