@@ -993,6 +993,57 @@ theorem necessary_coprime_2310 (g : F) (i j l : ℤ)
   · exact atPrime 7 (by decide) (fun h => (seven_dvd_inner g i j l h).2 right)
   · exact atPrime 11 (by decide) (fun h => (eleven_dvd_inner_all g i j l h).2 right)
 
+/-- Indexed by the exterior sum modulo thirteen. The permutation entry is the action on
+the projective line over the field of 25 elements. -/
+private def thirteen : Fin 13 → Probe := ![
+  .matrices 53 (unit !![0,52;1,23] !![23,1;52,0]) (unit !![0,26;2,14] !![14,27;51,0]),
+  .matrices 1117 (unit !![0,1116;1,491] !![491,1;1116,0]) (unit !![725,964;2,716] !![716,153;1115,725]),
+  .matrices 79 (unit !![0,78;1,37] !![37,1;78,0]) (unit !![19,62;1,74] !![74,17;78,19]),
+  .matrices 53 (unit !![0,52;1,26] !![26,1;52,0]) (unit !![49,50;1,27] !![27,3;52,49]),
+  .matrices 79 (unit !![0,76;1,28] !![62,1;26,0]) (unit !![47,16;2,36] !![36,63;77,47]),
+  .matrices 79 (unit !![0,78;1,10] !![10,1;78,0]) (unit !![19,66;3,77] !![77,13;76,19]),
+  .permutations 26 2
+    ([0,12,16,2,20,22,24,17,3,7,19,25].formPerm * [1,11,6,5,23,15,4,21,14,13,8,18].formPerm)
+    ([0,12,5,8,6,4,11,16,2,25,14,20].formPerm * [1,10,9,23,24,15,3,13,21,17,18,7].formPerm),
+  .matrices 13 (unit !![0,12;1,5] !![5,1;12,0]) (unit !![7,5;1,12] !![12,8;12,7]),
+  .matrices 53 (unit !![0,51;1,7] !![30,1;26,0]) (unit !![28,25;1,35] !![35,28;52,28]),
+  .matrices 13 (unit !![0,12;1,3] !![3,1;12,0]) (unit !![5,10;1,10] !![10,3;12,5]),
+  .matrices 181 (unit !![0,179;1,74] !![37,1;90,0]) (unit !![137,1;2,111] !![111,180;179,137]),
+  .matrices 53 (unit !![0,52;1,8] !![8,1;52,0]) (unit !![16,26;2,0] !![0,27;51,16]),
+  .matrices 13 (unit !![0,11;1,2] !![1,1;6,0]) (unit !![12,2;3,6] !![6,11;10,12])]
+
+set_option maxHeartbeats 8000000 in
+private theorem thirteen_valid (d : Fin 13) :
+    (Test.mk ⟨13,d.val,0,0⟩ (thirteen d)).Valid 0 := by
+  fin_cases d <;> decide +kernel
+
+/-- An arbitrary product of conjugates of A¹³ or its inverse is allowed in the middle. -/
+theorem thirteenth_power_corrections (i l : ℤ) {v : F}
+    (hv : v ∈ Subgroup.normalClosure ({dx^(13 : ℕ)} : Set F)) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  have pos : 0 < ((13 : ℕ) : ℤ) := by decide
+  let d := residue pos (i+l)
+  exact inner_probe (thirteen d) (thirteen_valid d) i l hv (residue_val pos (i+l)).symm
+
+/-- Every multiple of thirteen fails the second block for every conjugating word. -/
+theorem thirteen_dvd_inner (g : F) (i j l : ℤ) (hj : j % 13 = 0) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e :=
+  thirteenth_power_corrections i l (conjugated_power_mem g j hj)
+
+/-- A necessary condition on the interior exponent for an arbitrary conjugating word. -/
+theorem necessary_coprime_30030 (g : F) (i j l : ℤ)
+    (right : Block (powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)) r e) :
+    Nat.Coprime j.natAbs 30030 := by
+  change Nat.Coprime j.natAbs (2310 * 13)
+  apply Nat.coprime_mul_iff_right.mpr
+  refine ⟨necessary_coprime_2310 g i j l right, ?_⟩
+  apply Nat.Coprime.symm
+  apply (show Nat.Prime 13 by decide).coprime_iff_not_dvd.mpr
+  intro hd
+  exact (thirteen_dvd_inner g i j l (Int.emod_eq_zero_of_dvd (Int.natCast_dvd.mpr hd))).2 right
+
 /-- Move just one exterior A from left to right, leaving both signed counts fixed. -/
 theorem placement_readings :
     let φ := action leftX leftY
@@ -1016,7 +1067,8 @@ run_cmd do
       ``fifth_power_corrections, ``five_dvd_inner, ``both_five_mod_six, ``both_orientations,
       ``squared_one_mod_three, ``necessary_squared_conjugator, ``two_mod_seven_obstruction,
       ``squared_conjugator_errors, ``squared_conjugator, ``eleven_power_corrections, ``eleven_dvd_inner,
-      ``eleventh_power_corrections, ``eleven_dvd_inner_all, ``necessary_coprime_2310, ``placement_readings] do
+      ``eleventh_power_corrections, ``eleven_dvd_inner_all, ``necessary_coprime_2310,
+      ``thirteenth_power_corrections, ``thirteen_dvd_inner, ``necessary_coprime_30030, ``placement_readings] do
     let axs ← collectAxioms n
     unless axs.all ([``propext,``Classical.choice,``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
