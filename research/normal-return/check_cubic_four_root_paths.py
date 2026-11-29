@@ -16,9 +16,8 @@ PAIRS = tuple(combinations(range(4), 2))
 POWER = np.linalg.matrix_power
 
 
-def ordered_word(model, y, d, z, counts):
-    """Telescope the signed shifts, keeping all factors in file order."""
-    yi = model.inverse(y)
+def shift_walk(model, y, d, counts):
+    """Return the ordered product of d^n y for the entries n in counts."""
     blocks = {n: POWER(model.inverse(d) if n < 0 else d, abs(n)) @ y for n in set(counts)}
 
     @cache
@@ -31,7 +30,12 @@ def ordered_word(model, y, d, z, counts):
     walk = model.diag([model.one] * len(y))
     for j in range(0, len(counts), 12):
         walk = walk @ chunk(tuple(counts[j:j+12]))
-    return POWER(yi, 8646) @ walk @ POWER(yi, len(counts)-8646) @ z
+    return walk
+
+
+def ordered_word(model, y, d, z, counts):
+    yi = model.inverse(y)
+    return POWER(yi, 8646) @ shift_walk(model, y, d, counts) @ POWER(yi, len(counts)-8646) @ z
 
 
 def read_signed_factors(model, vertices, y, d, factors):
@@ -88,6 +92,8 @@ def evaluate(model, roots, vertices, edges, counts, repairs):
     y = complete_middle(model, x, POWER(x, 6), u, bands)
     middle, a, z, r, e, d = model.words(x, y)
     check(np.array_equal(middle, identity), "full middle relation")
+    check(all(d[i, j] == identity[i, j] for i, s in enumerate(vertices) for j, t in enumerate(vertices)
+              if (s ^ t).bit_count() < 2), "D-I starts in degree two")
     yi = model.inverse(y)
 
     @cache
@@ -114,10 +120,8 @@ def evaluate(model, roots, vertices, edges, counts, repairs):
     for tag, rows in repairs.items():
         corrected = identity
         for gap, row in enumerate(rows, 1):
-            for k, n in enumerate(row):
-                if n:
-                    c = comm(k, k+gap)
-                    corrected = corrected @ (c if n == 1 else model.inverse(c))
+            # The k-th commutator is y^k [D_0,D_gap] y^-k.
+            corrected = corrected @ shift_walk(model, y, comm(0, gap), row) @ POWER(yi, len(row))
         corrected = corrected @ word
         values[tag] = corrected @ r - e @ corrected
         if len(vertices) == 8:
@@ -210,6 +214,20 @@ def cube_ideal_intervals(cube, zero):
         yield (s, t), paths, rows, pivots
 
 
+def solve_two_gaps(order, gap2, word, alpha):
+    """Solve the top interval in the quotient, using both reduced commutator rows."""
+    a, b = [[(1-alpha)*c for c in row] for row in (order, gap2)]
+    target = [-c for c in word]
+    pair = next(((i, j) for i, j in combinations(range(len(word)), 2) if a[i]*b[j] != a[j]*b[i]), None)
+    check(pair is not None, "independent commutator gaps in the top quotient")
+    i, j = pair
+    det = a[i]*b[j] - a[j]*b[i]
+    u = (target[i]*b[j] - target[j]*b[i]) / det
+    v = (a[i]*target[j] - a[j]*target[i]) / det
+    check(all(u*x+v*y == z for x, y, z in zip(a, b, target)), "two commutator coefficients")
+    return alpha**6, u, v
+
+
 def check_path_quotient(tables, zero, alpha, separated):
     for (s, t), paths, rows, pivots in cube_ideal_intervals(tables["cube"], zero):
         degree = (t ^ s).bit_count()
@@ -226,16 +244,8 @@ def check_path_quotient(tables, zero, alpha, separated):
 
             # Left multiplication by a top translation changes Wr-eW by
             # (1-alpha) times its entry. Shifting both indices by k scales it by gamma^k.
-            a, b = [[(1-alpha)*c for c in remainder(vector(tag), pivots, zero)]
-                    for tag in ("order", "gap2")]
-            target = [-c for c in remainder(vector("word"), pivots, zero)]
-            i, j = next((i, j) for i, j in combinations(range(24), 2) if a[i]*b[j] != a[j]*b[i])
-            det = a[i]*b[j] - a[j]*b[i]
-            u = (target[i]*b[j] - target[j]*b[i]) / det
-            v = (a[i]*target[j] - a[j]*target[i]) / det
-            check(all(u*x+v*y == z for x, y, z in zip(a, b, target)), "two commutator coefficients")
-            gamma = alpha**6
-            solution = gamma, u, v
+            reduced = [remainder(vector(tag), pivots, zero) for tag in ("order", "gap2", "word")]
+            solution = solve_two_gaps(*reduced, alpha)
     return solution
 
 
@@ -280,6 +290,7 @@ def check_quartet_eigenvalues(t, one):
     check(len(set(values.values())) == len(values) == 1001, "distinct eigenvalues of the 1001 quartets")
     seen = set()
     lengths = Counter()
+    representatives = []
     for p, gamma in values.items():
         if p in seen:
             continue
@@ -287,8 +298,10 @@ def check_quartet_eigenvalues(t, one):
         check(not (orbit & seen) and {values[r] for r in orbit} == {gamma**(3**j) for j in range(14)},
               "disjoint Frobenius orbits of quartets and eigenvalues")
         lengths[len(orbit)] += 1
+        representatives.append((p, len(orbit)))
         seen.update(orbit)
     check(lengths == {14: 70, 7: 3} and len(seen) == 1001, "degrees for subsequent interpolation")
+    return representatives
 
 
 def main():
