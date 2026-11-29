@@ -10,7 +10,7 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 
 ### Lean 統合の参照点
 
-統合する証明の基準は `093e85a`。Lean 4.35.0 で `AK3LiftOuterPowers` までビルドすると、同ファイル末尾で主要定理の公理依存を検査する。公開定理の名前空間は `AK3.Lift.OuterPowers`。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
+クラウドキットの基準は `093e85a` の `AK3LiftOuterPowers`。今回の拡張を統合するには、Lean 4.35.0 でその後に `AK3LiftAnchorWords`、`AK3LiftXSquare` の順でビルドする。各ファイル末尾で主要定理の公理依存を検査する。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
 
 ### 統合後にもう一度問う不達
 
@@ -29,6 +29,24 @@ open AK3.Lift.DeepReturn AK3.Lift.SingleCorrection AK3.Lift.MiddleWord AK3.Lift.
 一般の $j$ で第二段を渡るには $\gcd(|j|,510510)=1$ が必要で、$510510=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17$ である。$j=1$ はこの条件を満たす（`necessary_coprime_510510`）。
 
 この七つの素数のそれぞれについて $N_p=\langle\!\langle A^p\rangle\!\rangle$ とおく。どれか一つの商 $F/N_p$ で $gAg^{-1}=A^k$ となれば、同じ商で $gA^jg^{-1}=A^{kj}$ となるため、残りの差は $N_p$ の補正として吸収できる。その $g$ では全指数で第二段が不達になる（`cyclic_image_conjugator`）。例えば $g=xA^{17}x^{-1}$ は $F/N_{17}$ で恒等元に写り、$j=1$ でも排除される。従って反例を探すときは、七つすべての商で $gAg^{-1}\notin\langle A\rangle$ となる $g$ が候補に残る。指数の排除を延ばす方向では、次の対象は $19\mid j$ である。[必要条件と共役語に対する定理](AK3LiftOuterPowers.lean)
+
+### 共役語 $g=x^2$ の全配置
+
+$T=fr^6$、$v=A^i(x^2A^j x^{-2})A^\ell$ とおく。**すべての整数 $i,j,\ell$ について $u=Tv$ は第一段で作れ、同じ $u$ を固定した第二段は不達である。** クラウドキットの `jOne_x2` が扱った $j=1,\ i+\ell\equiv4\pmod7$ を含み、外側の和にも内側の指数にも制限はない。$g$ を自由群全体から選ぶ $j=1$ の問いは引き続き未解決である。[全指数の定理 `all_exponents`](AK3LiftXSquare.lean)・[クラウドキットの出発点](https://github.com/kushuel-pixel/vesta-lean-verification/blob/f332a0f81f9954b7bb7ead6d7acf4d459fb52288/research/ak3-central-edges/2026-11-21/AK3_CLOUD_LEAN_KIT_2026-11-29/lean/AK3CloudStart.lean)
+
+例えば $(i,j,\ell)=(0,1,0)$ では、法67の2次行列で $A^3=-I$、$u=8I$ となり、$r,e$ のトレースはそれぞれ $0,57$ となる。中間語が中心に写るこの作用で第二段を渡れるなら $r,e$ の像は共役になるはずで、トレースがそれを排除する。証明全体では $2\mid j$ または $3\mid j$ に既存の定理を使い、残る $j\equiv1,5\pmod6$ は21行の行列・置換の表で覆った。Lean は表の各行と剰余類の被覆を検査する。[有限作用と被覆](AK3LiftXSquare.lean)
+
+さらに $N_m=\langle\!\langle A^m\rangle\!\rangle$ とすると、$F/N_6$ で $v$ と同じ像を持つ**すべての補正 $c$** について $Tc$ も第一段に到達し、第二段は不達である。従って、共役語 $g$ の像が $F/N_6$ で $A^a x^2 A^b$ に等しい場合も、すべての指数が排除される。$F/N_3$ で像が一致するだけでも $(i,j,\ell)\bmod3$ の27類中26類で同じ結論を証明した。より広いこの補正について次に調べるのは $(2,1,2)\bmod3$ である。[補正と共役語に関する定理](AK3LiftXSquare.lean)
+
+### 共役を任意個に広げる問い
+
+$T_k=fr^k$ とおく。**$c$ を $A$ と $A^{-1}$ の共役の任意の有限積とすると、$u=T_6c$ を第一段で作り、その同じ $u$ で第二段を渡れる例はあるか。** 共役に使う語は自由群 $F$ のどこから選んでもよい。すべての $c\in\langle\!\langle A\rangle\!\rangle$ で第一段は到達できる。第二段は、商 $F/\langle\!\langle u\rangle\!\rangle$ で $r,e$ が共役になるかと同値である（`arbitrary_correction`）。`correction_question_iff` は、下記の二つの必要条件を加えても存在問題が同値であることを示す。この存在問題は未解決で、前節の $j=1$ はその特殊例である。[Lean での定式化と証明](AK3LiftAnchorWords.lean)
+
+**$k\equiv6\pmod{60}$ のとき、$T_k$ と $A$ だけで書ける語を経由して両段を渡ることはできない。** 積の順序、逆元、語長は自由で、さらに $[T_k,A]^{\pm1}$ の共役を任意の位置に何個挿入しても成り立つ。挿入前の語で $T_k,A$ の符号付き出現回数を $m,n$ とすると、第一段を通る条件は $m=\pm1$。$d=mn$ として $T_kA^d=1$ を課すと、語全体が $A^{-dm+n}=1$ に写り、挿入した交換子の共役も消える。元の語で第二段を渡れれば $T_kA^d$ でも渡れるが、これは既存の全指数の不達定理に反する（`left_iff`、`reduces_to_power`、`blocked_words`）。[語全体に対する帰着](AK3LiftAnchorWords.lean)・[帰着先の定理](AK3LiftSingleCorrection.lean)
+
+例えば **$g=T_6$** では、七つすべての商 $F/\langle\!\langle A^p\rangle\!\rangle$ で $gAg^{-1}\notin\langle A\rangle$ となる。それでも $T_6A^i(gA^jg^{-1})A^\ell$ はすべての $i,j,\ell$ で第一段に到達し、第二段は不達である。各 $p$ について、$A^p=1$ だが $A$ と $gAg^{-1}$ の像が可換でない置換作用を Lean で検査した（`anchor_outside_cyclic`、`conjugator_word`）。[七つの置換作用と不達の証明](AK3LiftAnchorWords.lean)
+
+一般の $c$ で第二段を渡るには、七つすべての商で **積全体** $c$ の像が $\langle A\rangle$ の外にあり、かつ、すべての整数 $d$ について $F/\langle\!\langle T_6A^d\rangle\!\rangle$ で $c\ne A^d$ である必要がある（`avoids_tested_cyclic`、`avoids_every_power`）。[任意の補正に対する二つの必要条件](AK3LiftAnchorWords.lean)
 
 ### 法17までの証明
 
@@ -154,7 +172,7 @@ $4\mid j$ のとき、外側の和 $i+\ell$ が奇数なら法251の既存の証
 
 同じ二つの作用は、中央の $gA^jg^{-1}$ を $A^2$ の正規閉包に属する任意の語 $v$ に替えても効く。つまり、$A^2$ と $A^{-2}$ の共役を任意個、任意の順で掛けても、$fr^6 A^i v A^\ell$ は第一段を通り、第二段は不達になる（`square_corrections`）。[正規閉包に対する証明](AK3LiftOuterPowers.lean)
 
-再検査は下の「ソースと再検査」にあるコマンドをリポジトリのルートから実行する。最後の `AK3LiftOuterPowers` が行列・置換の値、剰余類の被覆、公理の監査まで行う。別担当が進めている「同じ補正で三つの係数を同時に0にできるか」の資料は、このREADME末尾にある。
+再検査は下の「ソースと再検査」にあるコマンドをリポジトリのルートから実行する。`AK3LiftOuterPowers` が行列・置換の値と剰余類の被覆を検査し、続く `AK3LiftAnchorWords` が任意長の語への拡張と七つの置換作用を検査する。最後に `AK3LiftXSquare` が共役語 $x^2$ の被覆を検査する。各ファイルで公理を監査する。別担当が進めている「同じ補正で三つの係数を同時に0にできるか」の資料は、このREADME末尾にある。
 
 ## 結果
 
@@ -197,7 +215,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers AK3LiftAnchorWords AK3LiftXSquare; do
     lean -j1 -s 32768 -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
