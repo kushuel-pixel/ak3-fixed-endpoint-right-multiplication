@@ -94,6 +94,9 @@ private instance (t : Test) (s : ℤ) : Decidable (t.Valid s) := by
   unfold Test.Valid
   split <;> infer_instance
 
+private theorem central_of_one {G : Type*} [Group G] {v : G} (h : v = 1) :
+    v ∈ Subgroup.center G := h ▸ (Subgroup.center _).one_mem
+
 private theorem Test.blocks (t : Test) (s : ℤ) (cert : t.Valid s) {i j l : ℤ}
     (hi : i % t.residues.period = t.residues.before) (hj : j % t.residues.period = t.residues.inside)
     (hl : l % t.residues.period = t.residues.after) : ¬ Block (middle s i j l) r e := by
@@ -105,9 +108,7 @@ private theorem Test.blocks (t : Test) (s : ℤ) (cert : t.Valid s) {i j l : ℤ
       (fun c => apart (Power48.trace_of_conjugate c)) hi hj hl
   | permutations n x y =>
     obtain ⟨period,base,rp,apart⟩ := cert
-    have central {g : Equiv.Perm (Fin 10)} (h : g = 1) : g ∈ Subgroup.center _ :=
-      h ▸ (Subgroup.center _).one_mem
-    exact excludes (action x y) s a (central period) (central base)
+    exact excludes (action x y) s a (central_of_one period) (central_of_one base)
       (fun c => apart (isConj_one_right.mp (rp ▸ c.pow n))) hi hj hl
 
 private def leftX : (M 7)ˣ := unit !![0,6;1,2] !![2,1;6,0]
@@ -245,6 +246,22 @@ theorem necessary_outer_residues (i j l : ℤ) (hj : j % 3 = 1) :
   exact ⟨only_pair 1 0 forward forward_valid (by decide +kernel) hj,
     only_pair (-1) 1 backward backward_valid (by decide +kernel) hj⟩
 
+private def reverseNine : F →* Equiv.Perm (Fin 9) := action
+  ([1,5].formPerm * [2,7,8,4].formPerm * [3,6].formPerm)
+  ([0,1,2,3,4,5,6,7,8].formPerm)
+
+/-- For the reverse orientation, a nine-point action excludes the last
+exterior pair (1,0) modulo three whenever the interior is 1 modulo three. -/
+theorem backward_one_mod_three (i j l : ℤ) (hj : j % 3 = 1) :
+    Block r f (middle (-1) i j l) ∧ ¬ Block (middle (-1) i j l) r e := by
+  refine ⟨left_block ..,fun path => ?_⟩
+  obtain ⟨hi,hl⟩ := (necessary_outer_residues i j l hj).2 path
+  have apart (c : IsConj (reverseNine r) (reverseNine e)) : False :=
+    Power22.nonconjugate_of_fixed (a := (reverseNine e)^2) (b := (reverseNine r)^2)
+      (by decide +kernel) (p := 0) (by decide +kernel) (c.pow 2).symm
+  exact excludes reverseNine (-1) ⟨3,1,1,0⟩ (central_of_one (by decide +kernel))
+    (central_of_one (by decide +kernel)) apart hi hj hl path
+
 private def parityAction : F →* (M 251)ˣ := action
   (unit !![0,249;1,94] !![47,1;125,0]) (unit !![216,229;0,43] !![43,22;0,216])
 
@@ -252,41 +269,67 @@ private theorem parity_readings :
     Scalar ((parityAction dx)^2) ∧ Scalar (parityAction (powerCandidate 6) * parityAction dx) ∧
     (parityAction r).val.trace ≠ (parityAction e).val.trace := by decide +kernel
 
-/-- An even interior exponent disappears modulo the center, for every ambient conjugator. -/
-theorem even_inner_odd_exterior (g : F) (i j l : ℤ) (hj : j % 2 = 0) (hs : (i+l) % 2 = 1) :
+/-- A central period removes the conjugated interior power; the two exterior
+powers then contribute just their sum, including for negative exponents. -/
+private theorem central_inner_period {p m a : ℕ} (φ : F →* (M p)ˣ)
+    (period : Scalar ((φ dx)^m)) (base : Scalar (φ (powerCandidate 6) * (φ dx)^a))
+    (apart : (φ r).val.trace ≠ (φ e).val.trace) (g : F) (i j l : ℤ)
+    (hj : j % m = 0) (hs : (i+l) % m = a) :
     let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
     Block r f u ∧ ¬ Block u r e := by
   dsimp only
-  let φ := parityAction
-  let q := QuotientGroup.mk' (Subgroup.center (M 251)ˣ)
-  let ψ := q.comp φ
-  obtain ⟨square,base,apart⟩ := parity_readings
-  have p : (ψ dx)^2 = 1 := by
-    change (q (φ dx))^2 = 1
-    rw [← map_pow]
-    exact (QuotientGroup.eq_one_iff _).mpr (Power54.central_of_scalar square)
-  have ref : ψ (powerCandidate 6) * ψ dx = 1 := by
-    change q (φ (powerCandidate 6)) * q (φ dx) = 1
-    rw [← map_mul]
-    exact (QuotientGroup.eq_one_iff _).mpr (Power54.central_of_scalar base)
-  have shut : (ψ dx)^j = 1 := by
-    rw [zpow_eq_zpow_emod' j p]
-    change (ψ dx)^(j % 2) = 1
-    rw [hj,zpow_zero]
-  have sum : (ψ dx)^(i+l) = ψ dx := by
-    rw [zpow_eq_zpow_emod' (i+l) p]
-    change (ψ dx)^((i+l) % 2) = ψ dx
-    rw [hs,zpow_one]
+  have per := Power54.central_of_scalar period
+  have inner : (φ dx)^j ∈ Subgroup.center _ := by
+    simpa using Power54.central_mul_zpow_at_residue (A := 1) (a := 0) (by simp) per hj
+  have outer := Power54.central_mul_zpow_at_residue (Power54.central_of_scalar base) per hs
+  have conj : φ g * (φ dx)^j * (φ g)⁻¹ = (φ dx)^j := by
+    rw [Subgroup.mem_center_iff.mp inner (φ g),mul_assoc,mul_inv_cancel,mul_one]
   have mid : φ (powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)) ∈ Subgroup.center _ := by
-    apply (QuotientGroup.eq_one_iff _).mp
-    change ψ _ = 1
-    simp only [map_mul,map_zpow,map_inv,shut,mul_one,mul_inv_cancel]
-    rw [← zpow_add,sum]
-    exact ref
-  refine ⟨conjugated_left g i j l,fun right => ?_⟩
-  exact apart (Power48.trace_of_conjugate (central_image_test ((block_iff_matches ..).mp
-    (conjugated_left g i j l)) ((block_iff_matches ..).mp right) φ
-    (fun w => (Subgroup.mem_center_iff.mp mid (φ w)).symm)))
+    simp only [map_mul,map_zpow,map_inv,conj]
+    simpa only [zpow_add,mul_assoc,Subgroup.mem_center_iff.mp inner ((φ dx)^l)] using
+      (Subgroup.center _).mul_mem outer inner
+  have left := conjugated_left g i j l
+  exact ⟨left,fun right => apart (Power48.trace_of_conjugate (central_image_test
+    ((block_iff_matches ..).mp left) ((block_iff_matches ..).mp right) φ
+    (fun w => (Subgroup.mem_center_iff.mp mid (φ w)).symm)))⟩
+
+/-- An even interior exponent disappears modulo the center, for every ambient conjugator. -/
+theorem even_inner_odd_exterior (g : F) (i j l : ℤ) (hj : j % 2 = 0) (hs : (i+l) % 2 = 1) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e :=
+  central_inner_period (a := 1) parityAction parity_readings.1 (by simpa using parity_readings.2.1)
+    parity_readings.2.2 g i j l hj hs
+
+private def probe409 : F →* (M 409)ˣ := action
+  (unit !![0,408;1,174] !![174,1;408,0]) (unit !![346,172;1,205] !![205,237;408,346])
+
+/-- The two concrete placements in the handoff, in the actions that
+exclude their respective exterior sums. -/
+theorem inner_four_readings :
+    (probe409 (middle 1 6 4 0)).val = -1 ∧
+    (probe409 r).val.trace = 87 ∧ (probe409 e).val.trace = 303 ∧
+    (Power54.probe47 (middle (-1) 4 4 0)).val = 1 ∧
+    (Power54.probe47 r).val.trace = 29 ∧ (Power54.probe47 e).val.trace = 25 := by
+  simp only [middle,map_mul,map_zpow,map_inv]
+  decide +kernel
+
+/-- For a multiple of four, every ambient conjugator and every exterior
+placement pass the left block and fail the right block. -/
+theorem four_dvd_inner (g : F) (i j l : ℤ) (hj : j % 4 = 0) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  by_cases odd : (i+l) % 2 = 1
+  · exact even_inner_odd_exterior g i j l (by omega) odd
+  by_cases zero : (i+l) % 4 = 0
+  · exact central_inner_period (m := 4) (a := 0) Power54.probe47 (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) g i j l hj zero
+  · exact central_inner_period (m := 4) (a := 2) probe409 (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) g i j l hj (by omega)
+
+/-- In particular this covers both orientations in the j = 4 handoff. -/
+theorem inner_four (s i l : ℤ) :
+    Block r f (middle s i 4 l) ∧ ¬ Block (middle s i 4 l) r e :=
+  four_dvd_inner (dy^s) i 4 l (by decide)
 
 private def evenForward : Test :=
   ⟨⟨6,3,4,3⟩, .matrices 13
@@ -321,6 +364,34 @@ theorem necessary_at_four (i j l : ℤ) (hj : j % 6 = 4) :
   exact ⟨fun path => refine_six 1 0 0 evenForward (by decide +kernel) (by decide +kernel) hj (coarse.1 path) path,
     fun path => refine_six (-1) 1 4 evenBackward (by decide +kernel) (by decide +kernel) hj (coarse.2 path) path⟩
 
+private abbrev M3 := Matrix (Fin 3) (Fin 3) (ZMod 3)
+
+private def forwardGL3 : F →* M3ˣ := action
+  ⟨!![0,0,1;1,0,0;0,1,2], !![0,1,0;1,0,1;1,0,0], by decide +kernel, by decide +kernel⟩
+  ⟨!![0,2,0;0,0,1;2,2,2], !![1,2,2;2,0,0;0,1,0], by decide +kernel, by decide +kernel⟩
+
+/-- The remaining forward pair modulo six gives the identity in GL(3,3);
+the traces of r and e there are zero and one. -/
+theorem forward_four_mod_six (i j l : ℤ) (hj : j % 6 = 4) :
+    Block r f (middle 1 i j l) ∧ ¬ Block (middle 1 i j l) r e := by
+  refine ⟨left_block ..,fun path => ?_⟩
+  obtain ⟨hi,hl⟩ := (necessary_at_four i j l hj).1 path
+  have traces : (forwardGL3 r).val.trace = 0 ∧ (forwardGL3 e).val.trace = 1 := by decide +kernel
+  refine excludes forwardGL3 1 ⟨6,0,4,0⟩ (central_of_one (by decide +kernel))
+    (central_of_one (by decide +kernel)) ?_ hi hj hl path
+  intro c
+  have eq := Power48.trace_of_conjugate c
+  rw [traces.1,traces.2] at eq
+  exact (by decide : (0 : ZMod 3) ≠ 1) eq
+
+/-- Among forward interiors congruent to one modulo three, only seven
+modulo twelve can still pass the second block. -/
+theorem necessary_forward_one_mod_three (i j l : ℤ) (hj : j % 3 = 1)
+    (path : Block (middle 1 i j l) r e) : j % 12 = 7 ∧ i % 3 = 0 ∧ l % 3 = 0 := by
+  have h₁ : j % 12 ≠ 1 := fun h => (forward_family i j l h).2 path
+  have h₄ : j % 6 ≠ 4 := fun h => (forward_four_mod_six i j l h).2 path
+  exact ⟨by omega,(necessary_outer_residues i j l hj).1 path⟩
+
 /-- Move just one exterior A from left to right, leaving both signed counts fixed. -/
 theorem placement_readings :
     let φ := action leftX leftY
@@ -336,7 +407,9 @@ theorem placement_readings :
 open Lean in
 run_cmd do
   for n in [``left_block, ``forward_family, ``backward_family, ``inner_one,
-      ``necessary_outer_residues, ``even_inner_odd_exterior, ``necessary_at_four, ``placement_readings] do
+      ``necessary_outer_residues, ``even_inner_odd_exterior, ``necessary_at_four,
+      ``backward_one_mod_three, ``four_dvd_inner, ``inner_four, ``inner_four_readings, ``forward_four_mod_six,
+      ``necessary_forward_one_mod_three, ``placement_readings] do
     let axs ← collectAxioms n
     unless axs.all ([``propext,``Classical.choice,``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
