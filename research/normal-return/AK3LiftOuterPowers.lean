@@ -653,6 +653,84 @@ theorem both_orientations (i j l : ℤ) :
   exact ⟨⟨left_block ..,fun right => excluded (.inl right)⟩,
          ⟨left_block ..,fun right => excluded (.inr right)⟩⟩
 
+/-- One eight-point action handles the three pairs with exterior sum one modulo three. -/
+private def squaredEight : Probe := .permutations 8 6
+  ([0,2,5,1,3,6,4,7].formPerm) ([0,1,2].formPerm * [3,4,5].formPerm)
+
+private def squaredOne : Fin 9 → Test := ![
+  ⟨⟨3,0,1,0⟩, .matrices 37
+    (unit !![0,36;1,15] !![15,1;36,0]) (unit !![2,28;2,10] !![10,9;35,2])⟩,
+  ⟨⟨3,0,1,1⟩, squaredEight⟩,
+  ⟨⟨3,0,1,2⟩, .matrices 37
+    (unit !![0,36;1,6] !![6,1;36,0]) (unit !![34,21;1,5] !![5,16;36,34])⟩,
+  ⟨⟨3,1,1,0⟩, squaredEight⟩,
+  ⟨⟨3,1,1,1⟩, .matrices 167
+    (unit !![0,166;1,83] !![83,1;166,0]) (unit !![128,73;1,118] !![118,94;166,128])⟩,
+  ⟨⟨3,1,1,2⟩, .matrices 31
+    (unit !![0,30;1,10] !![10,1;30,0]) (unit !![12,15;1,22] !![22,16;30,12])⟩,
+  ⟨⟨3,2,1,0⟩, .matrices 89
+    (unit !![0,88;1,10] !![10,1;88,0]) (unit !![25,19;1,72] !![72,70;88,25])⟩,
+  ⟨⟨3,2,1,1⟩, .matrices 61
+    (unit !![0,59;1,28] !![14,1;30,0]) (unit !![46,49;1,17] !![17,12;60,46])⟩,
+  ⟨⟨3,2,1,2⟩, squaredEight⟩]
+
+set_option maxHeartbeats 8000000 in
+private theorem squaredOne_valid (v : Fin 9) : (squaredOne v).Valid 2 := by
+  fin_cases v <;> decide +kernel
+
+/-- Conjugating by B² excludes every exterior placement at j = 1, and at every integer j ≡ 1 mod 3. -/
+theorem squared_one_mod_three (i j l : ℤ) (hj : j % 3 = 1) :
+    Block r f (middle 2 i j l) ∧ ¬ Block (middle 2 i j l) r e :=
+  family (n := 3) (by decide) 2 squaredOne squaredOne_valid (by decide +kernel) i j l hj
+
+private def squaredFive : Fin 11 → Test := ![
+  ⟨⟨3,0,2,0⟩, .matrices 67
+    (unit !![0,65;1,26] !![13,1;33,0]) (unit !![14,57;2,13] !![13,10;65,14])⟩,
+  ⟨⟨3,0,2,1⟩, .matrices 349
+    (unit !![0,347;1,70] !![35,1;174,0]) (unit !![255,155;1,132] !![132,194;348,255])⟩,
+  ⟨⟨3,1,2,0⟩, .matrices 73
+    (unit !![0,72;1,35] !![35,1;72,0]) (unit !![33,53;3,69] !![69,20;70,33])⟩,
+  ⟨⟨3,1,2,1⟩, .matrices 17
+    (unit !![0,14;1,6] !![2,1;11,0]) (unit !![13,1;1,8] !![8,16;16,13])⟩,
+  ⟨⟨3,1,2,2⟩, .permutations 9 2 ([0,1,3].formPerm * [2,5,7,4,6,8].formPerm) ([0,1,2].formPerm * [3,4,5].formPerm * [6,7,8].formPerm)⟩,
+  ⟨⟨3,2,2,0⟩, .matrices 7
+    (unit !![0,4;1,1] !![5,1;2,0]) (unit !![6,3;1,3] !![3,4;6,6])⟩,
+  ⟨⟨3,2,2,1⟩, .matrices 73
+    (unit !![0,68;1,22] !![19,1;29,0]) (unit !![66,67;1,32] !![32,6;72,66])⟩,
+  ⟨⟨3,2,2,2⟩, .matrices 13
+    (unit !![0,12;1,3] !![3,1;12,0]) (unit !![2,9;3,1] !![1,4;10,2])⟩,
+  ⟨⟨6,0,5,2⟩, .matrices 157
+    (unit !![0,155;1,57] !![107,1;78,0]) (unit !![119,84;1,68] !![68,73;156,119])⟩,
+  ⟨⟨6,3,5,2⟩, .matrices 83
+    (unit !![0,81;1,17] !![50,1;41,0]) (unit !![64,19;3,45] !![45,64;80,64])⟩,
+  ⟨⟨6,3,5,5⟩, .matrices 23
+    (unit !![0,18;1,11] !![16,1;9,0]) (unit !![17,10;3,14] !![14,13;20,17])⟩]
+
+set_option maxHeartbeats 8000000 in
+private theorem squaredFive_valid (v : Fin 11) : (squaredFive v).Valid 2 := by
+  fin_cases v <;> decide +kernel
+
+private theorem squaredFive_covers : ∀ i l : Fin 6, (i.val = 0 ∧ l.val = 5) ∨
+    ∃ v, (squaredFive v).residues.covers 6 i.val 5 l.val := by decide +kernel
+
+/-- The sole exterior pair left modulo six after testing B² against the other interior residues. -/
+theorem necessary_squared_conjugator (i j l : ℤ) (right : Block (middle 2 i j l) r e) :
+    j % 6 = 5 ∧ j % 5 ≠ 0 ∧ j % 7 ≠ 0 ∧ i % 6 = 0 ∧ l % 6 = 5 := by
+  have odd : j % 2 ≠ 0 := fun h => (even_inner (dy^(2 : ℤ)) i j l h).2 right
+  have three : j % 3 ≠ 0 := fun h => (three_dvd_inner (dy^(2 : ℤ)) i j l h).2 right
+  have one : j % 3 ≠ 1 := fun h => (squared_one_mod_three i j l h).2 right
+  have hj : j % 6 = 5 := by omega
+  refine ⟨hj,fun h => (five_dvd_inner (dy^(2 : ℤ)) i j l h).2 right,
+    fun h => (seven_dvd_inner (dy^(2 : ℤ)) i j l h).2 right,?_⟩
+  have pos : 0 < ((6 : ℕ) : ℤ) := by decide
+  have hi := residue_val pos i
+  have hl := residue_val pos l
+  rcases squaredFive_covers (residue pos i) (residue pos l) with ⟨x,y⟩ | ⟨v,hit⟩
+  · rw [x] at hi
+    rw [y] at hl
+    exact ⟨hi.symm,hl.symm⟩
+  · exact False.elim ((squaredFive v).blocks_of_cover (squaredFive_valid v) hit hi hj.symm hl right)
+
 /-- Move just one exterior A from left to right, leaving both signed counts fixed. -/
 theorem placement_readings :
     let φ := action leftX leftY
@@ -673,7 +751,8 @@ run_cmd do
       ``necessary_forward_one_mod_three, ``forward_seven_mod_twelve, ``both_one_mod_three,
       ``seven_dvd_inner, ``even_sum_readings, ``square_corrections, ``even_inner,
       ``cube_corrections, ``three_dvd_inner, ``necessary_inner_exponent,
-      ``fifth_power_corrections, ``five_dvd_inner, ``both_five_mod_six, ``both_orientations, ``placement_readings] do
+      ``fifth_power_corrections, ``five_dvd_inner, ``both_five_mod_six, ``both_orientations,
+      ``squared_one_mod_three, ``necessary_squared_conjugator, ``placement_readings] do
     let axs ← collectAxioms n
     unless axs.all ([``propext,``Classical.choice,``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
