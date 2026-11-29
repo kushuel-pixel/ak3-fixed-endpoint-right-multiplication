@@ -8,11 +8,11 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 
 作業ブランチは `research/normal-return-lift`。いま調べている問いは、第二語を $r$ に固定して第一語を $f$ から $u$ に変えたあと、**その同じ $u$ を固定して第二語を $r$ から $e$ に変えられるか**。どちらの段も手数と途中の語長に上限はない。Lean では前者を `Block r f u`、後者を `Block u r e` と書く。[一段の操作の定義](AK3LiftRowBlocks.lean)
 
-いま残っている $g=y$ の三乗挿入の問いでは、27配置のうち $(0,2,1)\bmod3$ だけが候補に残る。735項の $z_{547}$ は固定商 $Q$ で排除した。任意の添字の積が211作用を同時に通る条件は6135次の多項式合同式で判定でき、通過する最小半径は3067である。次に調べる具体例は4092項の $z_{3067}$。[735項の不達と211作用の合同式](#735項の不達と211作用の合同式)・[残る一配置の目標・必要条件・足場](#残る一配置を調べる足場)
+いま残っている $g=y$ の三乗挿入の問いでは、27配置のうち $(0,2,1)\bmod3$ だけが候補に残る。4092項の $z_{3067}$ も固定商 $Q$ で排除した。シフトの添字を $[-8645,8645]$ に限ると、この族のどの語も通れない。次の候補は、266個の行列作用と180点作用を同時に通る11593項の $z_{8646}$。[4092項の不達と251作用の合同式](#4092項の不達と251作用の合同式)・[残る一配置の目標・必要条件・足場](#残る一配置を調べる足場)
 
 ### Lean 統合の参照点
 
-クラウドキットの基準は `093e85a` の `AK3LiftOuterPowers`。今回の拡張を統合するには、Lean 4.35.0 でその後に `AK3LiftAnchorWords`、`AK3LiftXSquare`、`AK3LiftCubicCover`、`AK3LiftThreeCycles`、`AK3LiftYConjugator`、`AK3LiftCubicTarget`、`AK3LiftCubicConjugators`、`AK3LiftCubicTrial`、`AK3LiftCubicSecondTrial`、`AK3LiftCubicJointTrial`、`AK3LiftCubicShiftEquation`、`AK3LiftCubicBoundaryAction`、`AK3LiftCubicRowReading`、`AK3LiftCubicBoundary`、`AK3LiftCubicPathTable`、`AK3LiftCubicFrontierAction`、`AK3LiftCubicPathScan`、`AK3LiftCubicFrontier`、`AK3LiftCubicRadius547Action`、`AK3LiftCubicRootTriples` の順でビルドする。各ファイル末尾で主要定理の公理依存を検査する。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
+クラウドキットの基準は `093e85a` の `AK3LiftOuterPowers`。今回の拡張を統合するには、Lean 4.35.0 でその後に `AK3LiftAnchorWords`、`AK3LiftXSquare`、`AK3LiftCubicCover`、`AK3LiftThreeCycles`、`AK3LiftYConjugator`、`AK3LiftCubicTarget`、`AK3LiftCubicConjugators`、`AK3LiftCubicTrial`、`AK3LiftCubicSecondTrial`、`AK3LiftCubicJointTrial`、`AK3LiftCubicShiftEquation`、`AK3LiftCubicBoundaryAction`、`AK3LiftCubicRowReading`、`AK3LiftCubicBoundary`、`AK3LiftCubicPathTable`、`AK3LiftCubicFrontierAction`、`AK3LiftCubicPathScan`、`AK3LiftCubicFrontier`、`AK3LiftCubicRadius547Action`、`AK3LiftCubicRootTriples`、`AK3LiftCubicMixedTriples` の順でビルドする。各ファイル末尾で主要定理の公理依存を検査する。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
 
 ### 統合後にもう一度問う不達
 
@@ -210,7 +210,39 @@ $[-3067,3067]$ の6135個の係数は法3で一意で、左端の係数は $-1$�
 
 再検査はリポジトリのルートで `gap -q --quitonbreak research/normal-return/check_cubic_degree31_triples.g </dev/null` を実行する。GAP で同ファイルを `Read` した後は、`AK3CubicDegree31Result.passesMatrices([[k1,n1],[k2,n2]])` で任意の添字・回数のリストを判定できる。実際の整数を `k1,n1,k2,n2` に入れる。境界語のリストは `AK3CubicDegree31Result.factors` が返す。
 
-**次の問い。** $z_{3067}$ は $Q$ でも $r$ を $e$ に共役するか。最初に調べるのは二組から根を混ぜた経路で、例えば14次因子の根 $t$ と31次因子の根 $u,u^3$ を同じ拡大体に置いて $(t,u,u^3)$ を試せる。今回の合同式により、新しい作用を調べながら既存の211条件をすべて保つ補正は、$P_{3067}+M H$（$H\in\mathbf F_3[s,s^{-1}]$）の形に絞れる。
+### 4092項の不達と251作用の合同式
+
+**半径3067の語は固定商 $Q$ で失敗する。** 14次因子の根 $t$ と31次因子の根 $u$ を $K=\mathbf F_{3^{434}}$ に置き、経路 $(t,u,u^3)$ と $(t,u^3,u)$ の6次行列を作った。この作用で $Tv=A^3=I$。保存した4092個の非零因子を指定の順に掛けると、$z_{3067}r$ と $ez_{3067}$ は右上成分だけが異なる。$w=t+u$ の冪基底で読んだその定数係数はそれぞれ **0と2**。従って $A^{\pm3}$ の共役を任意に挿入した後にも、この $z_{3067}$ は第二段の共役語になれない。[行列積の再計算](check_cubic_mixed_triples.py)・[固定商への必要条件](AK3LiftCubicTarget.lean)
+
+47根から異なる三つを選ぶ全 $\binom{47}{3}=16215$ 組のうち、前節で扱ったのは5055組。残る11160組を $a\mapsto a^3$ でまとめると、軌道長434が23個、217が1個、62が15個、31が1個になる。各軌道の辞書順最初の代表 $(a,b,c)$ から、前節と同じ経路 $(a,b,c),(a,c,b)$ で一作用を作る。これで根の選び方を尽くし、従来の211作用と合わせて251作用になる。
+
+$D=z_0rz_0^{-1}e^{-1}$、$D_k=y^kDy^{-k}$ とし、任意の整数の添字と回数を持つ有限積 $z=(\prod_j D_{k_j}^{n_j})z_0$ に $P(s)=\sum_j n_js^{k_j}$ を対応させる。**251作用すべてで $zr=ez$ となる必要十分条件**は次の合同式である。$C$ は保存した係数を法3に落とした多項式で、定数項は添字 $-8646$ に対応する。
+
+$$
+s^{8646}P(s)\equiv C(s)\pmod {M(s)},\qquad \deg M=17295,\quad M(0)\ne0.
+$$
+
+各代表について、$y$ の共役作用の固有値 $\gamma=(abc)^6$ で $P(\gamma)$ の値が一つに決まる。その最小多項式の次数は軌道長に等しく、既存の法とそれまでの代表の各因子に互いに素だった。中国剰余定理で $6135+11160=17295$ 次の法と剰余を復元した。十分性は各代表の5座標すべてで検査した。$M$ は各座標のずれを消し、保存した語は6次行列の等式 $zr=ez$ を満たす。従来の211作用との整合は旧法での剰余の一致から従う。[法の係数](cubic_shift_modulus17295.txt)・[境界語の符号付き係数](cubic_shift_radius8646.txt)・[全座標の検査](check_cubic_mixed_triples.py)
+
+**最小半径は8646。** $[-8647,8647]$ 上の17295係数は法3で一意で、両端はゼロだった。右端を一つ内側に移した添字 $8646$ には係数 $1$ がある。従って添字をすべて $[-8645,8645]$ に限ると、語長・順序・整数回数を自由にしても同時通過できない。半径8646の代表を180点作用の偶奇類 $(1,1,1,0)$ に合わせて整数に持ち上げた語 $z_{8646}$ は11593個の非零因子を持つ。
+
+Lean 4.35.0 の `conjugates_iff` は、任意の次元の可換な平行移動群を持つ $Q$ の表現で、共役等式が $h+d=E(h)$ と同値であることを示す。$h$ は符号付きシフト積の読み、$d$ は $D$ の読み、$E$ は端点 $e$ の共役作用である。`necessary_after_insertions` はこの解が一意な場合に、挿入後の同じ共役語が各固有座標で満たすべきスカラー条件を与える。具体的な434次体の計算と251作用の合同式は GAP と python-flint で、境界語の項数・偶奇と180点作用の共役等式は Lean の `radius8646_signature`、`radius8646_at_180` で検査する。[Lean の定理と公理監査](AK3LiftCubicMixedTriples.lean)
+
+### 四つの根で条件は強くなるか
+
+14次因子の四根 $t,t^3,t^9,t^{27}$ を選び、その部分集合16個を行・列に取った。$S$ から根 $j$ を一つ足す辺の係数を、$S$ に含まれる $i<j$ の対符号の積とする。6対の符号を変えた64通りで、上三角成分を順に決めて $Tv=I$ を実現できた。さらに $A^3=I$ になるのは **15通り**。負符号を同じブロックに属する対に付けるときとちょうど一致し、四つの根の集合分割がこれらの作用を指定する。[64通りの全検査](check_cubic_four_root_signs.py)
+
+**この15作用は、251作用の合同式を満たすすべての語を通す。** $D-I$ は、部分集合の大きさが2以上増える成分だけを持つ。そのような行列を三つ掛けるとゼロになるため、$L=\log D=(D-I)-(D-I)^2/2$ と $\exp H=I+H+H^2/2$ が標数3で使える。$y$ の共役作用の固有値ごとに $L$ を成分 $L_\beta$ に分けたところ、15作用それぞれでこれらはすべて可換だった。よって任意の符号付きシフト積の対数は $\sum_\beta P(\beta)L_\beta$ である。全非零成分で $M(\beta)=0$ を確認し、境界語の全16次行列で $z_{8646}r=ez_{8646}$ を検査した。この結果、計266個の行列作用を通るための必要十分条件も同じ合同式である。[固有成分の可換性と全行列の検査](check_cubic_four_root_signs.py)
+
+再検査はリポジトリのルートで次の順に実行する。Python 側は NumPy と python-flint 0.9.0 を使用した。
+
+```sh
+gap -q --quitonbreak research/normal-return/check_cubic_degree31_triples.g </dev/null
+python3 research/normal-return/check_cubic_mixed_triples.py
+python3 research/normal-return/check_cubic_four_root_signs.py
+```
+
+**次の問いは $z_{8646}r=ez_{8646}$ が固定商 $Q$ でも成り立つか。** 次の探索では、同じ16個の部分集合で辺の対係数を $\mathbf F_9^\times\subset\mathbf F_{3^{14}}^\times$ に広げ、$Tv=A^3=I$ と $D_0D_1\ne D_1D_0$ を同時に満たす作用を探せる。この条件を満たす作用なら、同じ $P$ を持つ語でも因子の順序を区別できる。そこで改めて $z_{8646}$ の順序付き積を検査する。既存の266作用を保つ候補は $P_{8646}+M H$（$H\in\mathbf F_3[s,s^{-1}]$）と書ける。
 
 ### 他の担当の証明との照合
 
@@ -394,7 +426,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers AK3LiftAnchorWords AK3LiftXSquare AK3LiftCubicCover AK3LiftThreeCycles AK3LiftYConjugator AK3LiftCubicTarget AK3LiftCubicConjugators AK3LiftCubicTrial AK3LiftCubicSecondTrial AK3LiftCubicJointTrial AK3LiftCubicShiftEquation AK3LiftCubicBoundaryAction AK3LiftCubicRowReading AK3LiftCubicBoundary AK3LiftCubicPathTable AK3LiftCubicFrontierAction AK3LiftCubicPathScan AK3LiftCubicFrontier AK3LiftCubicRadius547Action AK3LiftCubicRootTriples; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers AK3LiftAnchorWords AK3LiftXSquare AK3LiftCubicCover AK3LiftThreeCycles AK3LiftYConjugator AK3LiftCubicTarget AK3LiftCubicConjugators AK3LiftCubicTrial AK3LiftCubicSecondTrial AK3LiftCubicJointTrial AK3LiftCubicShiftEquation AK3LiftCubicBoundaryAction AK3LiftCubicRowReading AK3LiftCubicBoundary AK3LiftCubicPathTable AK3LiftCubicFrontierAction AK3LiftCubicPathScan AK3LiftCubicFrontier AK3LiftCubicRadius547Action AK3LiftCubicRootTriples AK3LiftCubicMixedTriples; do
     lean -j1 -s 32768 -DwarningAsError=true -o "$objects/$m.olean" "$PWD/$m.lean"
   done
 '
