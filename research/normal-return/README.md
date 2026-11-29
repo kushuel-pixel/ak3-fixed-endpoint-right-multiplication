@@ -10,6 +10,14 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 
 いま残っている $g=y$ の三乗挿入の問いでは、27配置のうち $(0,2,1)\bmod3$ だけが候補に残る。11593項の $z_{8646}$ は、因子の順序を区別する8頂点の作用で固定商 $Q$ から排除した。最初の四根を通った17交換子の修正語も、四つ目の根を替えると失敗した。次の候補は同じ半径のまま39個の交換子を加えた語で、従来の266作用と180点作用に加え、二つの四根の経路代数の商を同時に通る。[順序による不達と39交換子の同時修正](#因子の順序で半径8646の語を分ける)・[半径8645までの一括排除](#4092項の不達と251作用の合同式)
 
+**再開点は、固定した39交換子の語 `jointWord` が残る71代表でも $zr=ez$ を満たすか。** 根を $r_i=t^{3^i}$ と番号付けし、四つ組を添字の巡回移動でまとめる。73代表のうち $(0,1,2,3)$ と $(0,1,2,4)$ は通過を確認済み。辞書順で最初の未検査例は $(0,1,2,5)$、すなわち $(t,t^3,t^9,t^{243})$ である。[語の定義](AK3LiftCubicFourPathRepair.lean)・[固定する二行の係数](cubic_shift_two_quartets.txt)
+
+まずリポジトリのルートで次のコマンドを実行すると、確認済みの二代表を再現できる（NumPy、python-flint 0.9.0）。次の代表では、同じ係数で `path_tables` を計算し、各部分区間で `joint` の行を三乗関係のイデアルの行で簡約する。非零の剰余が一つでもあれば、この語を固定商 $Q$ で排除できる。全区間でゼロなら、その代表での通過を記録する。[検査コード](check_cubic_four_root_paths.py)
+
+```sh
+python3 research/normal-return/check_cubic_four_root_paths.py
+```
+
 ### Lean 統合の参照点
 
 クラウドキットの基準は `093e85a` の `AK3LiftOuterPowers`。今回の拡張を統合するには、Lean 4.35.0 でその後に `AK3LiftAnchorWords`、`AK3LiftXSquare`、`AK3LiftCubicCover`、`AK3LiftThreeCycles`、`AK3LiftYConjugator`、`AK3LiftCubicTarget`、`AK3LiftCubicConjugators`、`AK3LiftCubicTrial`、`AK3LiftCubicSecondTrial`、`AK3LiftCubicJointTrial`、`AK3LiftCubicShiftEquation`、`AK3LiftCubicBoundaryAction`、`AK3LiftCubicRowReading`、`AK3LiftCubicBoundary`、`AK3LiftCubicPathTable`、`AK3LiftCubicFrontierAction`、`AK3LiftCubicPathScan`、`AK3LiftCubicFrontier`、`AK3LiftCubicRadius547Action`、`AK3LiftCubicRootTriples`、`AK3LiftCubicMixedTriples`、`AK3LiftCubicFourPathAction`、`AK3LiftCubicFourPathRepair`、`AK3LiftCubicFourPathReplay` の順でビルドする。各ファイル末尾で主要定理の公理依存を検査する。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
