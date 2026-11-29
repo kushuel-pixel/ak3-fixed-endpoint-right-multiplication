@@ -202,10 +202,10 @@ private theorem Test.blocks_of_cover {n a b c : ℕ} (t : Test) {s : ℤ} (valid
     rwa [hx,Int.emod_emod_of_dvd z divides] at cast
   exact t.blocks s valid (lift i _ _ hi h₁) (lift j _ _ hj h₂) (lift l _ _ hl h₃)
 
-private theorem family {n size : ℕ} (hn : 0 < (n : ℤ)) (s : ℤ) (tests : Fin size → Test)
+private theorem family {n k size : ℕ} (hn : 0 < (n : ℤ)) (s : ℤ) (tests : Fin size → Test)
     (valid : ∀ v, (tests v).Valid s)
-    (cover : ∀ i l : Fin n, ∃ v, (tests v).residues.covers n i.val 1 l.val)
-    (i j l : ℤ) (hj : j % n = 1) : Block r f (middle s i j l) ∧ ¬ Block (middle s i j l) r e := by
+    (cover : ∀ i l : Fin n, ∃ v, (tests v).residues.covers n i.val k l.val)
+    (i j l : ℤ) (hj : j % n = k) : Block r f (middle s i j l) ∧ ¬ Block (middle s i j l) r e := by
   obtain ⟨v,hit⟩ := cover (residue hn i) (residue hn l)
   exact ⟨left_block s i j l,(tests v).blocks_of_cover (valid v) hit
     (residue_val hn i) hj.symm (residue_val hn l)⟩
@@ -543,6 +543,116 @@ theorem necessary_inner_exponent (i j l : ℤ)
     path.elim (both_one_mod_three i j l h).1.2 (both_one_mod_three i j l h).2.2
   exact ⟨by omega,seven⟩
 
+/-- For each exterior sum modulo five, the selected action separates the traces of r and e. -/
+private def fiveSumAction : Fin 5 → (p : ℕ) × (F →* (M p)ˣ) := ![
+  ⟨239, action (unit !![0,232;1,80] !![148,1;34,0]) (unit !![130,44;5,169] !![169,195;234,130])⟩,
+  ⟨89, action (unit !![0,86;1,29] !![69,1;59,0]) (unit !![57,2;2,36] !![36,87;87,57])⟩,
+  ⟨29, action (unit !![0,27;1,10] !![5,1;14,0]) (unit !![14,28;1,0] !![0,1;28,14])⟩,
+  ⟨79, action (unit !![0,78;1,17] !![17,1;78,0]) (unit !![29,27;2,70] !![70,52;77,29])⟩,
+  ⟨109, action (unit !![0,107;1,35] !![72,1;54,0]) (unit !![27,87;1,84] !![84,22;108,27])⟩]
+
+private theorem fiveSum_readings (d : Fin 5) :
+    let φ := (fiveSumAction d).2
+    Scalar ((φ dx)^5) ∧ Scalar (φ (powerCandidate 6) * (φ dx)^d.val) ∧
+    (φ r).val.trace ≠ (φ e).val.trace := by
+  fin_cases d <;> decide +kernel
+
+/-- The middle correction may be any product of conjugates of A⁵ and its inverse. -/
+theorem fifth_power_corrections (i l : ℤ) {v : F} (hv : v ∈ Subgroup.normalClosure ({dx^(5 : ℕ)} : Set F)) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  have pos : 0 < ((5 : ℕ) : ℤ) := by decide
+  let d := residue pos (i+l)
+  obtain ⟨period,base,apart⟩ := fiveSum_readings d
+  exact central_inner_errors (fiveSumAction d).2 period base apart i l hv (residue_val pos (i+l)).symm
+
+/-- Every multiple of five fails the second block for every conjugator and all exterior powers. -/
+theorem five_dvd_inner (g : F) (i j l : ℤ) (hj : j % 5 = 0) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e :=
+  fifth_power_corrections i l (conjugated_power_mem g j hj)
+
+/-- Eight exterior pairs modulo three are excluded directly. The ninth pair (2,1)
+splits into four modulo six, covered by the last four actions. -/
+private def forwardFive : Fin 12 → Test := ![
+  ⟨⟨3,0,2,0⟩, .matrices 67
+    (unit !![0,66;1,14] !![14,1;66,0]) (unit !![24,4;1,3] !![3,63;66,24])⟩,
+  ⟨⟨3,0,2,1⟩, .matrices 29
+    (unit !![0,27;1,5] !![17,1;14,0]) (unit !![15,24;1,21] !![21,5;28,15])⟩,
+  ⟨⟨3,0,2,2⟩, .matrices 71
+    (unit !![0,64;1,35] !![5,1;10,0]) (unit !![11,14;3,62] !![62,57;68,11])⟩,
+  ⟨⟨3,1,2,0⟩, .matrices 127
+    (unit !![0,126;1,33] !![33,1;126,0]) (unit !![103,31;1,41] !![41,96;126,103])⟩,
+  ⟨⟨3,1,2,1⟩, .matrices 661
+    (unit !![0,660;1,142] !![142,1;660,0]) (unit !![544,388;1,330] !![330,273;660,544])⟩,
+  ⟨⟨3,1,2,2⟩, .matrices 79
+    (unit !![0,78;1,17] !![17,1;78,0]) (unit !![73,50;1,31] !![31,29;78,73])⟩,
+  ⟨⟨3,2,2,0⟩, .matrices 19
+    (unit !![0,17;1,8] !![4,1;9,0]) (unit !![12,5;1,10] !![10,14;18,12])⟩,
+  ⟨⟨3,2,2,2⟩, .matrices 29
+    (unit !![0,28;1,4] !![4,1;28,0]) (unit !![17,8;1,21] !![21,21;28,17])⟩,
+  ⟨⟨6,2,5,4⟩, .matrices 23
+    (unit !![0,22;1,8] !![8,1;22,0]) (unit !![11,0;1,21] !![21,0;22,11])⟩,
+  ⟨⟨6,5,5,1⟩, .matrices 13
+    (unit !![0,12;1,4] !![4,1;12,0]) (unit !![12,6;1,6] !![6,7;12,12])⟩,
+  ⟨⟨6,2,5,1⟩, .permutations 9 12 ([2,3,4,5].formPerm * [6,7,8].formPerm)
+    ([0,1,2,3].formPerm * [4,5,6].formPerm * [7,8].formPerm)⟩,
+  ⟨⟨6,5,5,4⟩, .permutations 12 10 ([0,3,7,4,9,6,11,1,8,2].formPerm * [5,10].formPerm)
+    ([0,1,2,3,4,5,6,7,8,9,10].formPerm)⟩]
+
+set_option maxHeartbeats 8000000 in
+private theorem forwardFive_valid (v : Fin 12) : (forwardFive v).Valid (1) := by
+  fin_cases v <;> decide +kernel
+
+private theorem forwardFive_covers : ∀ i l : Fin 6, ∃ v, (forwardFive v).residues.covers 6 i.val 5 l.val := by
+  decide +kernel
+
+/-- For the inverse conjugator the nine exterior pairs modulo three suffice. -/
+private def backwardTwo : Fin 9 → Test := ![
+  ⟨⟨3,0,2,0⟩, .matrices 19
+    (unit !![0,18;1,5] !![5,1;18,0]) (unit !![18,14;1,4] !![4,5;18,18])⟩,
+  ⟨⟨3,0,2,1⟩, .matrices 101
+    (unit !![0,99;1,18] !![9,1;50,0]) (unit !![80,51;1,36] !![36,50;100,80])⟩,
+  ⟨⟨3,0,2,2⟩, .matrices 41
+    (unit !![0,38;1,10] !![17,1;27,0]) (unit !![38,33;1,16] !![16,8;40,38])⟩,
+  ⟨⟨3,1,2,0⟩, .matrices 23
+    (unit !![0,18;1,5] !![1,1;9,0]) (unit !![10,12;1,22] !![22,11;22,10])⟩,
+  ⟨⟨3,1,2,1⟩, .matrices 19
+    (unit !![0,17;1,8] !![4,1;9,0]) (unit !![12,5;1,10] !![10,14;18,12])⟩,
+  ⟨⟨3,1,2,2⟩, .matrices 17
+    (unit !![0,14;1,8] !![14,1;11,0]) (unit !![5,9;1,2] !![2,8;16,5])⟩,
+  ⟨⟨3,2,2,0⟩, .matrices 29
+    (unit !![0,27;1,1] !![15,1;14,0]) (unit !![0,14;2,12] !![12,15;27,0])⟩,
+  ⟨⟨3,2,2,1⟩, .matrices 19
+    (unit !![0,18;1,5] !![5,1;18,0]) (unit !![0,18;1,8] !![8,1;18,0])⟩,
+  ⟨⟨3,2,2,2⟩, .matrices 13
+    (unit !![0,12;1,3] !![3,1;12,0]) (unit !![2,9;3,1] !![1,4;10,2])⟩]
+
+set_option maxHeartbeats 8000000 in
+private theorem backwardTwo_valid (v : Fin 9) : (backwardTwo v).Valid (-1) := by
+  fin_cases v <;> decide +kernel
+
+private theorem backwardTwo_covers : ∀ i l : Fin 3, ∃ v, (backwardTwo v).residues.covers 3 i.val 2 l.val := by
+  decide +kernel
+
+/-- The last interior residue allowed by necessary_inner_exponent fails in both orientations. -/
+theorem both_five_mod_six (i j l : ℤ) (hj : j % 6 = 5) :
+    (Block r f (middle 1 i j l) ∧ ¬ Block (middle 1 i j l) r e) ∧
+    (Block r f (middle (-1) i j l) ∧ ¬ Block (middle (-1) i j l) r e) :=
+  ⟨family (n := 6) (by decide) 1 forwardFive forwardFive_valid forwardFive_covers i j l hj,
+   family (n := 3) (by decide) (-1) backwardTwo backwardTwo_valid backwardTwo_covers i j l (by omega)⟩
+
+/-- For either orientation, the same intermediate word can always be reached in the first block
+and can never be held fixed while taking r to e in the second block. -/
+theorem both_orientations (i j l : ℤ) :
+    (Block r f (middle 1 i j l) ∧ ¬ Block (middle 1 i j l) r e) ∧
+    (Block r f (middle (-1) i j l) ∧ ¬ Block (middle (-1) i j l) r e) := by
+  by_cases h : j % 6 = 5
+  · exact both_five_mod_six i j l h
+  have excluded := fun path => h (necessary_inner_exponent i j l path).1
+  exact ⟨⟨left_block ..,fun right => excluded (.inl right)⟩,
+         ⟨left_block ..,fun right => excluded (.inr right)⟩⟩
+
 /-- Move just one exterior A from left to right, leaving both signed counts fixed. -/
 theorem placement_readings :
     let φ := action leftX leftY
@@ -562,7 +672,8 @@ run_cmd do
       ``backward_one_mod_three, ``four_dvd_inner, ``inner_four, ``inner_four_readings, ``forward_four_mod_six,
       ``necessary_forward_one_mod_three, ``forward_seven_mod_twelve, ``both_one_mod_three,
       ``seven_dvd_inner, ``even_sum_readings, ``square_corrections, ``even_inner,
-      ``cube_corrections, ``three_dvd_inner, ``necessary_inner_exponent, ``placement_readings] do
+      ``cube_corrections, ``three_dvd_inner, ``necessary_inner_exponent,
+      ``fifth_power_corrections, ``five_dvd_inner, ``both_five_mod_six, ``both_orientations, ``placement_readings] do
     let axs ← collectAxioms n
     unless axs.all ([``propext,``Classical.choice,``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
