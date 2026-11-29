@@ -8,7 +8,7 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 
 作業ブランチは `research/normal-return-lift`。いま調べている問いは、第二語を $r$ に固定して第一語を $f$ から $u$ に変えたあと、**その同じ $u$ を固定して第二語を $r$ から $e$ に変えられるか**。どちらの段も手数と途中の語長に上限はない。Lean では前者を `Block r f u`、後者を `Block u r e` と書く。[一段の操作の定義](AK3LiftRowBlocks.lean)
 
-現在の対象は $A=[x,r]$, $B=[y,r]$, $u=fr^6 A^i(B^s A^j B^{-s})A^\ell$。Lean の名前空間は `AK3.Lift.OuterPowers` で、引数は `middle s i j l` の順に並ぶ。どの配置でも第一段は `left_block` で通る。$j=1$ の両向き・全配置は `inner_one` で第二段不達。$j$ が偶数で $i+\ell$ が奇数なら、$B^s$ を任意の語 $g$ にしても `even_inner_odd_exterior` が効く。[今回のLean証明](AK3LiftOuterPowers.lean)
+現在の対象は $A=[x,r]$, $B=[y,r]$, $u=fr^6 A^i(B^s A^j B^{-s})A^\ell$。Lean の名前空間は `AK3.Lift.OuterPowers` で、引数は `middle s i j l` の順に並ぶ。どの配置でも第一段は `left_block` で通る。$j=1$ の両向き・全配置は `inner_one` で第二段不達。$j$ が偶数なら、$B^s$ を自由群の任意の語 $g$ に替えた全配置を `even_inner` が排除する。[今回のLean証明](AK3LiftOuterPowers.lean)
 
 **$j=4$ で第二段を渡れる配置はない。** `inner_four` はすべての整数 $s,i,\ell$ で第一段の到達と第二段の不達を示す。さらに `four_dvd_inner` は $4\mid j$ 全体で、$B^s$ を自由群の任意の語 $g$ にしても同じ結論を与える。[Lean 証明](AK3LiftOuterPowers.lean)
 
@@ -34,7 +34,18 @@ $4\mid j$ のとき、外側の和 $i+\ell$ が奇数なら法251の既存の証
 
 **$7\mid j$ なら中央の共役語 $g$ も任意に選べる。** `seven_dvd_inner` は $u=fr^6A^i(gA^jg^{-1})A^\ell$ を扱う。外側の和 $d=(i+\ell)\bmod7$ が $0,1,2,3,4,5,6$ の順に、法 $337,29,13,727,43,13,97$ の行列を使う。対応する作用では $A^7$ と $fr^6A^d$ がスカラー行列で、$r,e$ のトレースが異なる。$A^j$ はスカラーなので、どの $g$ でもその共役は同じ値をとる。例えば $d=3$ では法727で $A^7=I$, $fr^6A^3=I$ となり、$r,e$ のトレースは $50,673$ になる。[7作用と任意の共役語に対する定理](AK3LiftOuterPowers.lean)
 
-**次の問い。** 内側の小さい正の指数では $j=2$ が残る。外側の和 $i+\ell$ が奇数の配置は `even_inner_odd_exterior` が排除し、$(i,\ell)=(0,0)$ は両向きとも `opposite_pair_at_six` が排除している。外側の和が偶数となる他の配置に、同じ第一語を固定して第二段を渡れる語があるか。[外側が空の場合の定理](AK3LiftOppositePair.lean)
+**$j=2$ も全配置で第二段は不達。** さらに `even_inner` は、すべての偶数 $j$、整数 $i,\ell$、自由群の任意の語 $g$ に対して、$u=fr^6 A^i(gA^jg^{-1})A^\ell$ が第一段で作れ、その同じ $u$ を固定する第二段は不達であることを示す。[Lean の定理](AK3LiftOuterPowers.lean)
+
+| $i+\ell$ | 行列の法 | スカラーになる語とその像 | $r,e$ のトレース |
+|---|---:|---|---|
+| 偶数 | 49921 | $A^2=-I$, $fr^6=I$ | 46986, 37373 |
+| 奇数 | 251 | $A^2=-I$, $fr^6 A=8I$ | 51, 35 |
+
+両方の作用で $A^j$ はスカラーなので、$gA^jg^{-1}$ の像は $A^j$ の像と一致する。外側の和が偶数なら $A^{i+\ell}$ もスカラーになる。奇数なら $fr^6A$ に残りの偶数乗を掛けたものがスカラーになる。どちらの場合も、第二段を渡れたら $r,e$ の像は共役になるはずだが、表のトレースが異なる。法49921の生成行列、逆行列、表の数値は `probe49921` と `even_sum_readings` で検査できる。[中心に写る中間語の判定](AK3LiftMiddleWord.lean)
+
+同じ二つの作用は、中央の $gA^jg^{-1}$ を $A^2$ の正規閉包に属する任意の語 $v$ に替えても効く。つまり、$A^2$ と $A^{-2}$ の共役を任意個、任意の順で掛けても、$fr^6 A^i v A^\ell$ は第一段を通り、第二段は不達になる（`square_corrections`）。[正規閉包に対する証明](AK3LiftOuterPowers.lean)
+
+**次の問い。** $s=\pm1$ では偶数 $j$ と $j\equiv1\pmod3$ がすべて排除された。小さい正の指数で次に調べるのは $j=3$。外側が空の $(i,\ell)=(0,0)$ は両向きとも排除済み。外側にも $A$ を置いた配置で、第二段を渡れる語があるか。[外側が空の場合の定理](AK3LiftOppositePair.lean)
 
 再検査は下の「ソースと再検査」にあるコマンドをリポジトリのルートから実行する。最後の `AK3LiftOuterPowers` が行列・置換の値、剰余類の被覆、公理の監査まで行う。別担当が進めている「同じ補正で三つの係数を同時に0にできるか」の資料は、このREADME末尾にある。
 

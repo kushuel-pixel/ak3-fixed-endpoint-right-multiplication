@@ -269,29 +269,51 @@ private theorem parity_readings :
     Scalar ((parityAction dx)^2) ∧ Scalar (parityAction (powerCandidate 6) * parityAction dx) ∧
     (parityAction r).val.trace ≠ (parityAction e).val.trace := by decide +kernel
 
-/-- A central period removes the conjugated interior power; the two exterior
-powers then contribute just their sum, including for negative exponents. -/
+/-- If Aᵐ has central image, so does every product of conjugates of Aᵐ
+and its inverse. The exterior powers contribute only their sum. -/
+private theorem central_inner_errors {p m a : ℕ} (φ : F →* (M p)ˣ)
+    (period : Scalar ((φ dx)^m)) (base : Scalar (φ (powerCandidate 6) * (φ dx)^a))
+    (apart : (φ r).val.trace ≠ (φ e).val.trace) (i l : ℤ) {v : F}
+    (hv : v ∈ Subgroup.normalClosure ({dx^m} : Set F)) (hs : (i+l) % m = a) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  dsimp only
+  have per := Power54.central_of_scalar period
+  have sub : Subgroup.normalClosure ({dx^m} : Set F) ≤ (Subgroup.center _).comap φ :=
+    Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr (by
+      change φ (dx^m) ∈ Subgroup.center _
+      rwa [map_pow]))
+  have inner : φ v ∈ Subgroup.center _ := sub hv
+  have outer := Power54.central_mul_zpow_at_residue (Power54.central_of_scalar base) per hs
+  have mid : φ (powerCandidate 6 * (dx^i * v * dx^l)) ∈ Subgroup.center _ := by
+    simp only [map_mul,map_zpow]
+    simpa only [zpow_add,mul_assoc,Subgroup.mem_center_iff.mp inner ((φ dx)^l)] using
+      (Subgroup.center _).mul_mem outer inner
+  let C := MiddleCorrections.corrections
+  have ha : dx ∈ C := Subgroup.subset_normalClosure (Set.mem_insert ..)
+  have corrections : Subgroup.normalClosure ({dx^m} : Set F) ≤ C :=
+    Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr (C.pow_mem ha m))
+  have left := MiddleCorrections.corrected_left 6
+    (C.mul_mem (C.mul_mem (C.zpow_mem ha i) (corrections hv)) (C.zpow_mem ha l))
+  exact ⟨left,fun right => apart (Power48.trace_of_conjugate (central_image_test
+    ((block_iff_matches ..).mp left) ((block_iff_matches ..).mp right) φ
+    (fun w => (Subgroup.mem_center_iff.mp mid (φ w)).symm)))⟩
+
+private theorem conjugated_power_mem {m : ℕ} (g : F) (j : ℤ) (hj : j % m = 0) :
+    g * dx^j * g⁻¹ ∈ Subgroup.normalClosure ({dx^m} : Set F) := by
+  let N := Subgroup.normalClosure ({dx^m} : Set F)
+  have ha : dx^m ∈ N := Subgroup.subset_normalClosure (Set.mem_singleton _)
+  obtain ⟨q,rfl⟩ := Int.dvd_of_emod_eq_zero hj
+  rw [zpow_mul,zpow_natCast]
+  exact Subgroup.Normal.conj_mem (H := N) inferInstance _ (N.zpow_mem ha q) g
+
 private theorem central_inner_period {p m a : ℕ} (φ : F →* (M p)ˣ)
     (period : Scalar ((φ dx)^m)) (base : Scalar (φ (powerCandidate 6) * (φ dx)^a))
     (apart : (φ r).val.trace ≠ (φ e).val.trace) (g : F) (i j l : ℤ)
     (hj : j % m = 0) (hs : (i+l) % m = a) :
     let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
-    Block r f u ∧ ¬ Block u r e := by
-  dsimp only
-  have per := Power54.central_of_scalar period
-  have inner : (φ dx)^j ∈ Subgroup.center _ := by
-    simpa using Power54.central_mul_zpow_at_residue (A := 1) (a := 0) (by simp) per hj
-  have outer := Power54.central_mul_zpow_at_residue (Power54.central_of_scalar base) per hs
-  have conj : φ g * (φ dx)^j * (φ g)⁻¹ = (φ dx)^j := by
-    rw [Subgroup.mem_center_iff.mp inner (φ g),mul_assoc,mul_inv_cancel,mul_one]
-  have mid : φ (powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)) ∈ Subgroup.center _ := by
-    simp only [map_mul,map_zpow,map_inv,conj]
-    simpa only [zpow_add,mul_assoc,Subgroup.mem_center_iff.mp inner ((φ dx)^l)] using
-      (Subgroup.center _).mul_mem outer inner
-  have left := conjugated_left g i j l
-  exact ⟨left,fun right => apart (Power48.trace_of_conjugate (central_image_test
-    ((block_iff_matches ..).mp left) ((block_iff_matches ..).mp right) φ
-    (fun w => (Subgroup.mem_center_iff.mp mid (φ w)).symm)))⟩
+    Block r f u ∧ ¬ Block u r e :=
+  central_inner_errors φ period base apart i l (conjugated_power_mem g j hj) hs
 
 /-- An even interior exponent disappears modulo the center, for every ambient conjugator. -/
 theorem even_inner_odd_exterior (g : F) (i j l : ℤ) (hj : j % 2 = 0) (hs : (i+l) % 2 = 1) :
@@ -299,6 +321,31 @@ theorem even_inner_odd_exterior (g : F) (i j l : ℤ) (hj : j % 2 = 0) (hs : (i+
     Block r f u ∧ ¬ Block u r e :=
   central_inner_period (a := 1) parityAction parity_readings.1 (by simpa using parity_readings.2.1)
     parity_readings.2.2 g i j l hj hs
+
+private def probe49921 : F →* (M 49921)ˣ := action
+  (unit !![0,20581;1,1] !![41446,1;8475,0])
+  (unit !![28394,9845;35690,39372] !![20226,33764;23066,18162])
+
+theorem even_sum_readings :
+    ((probe49921 dx)^2).val = -1 ∧ probe49921 (powerCandidate 6) = 1 ∧
+    (probe49921 r).val.trace = 46986 ∧ (probe49921 e).val.trace = 37373 := by decide +kernel
+
+/-- The square can be conjugated by any ambient word, any number of times,
+with either sign, and the exterior powers are unrestricted. -/
+theorem square_corrections (i l : ℤ) {v : F} (hv : v ∈ Subgroup.normalClosure ({dx^(2 : ℕ)} : Set F)) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  by_cases odd : (i+l) % 2 = 1
+  · exact central_inner_errors (a := 1) parityAction parity_readings.1 (by simpa using parity_readings.2.1)
+      parity_readings.2.2 i l hv odd
+  · exact central_inner_errors (m := 2) (a := 0) probe49921 (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) i l hv (by omega)
+
+/-- Includes j = 2 for both orientations and all exterior powers. -/
+theorem even_inner (g : F) (i j l : ℤ) (hj : j % 2 = 0) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e :=
+  square_corrections i l (conjugated_power_mem g j hj)
 
 private def probe409 : F →* (M 409)ˣ := action
   (unit !![0,408;1,174] !![174,1;408,0]) (unit !![346,172;1,205] !![205,237;408,346])
@@ -471,7 +518,7 @@ run_cmd do
       ``necessary_outer_residues, ``even_inner_odd_exterior, ``necessary_at_four,
       ``backward_one_mod_three, ``four_dvd_inner, ``inner_four, ``inner_four_readings, ``forward_four_mod_six,
       ``necessary_forward_one_mod_three, ``forward_seven_mod_twelve, ``both_one_mod_three,
-      ``seven_dvd_inner, ``placement_readings] do
+      ``seven_dvd_inner, ``even_sum_readings, ``square_corrections, ``even_inner, ``placement_readings] do
     let axs ← collectAxioms n
     unless axs.all ([``propext,``Classical.choice,``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
