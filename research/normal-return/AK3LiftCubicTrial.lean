@@ -239,10 +239,114 @@ theorem first_write_survives {k : ℤ} (hk : k ≠ 6) (g : F) :
   simp at eq
   omega
 
+/-- A translate of the discrepancy of the first trial. -/
+def translateD (k : ℤ) : F := Y^k * discrepancy * (Y^k)⁻¹
+
+/-- Each pair gives the y-shift and the signed multiplicity of the discrepancy. -/
+def shiftProduct : List (ℤ × ℤ) → F
+  | [] => 1
+  | (k,n) :: rest => (translateD k)^n * shiftProduct rest
+
+private def bitAt (k : ℤ) : BitVec 4 := 1 <<< (k%4).toNat
+
+/-- Bit j is the parity of the total multiplicity at indices congruent to j modulo four. -/
+def shiftParity : List (ℤ × ℤ) → BitVec 4
+  | [] => 0
+  | (k,n) :: rest => (if n%2 = 0 then 0 else bitAt k) ^^^ shiftParity rest
+
+private def flipBits (m : BitVec 4) : ℕ := #[
+  0x0,0x7422f8be2f7422f741d0741d0,0x6c24f93db093e4f6c1b06c1b0,0x180601839fe7c601806018060,
+  0x5c28f5c28fa3e8f5c1705c170,0x280a0d7ca0d7ca0280a0280a0,0x300c0cff3f300c0300c0300c0,0x442ef44110442ef4411044110,
+  0x7821f87e1f87de0781e0781e0,0xc0300c030f3fcf0c0300c030,0x14050143af143af1405014050,0x6027f9fd80601806018060180,
+  0x24090dbc902436f2409024090,0x502bf502bf501405014050140,0x482df48120b7d204812048120,0x3c0f0c3f0fc3f0f3c0f03c0f0][m.toNat]!
+
+private def delta (m : BitVec 4) (p : Label × Label) : ZMod 2 :=
+  if (flipBits m).testBit (10*p.1.val+p.2.val) then 1 else 0
+
+private def flip (m : BitVec 4) : Equiv.Perm Sheet := CubicCover.lift 1 fun p => delta m p.val
+private def turn (m : BitVec 4) (p : Raw) : Raw := (p.1,p.2 + delta m p.1)
+private theorem flip_step (m : BitVec 4) (p : Sheet) : forget (flip m p) = turn m (forget p) := rfl
+private theorem flip_zero : flip 0 = 1 := by decide +kernel
+
+private theorem flip_mul (a b : BitVec 4) : flip a * flip b = flip (a ^^^ b) := by
+  have law : ∀ u v : BitVec 4, flipBits (u ^^^ v) = flipBits u ^^^ flipBits v := by decide +kernel
+  apply Equiv.ext
+  intro p
+  apply forget_inj
+  rw [Equiv.Perm.mul_apply,flip_step,flip_step,flip_step]
+  simp only [turn,delta,law,Nat.testBit_xor]
+  have bit_add : ∀ (z : ZMod 2) (u v : Bool),
+      (z + (if v then 1 else 0)) + (if u then 1 else 0) = z + (if u ^^ v then 1 else 0) := by
+    decide +kernel
+  exact congrArg (fun z : ZMod 2 => ((forget p).1,z)) (bit_add _ _ _)
+
+private theorem y_eight : (at180 Y)^8 = 1 := by
+  rw [← map_pow]
+  exact identity_of_reading (readY.times 8) (by decide +kernel)
+
+private def shortShift (i : Fin 8) : Reading (Y^i.val * discrepancy * (Y^i.val)⁻¹) :=
+  ((readY.times i.val).mul readW).mul ((readYi.times i.val).rename (by rw [inv_pow]))
+
+private theorem flip_shift (k : ℤ) : at180 (translateD k) = flip (bitAt k) := by
+  let i : Fin 8 := ⟨(k%8).toNat,by omega⟩
+  have hi : (i.val : ℤ) = k%8 := Int.toNat_of_nonneg (by omega)
+  have red : (at180 Y)^k = (at180 Y)^i.val := by
+    rw [← zpow_natCast,hi]
+    exact zpow_eq_zpow_emod' k y_eight
+  have bit : bitAt k = bitAt i.val := by unfold bitAt; rw [hi]; congr 3; omega
+  have eq : at180 (translateD k) = at180 (Y^i.val * discrepancy * (Y^i.val)⁻¹) := by
+    simp only [translateD,map_mul,map_inv,map_zpow,map_pow,red]
+  rw [eq,bit]
+  apply Equiv.ext
+  intro p
+  apply forget_inj
+  rw [(shortShift i).sound,flip_step]
+  exact (by decide +kernel : ∀ (j : Fin 8) (q : Raw), (shortShift j).step q = turn (bitAt j.val) q) i _
+
+private theorem flip_pow (b : BitVec 4) (n : ℤ) : (flip b)^n = flip (if n%2 = 0 then 0 else b) := by
+  have h : (flip b)^2 = 1 := by rw [pow_two,flip_mul,BitVec.xor_self]; exact flip_zero
+  rw [zpow_eq_zpow_emod' n h]
+  rcases (show n%2=0 ∨ n%2=1 by omega) with h0|h1
+  · simp [h0]; exact flip_zero.symm
+  · simp [h1]
+
+private theorem product_read (xs : List (ℤ × ℤ)) : at180 (shiftProduct xs) = flip (shiftParity xs) := by
+  induction xs with
+  | nil => exact at180.map_one.trans flip_zero.symm
+  | cons a xs ih =>
+    rcases a with ⟨k,n⟩
+    simp only [shiftProduct,shiftParity,map_mul,map_zpow,flip_shift,flip_pow,ih,flip_mul]
+
+private def bitMatches (b : BitVec 4) : Prop := ∀ p : Sheet,
+  turn b (readZ.step (readR.step (forget p))) = readE.step (turn b (readZ.step (forget p)))
+private instance (b : BitVec 4) : Decidable (bitMatches b) := by unfold bitMatches; infer_instance
+
+private theorem matches_iff (b : BitVec 4) : bitMatches b ↔ b = 7 ∨ b = 11 :=
+  (by decide +kernel : ∀ m : BitVec 4, bitMatches m ↔ m = 7 ∨ m = 11) b
+
+/-- This equivalence decides the 180-point test for all signed multiplicities and integer shifts. -/
+theorem shift_test_iff (xs : List (ℤ × ℤ)) :
+    at180 ((shiftProduct xs*trialWord)*r*(shiftProduct xs*trialWord)⁻¹) = at180 e ↔
+    shiftParity xs = 7 ∨ shiftParity xs = 11 := by
+  rw [← matches_iff,map_mul,map_inv,mul_inv_eq_iff_eq_mul,map_mul,map_mul,product_read]
+  have left (p : Sheet) : forget ((flip (shiftParity xs)*at180 trialWord*at180 r) p) = _ :=
+    (by simp only [Equiv.Perm.mul_apply,flip_step,readZ.sound,readR.sound] :
+      _ = turn (shiftParity xs) (readZ.step (readR.step (forget p))))
+  have right (p : Sheet) : forget ((at180 e*(flip (shiftParity xs)*at180 trialWord)) p) = _ :=
+    (by simp only [Equiv.Perm.mul_apply,readE.sound,flip_step,readZ.sound] :
+      _ = readE.step (turn (shiftParity xs) (readZ.step (forget p))))
+  constructor
+  · intro h p
+    rw [← left,← right,h]
+  · intro h
+    apply Equiv.ext
+    intro p
+    exact forget_inj ((left p).trans ((h p).trans (right p).symm))
+
 open Lean in
 run_cmd do
   for n in [``trial_fails,``trial_fails_after_insertions,``necessary_at_180,``keeps_previous_trial,
-      ``corrected_in_metabelian_images,``corrected_at_180,``first_write_survives] do
+      ``corrected_in_metabelian_images,``corrected_at_180,``first_write_survives,``shift_test_iff] do
     let axs ← collectAxioms n
     unless axs.all ([``propext, ``Classical.choice, ``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
