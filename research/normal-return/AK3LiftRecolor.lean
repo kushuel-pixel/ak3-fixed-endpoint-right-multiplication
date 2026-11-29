@@ -133,6 +133,28 @@ theorem interval_excluded {k : ℤ} (lo : -367567200 < k) (hi : k < 367567200) :
   have choices : k = 183783600 ∨ k = -183783600 := by omega
   rcases choices with h|h <;> subst k <;> exact excluded (by decide) block
 
+open Verify.AtomicSemantics in
+/-- For every finite list of official moves, if the first word equals f*r^k
+after each prefix, the second word cannot go from r to e in this interval. -/
+theorem fixed_first_no_exit {k : ℤ} (hk : |k| < 367567200)
+    (ms : List Move) (fixed : ∀ i ≤ ms.length,
+      (groupRun (ms.take i) (powerCandidate k,r)).1 = powerCandidate k) :
+    (groupRun ms (powerCandidate k,r)).2 ≠ e := by
+  intro hit
+  have block := block_of_fixed_first_run ms (powerCandidate k) r fixed
+  rw [hit] at block
+  exact interval_excluded (abs_lt.mp hk).1 (abs_lt.mp hk).2 block
+
+open Verify.AtomicSemantics in
+/-- The same statement for the word interpreter, from any word representatives
+of the starting pair. -/
+theorem fixed_first_wordRun_no_exit {k : ℤ} (hk : |k| < 367567200)
+    (ms : List Move) (s : WordState) (start : evalState s = (powerCandidate k,r))
+    (fixed : ∀ i ≤ ms.length, (evalState (wordRun (ms.take i) s)).1 = powerCandidate k) :
+    (evalState (wordRun ms s)).2 ≠ e := by
+  simp only [eval_wordRun,start] at fixed ⊢
+  exact fixed_first_no_exit hk ms fixed
+
 theorem interval_for_row_words {w : F} (left : Block r f (RowWords.fromRows w))
     (lo : -367567200 < ey w) (hi : ey w < 367567200) : ¬ Block (RowWords.fromRows w) r e := by
   intro right
@@ -143,7 +165,7 @@ theorem interval_for_row_words {w : F} (left : Block r f (RowWords.fromRows w))
 open Lean in
 run_cmd do
   for name in [``positive_killed, ``negative_killed, ``small_images, ``origin_readings,
-      ``excluded, ``interval_excluded, ``interval_for_row_words] do
+      ``excluded, ``interval_excluded, ``fixed_first_no_exit, ``fixed_first_wordRun_no_exit, ``interval_for_row_words] do
     let axs ← Lean.collectAxioms name
     unless axs.all (fun a => [``propext,``Classical.choice,``Quot.sound].contains a) do
       throwError m!"unexpected axioms for {name}: {axs}"

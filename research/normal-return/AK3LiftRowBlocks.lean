@@ -156,6 +156,34 @@ private theorem change_of_move (m : Move) (s : GroupState) : Change s (groupStep
   case m12 => exact right (.conj Verify.ReducedWords.yLetter)
   case m13 => exact right (.conj Verify.ReducedWords.YLetter)
 
+/-- If the first word has the same value after every prefix of an official
+move list, its second words form a block, including any steps that leave
+both words unchanged. -/
+theorem block_of_fixed_first_run (ms : List Move) (u v : F)
+    (fixed : ∀ i ≤ ms.length, (groupRun (ms.take i) (u,v)).1 = u) :
+    Block u v (groupRun ms (u,v)).2 := by
+  induction ms generalizing v with
+  | nil => exact .refl
+  | cons m ms ih =>
+    rcases hs : groupStep m (u,v) with ⟨a,b⟩
+    have first := fixed 1 (by simp)
+    change (groupStep m (u,v)).1 = u at first
+    rw [hs] at first
+    change a = u at first
+    subst a
+    have move := change_of_move m (u,v)
+    rw [hs] at move
+    have step : Block u v b := by
+      cases move with
+      | first => exact .refl
+      | second h => exact (block_iff_matches ..).mpr h
+    have rest : ∀ i ≤ ms.length, (groupRun (ms.take i) (u,b)).1 = u := by
+      intro i hi
+      have h := fixed (i+1) (Nat.succ_le_succ hi)
+      simpa only [List.take_succ_cons,groupRun,hs] using h
+    rw [groupRun,hs]
+    exact step.trans (ih b rest)
+
 theorem reach_iff_chain (s t : GroupState) : Reach s t ↔ Chain s t := by
   constructor
   · rintro ⟨ms,rfl⟩
@@ -240,7 +268,7 @@ theorem middle_word_detected {u : F} (h : Matches u r e) :
 
 open Lean in
 run_cmd do
-  for n in [``block_iff_matches,``block_to_moves,``reach_iff_chain,``fixed_endpoint_iff_chain,
+  for n in [``block_iff_matches,``block_to_moves,``block_of_fixed_first_run,``reach_iff_chain,``fixed_endpoint_iff_chain,
       ``matches_of_signed_conj,``three_blocks_iff,``fixed_endpoint_of_three_blocks,
       ``conj_in_image,``matches_in_image,``middle_word_detected] do
     let axs ← Lean.collectAxioms n
