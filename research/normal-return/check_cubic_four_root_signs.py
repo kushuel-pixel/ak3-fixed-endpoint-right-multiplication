@@ -26,6 +26,21 @@ def eigenbasis(y, model):
     return basis
 
 
+def complete_middle(model, x, x6, u, higher_bands):
+    """Solve successive diagonals of the middle relation with prescribed edges."""
+    for band in higher_bands:
+        middle = model.words(x, u @ x6)[0]
+        changed = u.copy()
+        for ij in band:
+            changed[ij] += model.one
+        changed_middle = model.words(x, changed @ x6)[0]
+        for ij in band:
+            slope = changed_middle[ij] - middle[ij]
+            check(slope != model.zero, "unique upper entry for the middle relation")
+            u[ij] -= middle[ij] / slope
+    return u @ x6
+
+
 def main():
     field = fq_default_ctx(modulus=fmpz_mod_poly_ctx(3)(F14), var="t")
     model = Paths(field)
@@ -54,17 +69,7 @@ def main():
             flips = sum(1 for bit, (i, j) in enumerate(pairs)
                         if j == added and s & (1 << i) and mask & (1 << bit))
             u[s, t] = (-one)**flips
-        for band in bands[2:]:
-            middle = model.words(x, u @ x6)[0]
-            changed = u.copy()
-            for ij in band:
-                changed[ij] += one
-            changed_middle = model.words(x, changed @ x6)[0]
-            for ij in band:
-                slope = changed_middle[ij] - middle[ij]
-                check(slope != zero, "unique upper entry for the middle relation")
-                u[ij] -= middle[ij] / slope
-        y = u @ x6
+        y = complete_middle(model, x, x6, u, bands[2:])
         middle, comm, z, r, e, d = model.words(x, y)
         check(np.array_equal(middle, identity), "middle relation for every mask")
         if not np.array_equal(comm @ comm @ comm, identity):

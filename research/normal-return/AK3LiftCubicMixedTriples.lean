@@ -123,7 +123,7 @@ def radius8646Word : F := shiftProduct radius8646Factors * trialWord
 private def signature (xs : List (ℤ × ℤ)) : ℕ × ℕ × BitVec 4 :=
   (xs.length,(xs.filter (fun p => p.2 != 0)).length,shiftParity xs)
 
-private theorem parity_append (xs ys : List (ℤ × ℤ)) :
+theorem parity_append (xs ys : List (ℤ × ℤ)) :
     shiftParity (xs ++ ys) = shiftParity xs ^^^ shiftParity ys := by
   induction xs with
   | nil => simp [shiftParity]

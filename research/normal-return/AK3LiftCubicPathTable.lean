@@ -14,7 +14,7 @@ set_option maxHeartbeats 6000000
 
 abbrev T := Table 71 3
 private instance : Fact (3 < base) := ⟨by decide⟩
-private instance : Fact (71*(3*3) < base) := ⟨by decide⟩
+instance : Fact (71*(3*3) < base) := ⟨by decide⟩
 
 private def trit (a i : ℕ) := a / 3^i % 3
 
@@ -26,26 +26,34 @@ private def shift (a : ℕ) : ℕ :=
     ((if i=0 then 0 else trit a (i-1)) + trit a 13 * reduction[i]!) % 3 + 3*n) 0
 
 /-- An entry is encoded by its fourteen ternary coefficients. Expand the first
-five coordinates in the power basis and keep the last homogeneous coordinate. -/
-def blocks (v : Array ℕ) : T :=
+coordinates before the last in the power basis and keep the last homogeneous coordinate. -/
+def blocksFor (rows : ℕ) (v : Array ℕ) : Table (14*rows+1) 3 :=
   let cols := v.map fun a => ((List.range 14).foldl (fun (s : ℕ × Array ℕ) _ =>
     (shift s.1, s.2.push s.1)) (a,#[])).2
-  Table.from 71 3 fun i j =>
-    if i < 70 then trit (cols[(i/14)*6+j/14]!)[j%14]! (i%14)
-    else if j=70 then 1 else 0
+  Table.from (14*rows+1) 3 fun i j =>
+    if i < 14*rows then trit (cols[(i/14)*(rows+1)+j/14]!)[j%14]! (i%14)
+    else if j=14*rows then 1 else 0
 
-def stored (a : Array ℕ) (hn : a.size = 71 := by decide +kernel)
-    (hc : (⟨a,hn⟩ : Grid 71) = build 71 3 (fun i j => entry 3 a[i]! j) := by decide +kernel) : T :=
+abbrev blocks := blocksFor 5
+
+def storedFor (n : ℕ) (a : Array ℕ) (hn : a.size = n := by decide +kernel)
+    (hc : (⟨a,hn⟩ : Grid n) = build n 3 (fun i j => entry 3 a[i]! j) := by decide +kernel) : Table n 3 :=
   ⟨⟨a,hn⟩,_,hc⟩
 
+abbrev stored (a : Array ℕ) (hn : a.size = 71 := by decide +kernel)
+    (hc : (⟨a,hn⟩ : Grid 71) = build 71 3 (fun i j => entry 3 a[i]! j) := by decide +kernel) : T :=
+  storedFor 71 a hn hc
+
 scoped macro "pathTable(" v:term ")" : term =>
-  `(stored (eval% (blocks $v).rows.toArray))
+  `(storedFor 71 (eval% (blocks $v).rows.toArray))
 
 /-- Cached values of the two generators, the endpoints and the discrepancy. -/
-structure Tables where
-  (x xi y yi r ri e ei a f z zi d di : T)
+structure Tables (n : ℕ := 71) where
+  (x xi y yi r ri e ei a f z zi d di : Table n 3)
 
-structure Checked (v : Tables) : Prop where
+variable {n : ℕ} [Fact (n*(3*3) < base)]
+
+structure Checked (v : Tables n) : Prop where
   xLeft : v.xi*v.x=1
   xRight : v.x*v.xi=1
   yLeft : v.yi*v.y=1
@@ -63,8 +71,8 @@ structure Checked (v : Tables) : Prop where
   cube : v.a^3=1
   middle : v.f*v.r^6*(v.y*v.a^2*v.yi*v.a)=1
 
-variable {v : Tables} (h : Checked v)
-def action : F →* Tˣ := FreeGroup.lift fun i =>
+variable {v : Tables n} (h : Checked v)
+def action : F →* (Table n 3)ˣ := FreeGroup.lift fun i =>
   if i=0 then ⟨v.x,v.xi,h.xRight,h.xLeft⟩ else ⟨v.y,v.yi,h.yRight,h.yLeft⟩
 
 private abbrev Reading := MatrixReading (action h)
@@ -98,7 +106,7 @@ private theorem relations : action h cube=1 ∧ action h middle=1 := by
     rw [←eq]
     exact b.sound.trans h.middle
 
-def fromQ : Q →* Tˣ := QuotientGroup.lift _ (action h)
+def fromQ : Q →* (Table n 3)ˣ := QuotientGroup.lift _ (action h)
   (Subgroup.normalClosure_le_normal (by
     refine Set.insert_subset (relations h).2 (Set.insert_subset ?_ (Set.singleton_subset_iff.mpr ?_))
     · change action h ⁅cube,X⁆=1
