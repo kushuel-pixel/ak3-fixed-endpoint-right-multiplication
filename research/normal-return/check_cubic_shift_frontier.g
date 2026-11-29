@@ -1,19 +1,19 @@
 # Run in GAP with Read("research/normal-return/check_cubic_shift_frontier.g").
 # AK3CubicFrontierResult.factors is the ordered list [shift, signed count].
-AK3CubicShiftFrontier := function(sourceFile)
+AK3CubicShiftCheck := function(ok, message)
+  if not ok then Error(message); fi;
+end;;
+
+AK3CubicShiftSystem := function(low,high)
   local k3, t, f2, f14, f31, check, extension, quadratic, degree14, degree31,
-        unpack, action, powers, addAction, rows, target, actions, low, high,
-        shared, params, j, row, inside, augmented, unit, separator,
-        solution, counts, k, residue, positions, factors, w, value, translation, path, chars;
+        unpack, action, powers, addAction, rows, target, actions, shared, params, j, k;
 
   k3 := GF(3);
   t := Indeterminate(k3);
   f2 := t^2+t-One(k3);
   f14 := t^14-t^13-t^11-t^8+t^7-t^6+t^5-t^2+One(k3);
   f31 := t^31-t^30-t^29+t^28-t^27-t^23+t^19-t^18+t^16-t^13+t^12+t^10+t^9+t^8-t^6-t^5-t^4+t^3+t+One(k3);
-  check := function(ok, message)
-    if not ok then Error(message); fi;
-  end;
+  check := AK3CubicShiftCheck;
   extension := function(f)
     local field;
     check(IsIrreducibleRingElement(f), "reducible defining polynomial");
@@ -52,7 +52,6 @@ AK3CubicShiftFrontier := function(sourceFile)
 
   # Each row represents one shift k, with entries (alpha-1)*beta^k.
   # Multiplying this matrix on the left by the signed counts gives the target.
-  low := -540; high := 539;
   rows := List([low..high], k -> []); target := []; actions := [];
   powers := function(field, a)
     local v, step, out, k;
@@ -107,18 +106,28 @@ AK3CubicShiftFrontier := function(sourceFile)
   addAction(degree31,degree31.root,degree14,degree14.root,fail);
   check(Length(actions)=26 and Length(target)=9*14+15*31+62+434, "action count and dimension");
 
+  return rec(rows := rows, target := target, actions := actions);
+end;;
+
+# With columns for [-R,R-1], certify the obstruction on [-R+1,R-1]
+# and produce the unique boundary solution modulo three with its signed lift.
+AK3CubicCenteredWindow := function(rows,target,low)
+  local k3, check, row, inside, augmented, unit, separator, rank, solution, counts,
+        residue, positions, factors, j, radius;
+  k3 := GF(3); check := AK3CubicShiftCheck;
+  check(Length(rows)=-2*low, "centered window including the left boundary");
   for row in rows do ConvertToVectorRep(row,3); od;
   ConvertToVectorRep(target,3);
-  inside := rows{[2..Length(rows)]};  # [-539,539]
+  inside := rows{[2..Length(rows)]};
   augmented := Concatenation(inside,[target]);
   unit := List([1..Length(augmented)],i -> Zero(k3)); unit[Length(unit)] := One(k3);
   ConvertToVectorRep(unit,3);
   separator := SolutionMat(TransposedMat(augmented),unit);
   check(separator<>fail and ForAll(inside,row -> IsZero(row*separator)) and target*separator=One(k3),
-        "separator for every shift in [-539,539]");
+        "separator for every shift in the interior");
 
-  # Fix the unique coefficients modulo three in [-540,539].
-  check(RankMat(rows)=1080, "rank of boundary rows");
+  rank := RankMat(rows);
+  check(rank=Length(rows), "rank of boundary rows");
   solution := SolutionMat(rows,target);
   check(solution<>fail and solution*rows=target, "boundary coefficients");
   counts := List(solution, a -> [0,1,-1][IntFFE(a)+1]);
@@ -133,10 +142,14 @@ AK3CubicShiftFrontier := function(sourceFile)
   for j in [1..Length(counts)] do
     if counts[j]<>0 then Add(factors,[low+j-1,counts[j]]); fi;
   od;
-  path := Concatenation(sourceFile{[1..Last(Concatenation([0],Positions(sourceFile,'/')))]},
-                        "cubic_shift_radius540.txt");
-  chars := Filtered(StringFile(path), ch -> not ch in " \t\r\n");
-  check(chars=List(counts,n -> "-01234"[n+2]), "stored signed counts for the Lean word");
+  radius := Maximum(List(factors,p -> AbsInt(p[1])));
+  check(radius=-low, "boundary word has the claimed radius");
+  return rec(factors := factors, signed := counts, separator := separator, rank := rank, radius := radius);
+end;;
+
+AK3CubicCheckReadings := function(actions,counts,low)
+  local w, value, j, translation, check;
+  check := AK3CubicShiftCheck;
   for w in actions do
     value := Zero(w.beta);
     for j in Reversed([1..Length(counts)]) do value := w.beta*value+counts[j]*One(w.beta); od;
@@ -146,8 +159,19 @@ AK3CubicShiftFrontier := function(sourceFile)
     translation[1][3] := w.delta*value;
     check(translation*w.z*w.r=w.e*translation*w.z, "endpoint matrix equality");
   od;
-  return rec(factors := factors, separator := separator, actions := Length(actions),
-             rank := RankMat(rows), radius := Maximum(List(factors,p -> AbsInt(p[1]))));
+end;;
+
+AK3CubicShiftFrontier := function(sourceFile)
+  local sys, result, path, chars;
+  sys := AK3CubicShiftSystem(-540,539);
+  result := AK3CubicCenteredWindow(sys.rows,sys.target,-540);
+  path := Concatenation(sourceFile{[1..Last(Concatenation([0],Positions(sourceFile,'/')))]},
+                        "cubic_shift_radius540.txt");
+  chars := Filtered(StringFile(path), ch -> not ch in " \t\r\n");
+  AK3CubicShiftCheck(chars=List(result.signed,n -> "-01234"[n+2]), "stored signed counts for the Lean word");
+  AK3CubicCheckReadings(sys.actions,result.signed,-540);
+  result.actions := Length(sys.actions);
+  return result;
 end;;
 
 AK3CubicFrontierResult := AK3CubicShiftFrontier(INPUT_FILENAME());;

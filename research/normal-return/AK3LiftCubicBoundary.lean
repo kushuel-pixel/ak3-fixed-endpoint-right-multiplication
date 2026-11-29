@@ -1,9 +1,10 @@
 import AK3LiftCubicBoundaryAction
+import AK3LiftCubicRowReading
 import Mathlib.Tactic.NoncommRing
 
 namespace AK3.Lift.CubicBoundary
 
-open Matrix
+open Matrix CubicRowReading
 open CubicBoundaryAction (at63)
 open AK3.Lift.DeepReturn AK3.Lift.MiddleWord AK3.Lift.RowBlocks
 open CubicTarget CubicConjugators CubicTrial PackedMatrix CubicSecondTrial
@@ -12,53 +13,8 @@ set_option maxRecDepth 30000
 set_option maxHeartbeats 4000000
 private instance : Fact (3 < base) := ⟨by decide⟩
 
-section Rows
-variable {n : ℕ} [Fact (n*(3*3) < base)]
 
-private def row (p : ℕ) (u : ℕ) : Fin n → ZMod p := fun i => (entry p u i.val : ℕ)
-private def nextRow (u : ℕ) (a : Table n 3) :=
-  total n fun k => entry 3 u k * atNat a.rows k
-
-private theorem nextRow_sound (u : ℕ) (a : Table n 3) :
-    row 3 (nextRow u a) = (row 3 u) ᵥ* a.mat := by
-  funext j
-  let v : Grid n := Vector.replicate n u
-  have h := congrArg (fun b : Matrix (Fin n) (Fin n) (ZMod 3) => b j j) (read_prod v a.rows a.canonical)
-  change read 3 (build n 3 (productEntry 3 v a.rows)) j j = _ at h
-  rw [read_build] at h
-  simpa only [row,nextRow,entry,productEntry,atNat_fin,Vector.getElem_ofFn,v,Vector.getElem_replicate,
-    ZMod.natCast_mod,Matrix.mul_apply,Matrix.vecMul,
-    dotProduct,PackedMatrix.read,Table.mat] using h
-
-variable {rep : F →* (Table n 3)ˣ}
-
-private structure RowReading (rep : F →* (Table n 3)ˣ) (w : F) where
-  run : ℕ → ℕ
-  sound : ∀ u, row 3 (run u) = (row 3 u) ᵥ* (rep w).val.mat
-
-private def onRow {w : F} (a : MatrixReading rep w) : RowReading rep w :=
-  ⟨(nextRow · a.value), fun u => by rw [a.sound]; exact nextRow_sound u a.value⟩
-
-private def RowReading.one : RowReading rep 1 := ⟨id,fun _ => by simp⟩
-
-private def RowReading.mul {w z : F} (a : RowReading rep w) (b : RowReading rep z) : RowReading rep (w*z) :=
-  ⟨b.run ∘ a.run, fun u => by simp only [Function.comp_apply,b.sound,a.sound,vecMul_vecMul,
-    map_mul,Units.val_mul,mat_mul]⟩
-
-private def RowReading.rename {u w : F} (a : RowReading rep u) (h : u = w) : RowReading rep w :=
-  ⟨a.run, h ▸ a.sound⟩
-
-private def RowReading.pow {w : F} (a : RowReading rep w) : (j : ℕ) → RowReading rep (w^j)
-  | 0 => RowReading.one.rename (pow_zero w).symm
-  | j+1 => ((a.pow j).mul a).rename (pow_succ w j).symm
-
-private def signed {w : F} (a : RowReading rep w) (ai : RowReading rep w⁻¹) : (j : ℤ) → RowReading rep (w^j)
-  | .ofNat j => (a.pow j).rename (by simp)
-  | .negSucc j => (ai.pow (j+1)).rename (by simp)
-
-end Rows
-
-private def indexed (k : ℤ) : List ℤ → List (ℤ × ℤ)
+def indexed (k : ℤ) : List ℤ → List (ℤ × ℤ)
   | [] => []
   | n :: ns => (k,n) :: indexed (k+1) ns
 
@@ -123,8 +79,8 @@ theorem boundary_fails_at_63 : at63 (boundaryWord*r*boundaryWord⁻¹) ≠ at63 
   have hq := q.sound 1
   rw [h,← hq] at hl
   have eq := congrFun hl (62 : Fin 63)
-  have left : row 3 (l.run 1) (62 : Fin 63) = 1 := by decide +kernel
-  have right : row 3 (q.run 1) (62 : Fin 63) = 0 := by decide +kernel
+  have left : CubicRowReading.row 3 (l.run 1) (62 : Fin 63) = 1 := by decide +kernel
+  have right : CubicRowReading.row 3 (q.run 1) (62 : Fin 63) = 0 := by decide +kernel
   rw [left,right] at eq
   exact one_ne_zero eq
 
@@ -268,15 +224,14 @@ theorem reordered_fails_after_insertions {c : F} (same : rowProjection cube c = 
   apply boundary_fails_at_63
   simpa only [boundaryWord,map_mul,map_inv] using h
 
-/-- Read the signed counts in increasing index order. The same file is checked
-against the unique solution modulo three on [-540,539] by GAP. -/
-private def frontierDigits := (include_str "cubic_shift_radius540.txt").toList.filter (!·.isWhitespace)
-
-private def signedCounts := frontierDigits.map fun c =>
-  if c = '-' then (-1 : ℤ) else (c.toNat : ℤ) - ('0'.toNat : ℤ)
+/-- Successive characters are signed counts at consecutive indices; '-' is -1. -/
+def decodeShiftCounts (data : String) : List ℤ :=
+  (data.toList.filter (!·.isWhitespace)).map fun c =>
+    if c = '-' then (-1 : ℤ) else (c.toNat : ℤ) - ('0'.toNat : ℤ)
 
 /-- Store the decoded counts and index pairs as literals for kernel reduction. -/
-def frontierCounts : List ℤ := (eval% signedCounts.toArray).toList
+def frontierCounts : List ℤ :=
+  (eval% (decodeShiftCounts (include_str "cubic_shift_radius540.txt")).toArray).toList
 def frontierFactors : List (ℤ × ℤ) :=
   (eval% (indexed (-540) frontierCounts).toArray).toList
 def frontierWord : F := shiftProduct frontierFactors * trialWord
@@ -285,7 +240,7 @@ theorem frontier_signature : frontierCounts.length = 1080 ∧
     (frontierFactors.filter (fun p => p.2 != 0)).length = 721 ∧ shiftParity frontierFactors = 7 := by
   refine ⟨?_,?_,?_⟩ <;> decide +kernel
 
-private theorem at180_of_parity (xs : List (ℤ × ℤ)) (h : shiftParity xs = 7) :
+theorem at180_of_parity (xs : List (ℤ × ℤ)) (h : shiftParity xs = 7) :
     at180 ((shiftProduct xs*trialWord)*r*(shiftProduct xs*trialWord)⁻¹) = at180 e :=
   (shift_test_iff xs).mpr (Or.inl h)
 
