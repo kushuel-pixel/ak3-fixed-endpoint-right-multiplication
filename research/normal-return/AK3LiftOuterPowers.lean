@@ -500,6 +500,49 @@ theorem seven_dvd_inner (g : F) (i j l : ℤ) (hj : j % 7 = 0) :
   obtain ⟨period,base,apart⟩ := sevenSum_readings d
   exact central_inner_period (sevenSumAction d).2 period base apart g i j l hj (residue_val pos (i+l)).symm
 
+/-- The exterior sum modulo three selects an action in which both A³ and f r⁶ Aᵈ are scalar. -/
+private def threeSumAction : Fin 3 → (p : ℕ) × (F →* (M p)ˣ) := ![
+  ⟨31547, action (unit !![0,2016;1,1] !![8810,1;22737,0])
+    (unit !![1060,5971;2,30488] !![28600,334;7978,30505])⟩,
+  ⟨53, action (unit !![0,51;1,19] !![36,1;26,0]) (unit !![14,17;28,0] !![0,36;25,14])⟩,
+  ⟨38281, action (unit !![0,28589;1,1] !![32700,1;5581,0])
+    (unit !![328,26169;3,37954] !![16535,4141;19819,27900])⟩]
+
+private theorem threeSum_readings (d : Fin 3) :
+    let φ := (threeSumAction d).2
+    Scalar ((φ dx)^3) ∧ Scalar (φ (powerCandidate 6) * (φ dx)^d.val) ∧
+    (φ r).val.trace ≠ (φ e).val.trace := by
+  fin_cases d <;> decide +kernel
+
+/-- The middle correction may be any product of conjugates of A³ and its inverse. -/
+theorem cube_corrections (i l : ℤ) {v : F} (hv : v ∈ Subgroup.normalClosure ({dx^(3 : ℕ)} : Set F)) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  have pos : 0 < ((3 : ℕ) : ℤ) := by decide
+  let d := residue pos (i+l)
+  obtain ⟨period,base,apart⟩ := threeSum_readings d
+  exact central_inner_errors (threeSumAction d).2 period base apart i l hv (residue_val pos (i+l)).symm
+
+/-- Every multiple of three fails the second block for every conjugator and all exterior powers. -/
+theorem three_dvd_inner (g : F) (i j l : ℤ) (hj : j % 3 = 0) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e :=
+  cube_corrections i l (conjugated_power_mem g j hj)
+
+/-- Necessary conditions on the interior exponent for either orientation to pass. -/
+theorem necessary_inner_exponent (i j l : ℤ)
+    (path : Block (middle 1 i j l) r e ∨ Block (middle (-1) i j l) r e) :
+    j % 6 = 5 ∧ j % 7 ≠ 0 := by
+  have excluded (s : ℤ) (right : Block (middle s i j l) r e) :
+      j % 2 ≠ 0 ∧ j % 3 ≠ 0 ∧ j % 7 ≠ 0 :=
+    ⟨fun h => (even_inner (dy^s) i j l h).2 right,
+     fun h => (three_dvd_inner (dy^s) i j l h).2 right,
+     fun h => (seven_dvd_inner (dy^s) i j l h).2 right⟩
+  obtain ⟨odd,three,seven⟩ := path.elim (excluded 1) (excluded (-1))
+  have one : j % 3 ≠ 1 := fun h =>
+    path.elim (both_one_mod_three i j l h).1.2 (both_one_mod_three i j l h).2.2
+  exact ⟨by omega,seven⟩
+
 /-- Move just one exterior A from left to right, leaving both signed counts fixed. -/
 theorem placement_readings :
     let φ := action leftX leftY
@@ -518,7 +561,8 @@ run_cmd do
       ``necessary_outer_residues, ``even_inner_odd_exterior, ``necessary_at_four,
       ``backward_one_mod_three, ``four_dvd_inner, ``inner_four, ``inner_four_readings, ``forward_four_mod_six,
       ``necessary_forward_one_mod_three, ``forward_seven_mod_twelve, ``both_one_mod_three,
-      ``seven_dvd_inner, ``even_sum_readings, ``square_corrections, ``even_inner, ``placement_readings] do
+      ``seven_dvd_inner, ``even_sum_readings, ``square_corrections, ``even_inner,
+      ``cube_corrections, ``three_dvd_inner, ``necessary_inner_exponent, ``placement_readings] do
     let axs ← collectAxioms n
     unless axs.all ([``propext,``Classical.choice,``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
