@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -92,3 +92,5 @@ lake env bash -ec '
 前回の両端は17を法とする一つの検査で落ちる。さらに二つの元の行を任意の順に組んだ中間語でも、右に渡れるなら $r$ の正味の個数は183,783,600の非零倍数になる。生成元 $x$ を途中に入れ、実際にこの語の族を出る例も検査した。[並べ替えに残る制約と共役を入れた経路](deep-return-ja.md#二つの行をどの順に組んでも残る制約)
 
 指数を動かすと、全ての整数で中間語を止めつつ二語の固定位置を追える。元の二色を戻すと、全ての $k\ge100$ で固定点の差を残せる一方、中間語も色を動かす。負の最初の候補では二語とも固定点を持つ。[全整数のLean証明と正負の候補の検査](deep-return-ja.md#指数を動かして二色のズレを追う)
+
+色を座標ごとに塗り直すと、$k=1$ の実数直線で中間語を全点で止め、原点に二色の差を残せる。正負の最初の候補 $\pm183783600$ は有限直線の塗り直しで両方とも排除でき、$|k|<367567200$ の全域で右の区間は不達になる。[塗り方・検査の再実行・実数上の構成](deep-return-ja.md#中間語が全点の色を保つ塗り直し)

@@ -29,7 +29,7 @@ private theorem lower_positive {b : ℝ} (hb : 0 < b) : 0 < residual (1/2) b := 
     rw [eq]
     positivity
 
-private theorem root (k : ℤ) : ∃ a : ℝ, 1/2 < a ∧ a < 1 ∧ residual a (a^k) = 0 := by
+theorem root (k : ℤ) : ∃ a : ℝ, 1/2 < a ∧ a < 1 ∧ residual a (a^k) = 0 := by
   let h (a : ℝ) := residual a (a^k)
   have power : ContinuousOn (fun a : ℝ => a^k) (Set.Icc (1/2) 1) :=
     continuousOn_id.zpow₀ k (fun t ht => Or.inl (by change t ≠ 0; linarith [ht.1]))
@@ -121,7 +121,7 @@ private theorem word_coordinates {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (t : 
   · field_simp; ring
   constructor <;> field_simp <;> ring
 
-private theorem killed {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (k : ℤ)
+theorem killed {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (k : ℤ)
     (slope : a^k = b) (zero : residual a b = 0) : action a b ha hb (powerCandidate k) = 1 := by
   ext t : 1
   rw [powerCandidate,map_mul,map_zpow,Equiv.Perm.mul_apply]
@@ -240,6 +240,11 @@ private theorem loop_scale {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (k : ℤ) (
     (fun t => (word_coordinates ha hb t).1),
     aligned 1 e (centerE a b) (fun t => (frames ha hb k slope t).2)
     (fun t => (word_coordinates ha hb t).2.1)⟩
+
+theorem loops_fix_origin {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (k : ℤ) (slope : a^k = b) :
+    action a b ha hb (loopAtZero k 5 r) 0 = 0 ∧ action a b ha hb (loopAtZero k 1 e) 0 = 0 := by
+  obtain ⟨rr,ee⟩ := loop_scale ha hb k slope
+  simp [rr,ee,forward]
 
 private theorem fixed_color {a : ℝ} (ha : a < 1) (g : Equiv.Perm (ℝ × Bool))
     (coord : ∀ p, (g p).1 = a*p.1) : (∃ p, g p = p) ↔ (g (0,false)).2 = false := by
