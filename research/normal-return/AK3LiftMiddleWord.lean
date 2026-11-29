@@ -46,10 +46,8 @@ theorem right_iff_conj {u : F} (left : Matches r f u) :
     simp only [mul_neg,mul_one,neg_zero,mul_zero,sub_zero] at eq
     omega
 
-private theorem transfer_from_killed {G : Type*} [Group G] {u : F}
-    (height : ey u = -1 ∨ ey u = 1) (φ : F →* G) (central : ∀ w, Commute (φ u) (φ w))
-    (test : ∀ ψ : F →* G, ψ u = 1 → IsConj (ψ r) (ψ e)) : IsConj (φ r) (φ e) := by
-  let ψ : F →* G := {
+def heightCorrection {G : Type*} [Group G] (φ : F →* G) (u : F)
+    (central : ∀ w, Commute (φ u) (φ w)) : F →* G where
     toFun := fun w => φ w * (φ u)^(-(ey u) * ey w)
     map_one' := by change φ 1 * (φ u)^(-(ey u)*0) = 1; simp
     map_mul' := by
@@ -59,7 +57,12 @@ private theorem transfer_from_killed {G : Type*} [Group G] {u : F}
       rw [map_mul,ey_mul,mul_add,zpow_add]
       have comm := ((central b).zpow_left (-(ey u)*ey a)).eq
       simp only [mul_assoc]
-      rw [← mul_assoc (φ b),← comm,mul_assoc] }
+      rw [← mul_assoc (φ b),← comm,mul_assoc]
+
+private theorem transfer_from_killed {G : Type*} [Group G] {u : F}
+    (height : ey u = -1 ∨ ey u = 1) (φ : F →* G) (central : ∀ w, Commute (φ u) (φ w))
+    (test : ∀ ψ : F →* G, ψ u = 1 → IsConj (ψ r) (ψ e)) : IsConj (φ r) (φ e) := by
+  let ψ := heightCorrection φ u central
   have exponent : -(ey u)*ey u = -1 := by rcases height with h|h <;> rw [h] <;> decide
   have killed : ψ u = 1 := by
     change φ u * (φ u)^(-(ey u)*ey u) = 1
@@ -250,10 +253,10 @@ theorem sieve_period (k : ℤ) : survives (k % 2520) = survives k := by
 set_option maxRecDepth 10000 in
 theorem survivors_per_period : ((List.range 2520).countP (fun n => survives n)) = 144 := by decide +kernel
 
-/-- All finite images killing f see the *positive* conjugacy r ~ e, even
-though the two-color infinite action rules out the actual middle match. -/
-theorem finite_conj_at_zero {G : Type*} [Group G] [Finite G] (φ : F →* G) (hf : φ f = 1) :
-    IsConj (φ r) (φ e) := by
+/-- When y has finite order, the same concrete conjugator works in every image killing f. -/
+theorem conjugator_of_torsion_y {G : Type*} [Group G] (φ : F →* G) (hf : φ f = 1)
+    (hy : IsOfFinOrder (φ Y)) :
+    ((φ Y)^3)⁻¹ * φ r * (φ Y)^3 = φ e := by
   let lift := QuotientGroup.lift fNormal φ (Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr hf))
   have inc := congrArg lift increment_image
   change φ (r⁻¹*e) = lift ((q Y)⁻¹) at inc
@@ -263,11 +266,16 @@ theorem finite_conj_at_zero {G : Type*} [Group G] [Finite G] (φ : F →* G) (hf
     calc
       φ r = φ r * (φ Y)⁻¹ * φ Y := by group
       _ = φ e * φ Y := by rw [← inc]; group
-  have move := Crossing.finite_exit_power φ hf
-  refine isConj_iff.mpr ⟨((φ Y)^3)⁻¹,?_⟩
+  have move := Crossing.exit_power_of_finite_order φ hf hy
   calc
     _ = ((φ Y)^3)⁻¹ * (φ e * (φ Y)^4) := by rw [hr]; group
     _ = φ e := by rw [move]; group
+
+/-- All finite images killing f see the positive conjugacy despite the infinite two-color obstruction. -/
+theorem finite_conj_at_zero {G : Type*} [Group G] [Finite G] (φ : F →* G) (hf : φ f = 1) :
+    IsConj (φ r) (φ e) := by
+  apply isConj_iff.mpr
+  exact ⟨((φ Y)^3)⁻¹,by simpa only [inv_inv] using conjugator_of_torsion_y φ hf (isOfFinOrder_of_finite _)⟩
 
 /-- A finite probe cannot separate the two final words if the middle word
 and the power used to form it both commute with the image of every word. -/

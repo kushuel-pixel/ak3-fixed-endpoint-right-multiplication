@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -90,3 +90,5 @@ lake env bash -ec '
 指数180で $r^{180}$ と $x$ の非可換性を具体的に確かめた。さらに $k=180t$ の係数を検査すると、$-18900<k<56700$ の全域で右の区間が排除される。[180の倍数をまとめて検査する証明](deep-return-ja.md#指数180とその倍数をまとめて調べる)
 
 前回の両端は17を法とする一つの検査で落ちる。さらに二つの元の行を任意の順に組んだ中間語でも、右に渡れるなら $r$ の正味の個数は183,783,600の非零倍数になる。生成元 $x$ を途中に入れ、実際にこの語の族を出る例も検査した。[並べ替えに残る制約と共役を入れた経路](deep-return-ja.md#二つの行をどの順に組んでも残る制約)
+
+指数を動かすと、全ての整数で中間語を止めつつ二語の固定位置を追える。元の二色を戻すと、全ての $k\ge100$ で固定点の差を残せる一方、中間語も色を動かす。負の最初の候補では二語とも固定点を持つ。[全整数のLean証明と正負の候補の検査](deep-return-ja.md#指数を動かして二色のズレを追う)

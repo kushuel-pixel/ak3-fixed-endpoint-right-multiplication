@@ -91,9 +91,8 @@ theorem crossing_of_commute {G : Type*} [Group G] (φ : F →* G) (hf : φ f = 1
     _ = y^(-3:ℤ)*(φ e*y^4) := by rw [hb]; group
     _ = _ := by rw [hmove]; group
 
-/-- In a finite group, the relation conjugating the third power to the fourth
-already forces y and its x-conjugate to commute. -/
-private theorem finite_commute {G : Type*} [Group G] [Finite G] (x y : G)
+/-- Finite order of y suffices even when the ambient group is infinite. -/
+private theorem finite_commute {G : Type*} [Group G] (x y : G) (hy : IsOfFinOrder y)
     (hr : (x*y*x⁻¹)^4 = y^3) : Commute y (x*y*x⁻¹) := by
   have hs : SemiconjBy x (y^4) (y^3) := by
     change x*y^4 = y^3*x
@@ -101,9 +100,9 @@ private theorem finite_commute {G : Type*} [Group G] [Finite G] (x y : G)
   have he := hs.orderOf_eq x
   have d3 := Nat.div_mul_cancel (Nat.gcd_dvd_left (orderOf y) 3)
   have d4 := Nat.div_mul_cancel (Nat.gcd_dvd_left (orderOf y) 4)
-  rw [← orderOf_pow] at d3 d4
+  rw [← hy.orderOf_pow] at d3 d4
   rw [he] at d4
-  have hd := Nat.eq_of_mul_eq_mul_left (orderOf_pos (y^3)) (d3.trans d4.symm)
+  have hd := Nat.eq_of_mul_eq_mul_left ((hy.pow (n := 3)).orderOf_pos) (d3.trans d4.symm)
   have h4 := Nat.gcd_dvd_right (orderOf y) 4
   rw [← hd] at h4
   have h1 : Nat.gcd (orderOf y) 3 ∣ 1 := Nat.dvd_sub h4 (Nat.gcd_dvd_right _ 3)
@@ -112,13 +111,17 @@ private theorem finite_commute {G : Type*} [Group G] [Finite G] (x y : G)
   have c : Commute (y^3) (x*y*x⁻¹) := hr ▸ (Commute.refl _).pow_left 4
   simpa only [hm] using c.pow_left m
 
+theorem exit_power_of_finite_order {G : Type*} [Group G] (φ : F →* G) (hf : φ f = 1)
+    (hy : IsOfFinOrder (φ Y)) : φ e * (φ Y)^4 = (φ Y)^3 * φ e :=
+  exit_power φ hf (finite_commute _ _ hy (relation φ hf))
+
 theorem finite_exit_power {G : Type*} [Group G] [Finite G] (φ : F →* G) (hf : φ f = 1) :
     φ e * (φ Y)^4 = (φ Y)^3 * φ e :=
-  exit_power φ hf (finite_commute _ _ (relation φ hf))
+  exit_power_of_finite_order φ hf (isOfFinOrder_of_finite _)
 
 theorem finite_crossing {G : Type*} [Group G] [Finite G] (φ : F →* G)
     (hf : φ f = 1) (n : ℕ) : φ (exitWord n) = φ e :=
-  crossing_of_commute φ hf (finite_commute _ _ (relation φ hf)) n
+  crossing_of_commute φ hf (finite_commute _ _ (isOfFinOrder_of_finite _) (relation φ hf)) n
 
 /-- A second action on eleven points, with x a reflection. -/
 def mirror : F →* DihedralGroup 11 := FreeGroup.lift

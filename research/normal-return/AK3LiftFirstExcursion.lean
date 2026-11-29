@@ -66,6 +66,16 @@ theorem action_f : action f = 1 := by
 
 def HasFixed (v : Equiv.Perm Point) := ∃ p, v p = p
 
+theorem r_coordinate (p : Point) :
+    (action r p).1 - 15/4 = (3/4)*(p.1 - 15/4) := by
+  rw [r_form]
+  simp only [map_mul,map_inv,map_pow,at_x,at_y,slide_pow]
+  change 3*(3*(4*(p.1+5)/3-5)/4)/4 - 15/4 = _
+  ring
+
+theorem r_center (b : Bool) : action r (15/4,b) = (15/4,!b) := by
+  cases b <;> decide +kernel
+
 /-- Only t = 15/4 can return to its original coordinate, and there r swaps colors. -/
 theorem r_no_fixed : ¬HasFixed (action r) := by
   rintro ⟨⟨t,b⟩,hp⟩
