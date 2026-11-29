@@ -4,6 +4,23 @@
 $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14操作を適用し、
 同じ手列の終点を二つの群に写す。
 
+## 次の担当へ
+
+作業ブランチは `research/normal-return-lift`。いま調べている問いは、第二語を $r$ に固定して第一語を $f$ から $u$ に変えたあと、**その同じ $u$ を固定して第二語を $r$ から $e$ に変えられるか**。どちらの段も手数と途中の語長に上限はない。Lean では前者を `Block r f u`、後者を `Block u r e` と書く。[一段の操作の定義](AK3LiftRowBlocks.lean)
+
+現在の対象は $A=[x,r]$, $B=[y,r]$, $u=fr^6 A^i(B^s A^j B^{-s})A^\ell$。Lean の名前空間は `AK3.Lift.OuterPowers` で、引数は `middle s i j l` の順に並ぶ。どの配置でも第一段は `left_block` で通る。$j=1$ の両向き・全配置は `inner_one` で第二段不達。$j$ が偶数で $i+\ell$ が奇数なら、$B^s$ を任意の語 $g$ にしても `even_inner_odd_exterior` が効く。[今回のLean証明](AK3LiftOuterPowers.lean)
+
+**再開点は $j=4$。** `necessary_at_four` は $j\equiv4\pmod6$ 全体について、第二段を渡れるなら次の剰余対が必要だと示す。各行には無限個の語があり、実際に渡れる語があるかは未決。
+
+| 内側 | 必要な $(i,\ell)\bmod 6$ | $j=4$ で先に検査する具体例 |
+|---|---|---|
+| $BA^jB^{-1}$ | $(0,0)$ | `middle 1 6 4 0` |
+| $B^{-1}A^jB$ | $(4,0)$ | `middle (-1) 4 4 0` |
+
+順向きで $(i,\ell)=(0,0)$ そのものは、以前の `opposite_pair_at_six` が全整数 $j$ で排除済みなので、表では $i=6$ を選んだ。各例で、$u$ がスカラー行列に写り、かつ $r,e$ のトレースが異なる作用をまず探せる。見つかったら、同じ作用で $A^m$ がスカラーになる正の周期 $m$ を確かめると、`Test.blocks` でその具体例から法 $m$ の剰余類全体に排除を広げられる。作用が見つからない場合は、調べた法や置換の範囲を記録して問いを残す。[外側が空の場合の定理](AK3LiftOppositePair.lean)・[剰余類を排除する検査](AK3LiftOuterPowers.lean)
+
+再検査は下の「ソースと再検査」にあるコマンドをリポジトリのルートから実行する。最後の `AK3LiftOuterPowers` が行列・置換の値、剰余類の被覆、公理の監査まで行う。別担当が進めている「同じ補正で三つの係数を同時に0にできるか」の資料は、このREADME末尾にある。
+
 ## 結果
 
 * `exists_common_wordRun` は、共通商で終点像が一致する有限の公式手列の存在を証明する。
@@ -45,7 +62,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftOuterPowers; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -116,5 +133,9 @@ $B$ を逆向きに一つ入れた $u=fr^k A^i B^{-1} A^\ell$ は、$6\mid k$ �
 $k=6$ で $B$ と $B^{-1}$ の間に $A^j$ を挟むと、$BA^jB^{-1}$ と $B^{-1}A^jB$ は、どちらも全整数 $j$ で第一段を通り、同じ第一語を固定した第二段は不達になる。前者では $j$ を7で、後者では4で割った余りをそれぞれ覆った。$j=3$ で二語の正味の個数は同じ $(3,0)$ になる。法7の一つの作用では前者の中間語が $6I$ に写り、$r,e$ のトレースは5と2になる。別の作用では後者の中間語が $6I$ に写り、トレースは4と6になる。それぞれ反対向きの中間語はスカラー行列にならない。[正負の向きと同じ指数を比較するLean証明](AK3LiftOppositePair.lean)
 
 $fr^k B^h A^j B^{-h}$ への拡張も証明した。順向きは $k\equiv6\pmod{63},\ h\equiv1\pmod{84}$、逆向きは $k\equiv6\pmod8,\ h\equiv-1\pmod{276}$ で同じ結論になる。また $k\equiv6\pmod{60}$ で内側の $j$ が9の倍数なら、$fr^k A^i(gA^jg^{-1})A^\ell$ の $i,\ell$ を任意の整数、$g$ を元の自由群の任意の語にしても第二段は不達になる。これは以前の $A^9$ の共役を許した定理から従う。[周期を動かした定理と外側にも補正を入れる場合](AK3LiftOppositePair.lean)
+
+$k=6$ で外側にも $A$ を置き、$u=fr^6 A^i(B^s A^j B^{-s})A^\ell$ とする。内側が $j=1$ なら、$s=1,-1$ のどちらでも、すべての整数 $i,\ell$ で第一段を通り、同じ $u$ を固定する第二段は不達になる。順向きでは $j\equiv1\pmod{12}$、逆向きでは $j\equiv1\pmod6$ の全体に同じ証明が効く。外側の指数対をそれぞれ法12の144組、法6の36組に分け、各組で不達を示す作用を検証した。たとえば順向きの $j=1$ で外側の $A$ 一つを左から右へ移すと、正味の個数は同じでも検査結果は変わる。法7の作用では左に置いたときだけ、法23の作用では右に置いたときだけ $u$ がスカラー行列に写る。[指数対の被覆と配置ごとの行列](AK3LiftOuterPowers.lean)
+
+内側の $j$ が偶数で外側の和 $i+\ell$ が奇数なら、$B^s$ を自由群の任意の語 $g$ に替えた $u=fr^6 A^i(gA^jg^{-1})A^\ell$ でも、第一段を通り第二段は不達になる。法251の作用で $A^2$ は $-I$、$fr^6 A$ は $8I$ に写る。中心で割ると内側はどの $g$ に対しても消え、外側に残る $A$ が $fr^6$ を打ち消す。二段とも渡れるならこの作用で $r,e$ は共役になるはずだが、トレースは51と35に分かれる。さらに $s=\pm1$ に戻すと、$j\equiv4\pmod6$ で第二段を渡るには、外側の $(i,\ell)$ は法6で順向きなら $(0,0)$、逆向きなら $(4,0)$ でなければならない。これらの合同条件を満たす語で渡れるかは、この絞り込みでは決まらない。[任意の共役語に効く偶奇条件と法6で残る配置](AK3LiftOuterPowers.lean)
 
 三段経路で両側を通れる補正 $c$ の存在は未決。原始語が初めて現れる右乗法4回目の枝では、別担当が同じ補正で三つの係数を同時に0にできるかを調べている。[別担当の対象と検証範囲](https://github.com/kushuel-pixel/vesta-lean-verification/blob/ed6c3190e69b4149beb393dcc70f7732a28a25c9/research/ak3-central-edges/2026-11-21/AK3_HOME_EXIT_PRIMITIVE_FOUR_2026-11-29/18-triple/START_HERE_ja.md)
