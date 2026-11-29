@@ -13,12 +13,16 @@ set_option maxRecDepth 24000
 def middle (s i j l : ℤ) : F :=
   powerCandidate 6 * (dx^i * (dy^s * dx^j * (dy^s)⁻¹) * dx^l)
 
-private theorem conjugated_left (g : F) (i j l : ℤ) :
-    Block r f (powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)) := by
+private theorem conjugated_mem (g : F) (i j l : ℤ) :
+    dx^i * (g * dx^j * g⁻¹) * dx^l ∈ MiddleCorrections.corrections := by
   let C := MiddleCorrections.corrections
   have ha : dx ∈ C := Subgroup.subset_normalClosure (Set.mem_insert ..)
   have mid := Subgroup.Normal.conj_mem (H := C) inferInstance _ (C.zpow_mem ha j) g
-  exact MiddleCorrections.corrected_left 6 (C.mul_mem (C.mul_mem (C.zpow_mem ha i) mid) (C.zpow_mem ha l))
+  exact C.mul_mem (C.mul_mem (C.zpow_mem ha i) mid) (C.zpow_mem ha l)
+
+private theorem conjugated_left (g : F) (i j l : ℤ) :
+    Block r f (powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)) :=
+  MiddleCorrections.corrected_left 6 (conjugated_mem g i j l)
 
 theorem left_block (s i j l : ℤ) : Block r f (middle s i j l) :=
   conjugated_left (dy^s) i j l
@@ -40,11 +44,28 @@ private def anchor {G : Type*} [Group G] (φ : F →* G) (s : ℤ) (a : Residues
   φ (powerCandidate 6) *
     ((φ dx)^a.before * ((φ dy)^s * (φ dx)^a.inside * ((φ dy)^s)⁻¹) * (φ dx)^a.after)
 
-private theorem excludes {G : Type*} [Group G] (φ : F →* G) (s : ℤ) (a : Residues)
+private theorem central_power_error {G : Type*} [Group G] {m : ℕ} (φ : F →* G)
+    (per : (φ dx)^m ∈ Subgroup.center G) {v : F} (hv : v ∈ Subgroup.normalClosure ({dx^m} : Set F)) :
+    φ v ∈ Subgroup.center G := by
+  have sub : Subgroup.normalClosure ({dx^m} : Set F) ≤ (Subgroup.center _).comap φ :=
+    Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr (by
+      change φ (dx^m) ∈ Subgroup.center _
+      rwa [map_pow]))
+  exact sub hv
+
+private theorem power_errors_le {m n : ℕ} (hm : m ∣ n) :
+    Subgroup.normalClosure ({dx^n} : Set F) ≤ Subgroup.normalClosure ({dx^m} : Set F) := by
+  obtain ⟨k,rfl⟩ := hm
+  apply Subgroup.normalClosure_le_normal
+  rw [Set.singleton_subset_iff,pow_mul]
+  exact Subgroup.pow_mem _ (Subgroup.subset_normalClosure (Set.mem_singleton _)) k
+
+private theorem excludes_error {G : Type*} [Group G] (φ : F →* G) (s : ℤ) (a : Residues)
     (period : (φ dx)^a.period ∈ Subgroup.center G) (base : anchor φ s a ∈ Subgroup.center G)
     (apart : ¬ IsConj (φ r) (φ e)) {i j l : ℤ}
     (hi : i % a.period = a.before) (hj : j % a.period = a.inside) (hl : l % a.period = a.after) :
-    ¬ Block (middle s i j l) r e := by
+    ∀ {v : F}, v ∈ Subgroup.normalClosure ({dx^a.period} : Set F) →
+      Block r f (middle s i j l * v) → ¬ Block (middle s i j l * v) r e := by
   let q := QuotientGroup.mk' (Subgroup.center G)
   let ψ := q.comp φ
   have p : (ψ dx)^a.period = 1 := by
@@ -62,9 +83,19 @@ private theorem excludes {G : Type*} [Group G] (φ : F →* G) (s : ℤ) (a : Re
     simp only [middle,map_mul,map_zpow,map_inv]
     rw [reduce i _ hi,reduce j _ hj,reduce l _ hl]
     exact ref
-  intro right
-  exact apart (central_image_test ((block_iff_matches ..).mp (left_block s i j l))
-    ((block_iff_matches ..).mp right) φ (fun w => (Subgroup.mem_center_iff.mp mid (φ w)).symm))
+  intro v hv left right
+  have prod := (Subgroup.center G).mul_mem mid (central_power_error φ period hv)
+  exact apart (central_image_test ((block_iff_matches ..).mp left) ((block_iff_matches ..).mp right)
+    φ (fun w => (Subgroup.mem_center_iff.mp (show φ (middle s i j l * v) ∈ Subgroup.center G by rwa [map_mul])
+      (φ w)).symm))
+
+private theorem excludes {G : Type*} [Group G] (φ : F →* G) (s : ℤ) (a : Residues)
+    (period : (φ dx)^a.period ∈ Subgroup.center G) (base : anchor φ s a ∈ Subgroup.center G)
+    (apart : ¬ IsConj (φ r) (φ e)) {i j l : ℤ}
+    (hi : i % a.period = a.before) (hj : j % a.period = a.inside) (hl : l % a.period = a.after) :
+    ¬ Block (middle s i j l) r e := by
+  simpa using excludes_error φ s a period base apart hi hj hl (v := 1) (Subgroup.one_mem _)
+    (by simpa using left_block s i j l)
 
 private def action {G : Type*} [Group G] (x y : G) : F →* G :=
   FreeGroup.lift fun i => if i = 0 then x else y
@@ -97,19 +128,26 @@ private instance (t : Test) (s : ℤ) : Decidable (t.Valid s) := by
 private theorem central_of_one {G : Type*} [Group G] {v : G} (h : v = 1) :
     v ∈ Subgroup.center G := h ▸ (Subgroup.center _).one_mem
 
-private theorem Test.blocks (t : Test) (s : ℤ) (cert : t.Valid s) {i j l : ℤ}
+private theorem Test.blocks_error (t : Test) (s : ℤ) (cert : t.Valid s) {i j l : ℤ}
     (hi : i % t.residues.period = t.residues.before) (hj : j % t.residues.period = t.residues.inside)
-    (hl : l % t.residues.period = t.residues.after) : ¬ Block (middle s i j l) r e := by
+    (hl : l % t.residues.period = t.residues.after) :
+    ∀ {v : F}, v ∈ Subgroup.normalClosure ({dx^t.residues.period} : Set F) →
+      Block r f (middle s i j l * v) → ¬ Block (middle s i j l * v) r e := by
   obtain ⟨a,v⟩ := t
   cases v with
   | matrices p x y =>
     obtain ⟨period,base,apart⟩ := cert
-    exact excludes (action x y) s a (Power54.central_of_scalar period) (Power54.central_of_scalar base)
+    exact excludes_error (action x y) s a (Power54.central_of_scalar period) (Power54.central_of_scalar base)
       (fun c => apart (Power48.trace_of_conjugate c)) hi hj hl
   | permutations _ n x y =>
     obtain ⟨period,base,rp,apart⟩ := cert
-    exact excludes (action x y) s a (central_of_one period) (central_of_one base)
+    exact excludes_error (action x y) s a (central_of_one period) (central_of_one base)
       (fun c => apart (isConj_one_right.mp (rp ▸ c.pow n))) hi hj hl
+
+private theorem Test.blocks (t : Test) (s : ℤ) (cert : t.Valid s) {i j l : ℤ}
+    (hi : i % t.residues.period = t.residues.before) (hj : j % t.residues.period = t.residues.inside)
+    (hl : l % t.residues.period = t.residues.after) : ¬ Block (middle s i j l) r e := by
+  simpa using t.blocks_error s cert hi hj hl (v := 1) (Subgroup.one_mem _) (by simpa using left_block s i j l)
 
 private def leftX : (M 7)ˣ := unit !![0,6;1,2] !![2,1;6,0]
 private def leftY : (M 7)ˣ := unit !![1,3;0,1] !![1,4;0,1]
@@ -191,16 +229,24 @@ private def residue {n : ℕ} (pos : 0 < (n : ℤ)) (z : ℤ) : Fin n :=
 private theorem residue_val {n : ℕ} (pos : 0 < (n : ℤ)) (z : ℤ) :
     ((residue pos z).val : ℤ) = z % n := Int.toNat_of_nonneg (Int.emod_nonneg z (ne_of_gt pos))
 
-private theorem Test.blocks_of_cover {n a b c : ℕ} (t : Test) {s : ℤ} (valid : t.Valid s)
+private theorem Test.residues_of_cover {n a b c : ℕ} (t : Test)
     (hit : t.residues.covers n a b c) {i j l : ℤ} (hi : (a : ℤ) = i % n)
-    (hj : (b : ℤ) = j % n) (hl : (c : ℤ) = l % n) : ¬ Block (middle s i j l) r e := by
+    (hj : (b : ℤ) = j % n) (hl : (c : ℤ) = l % n) :
+    i % t.residues.period = t.residues.before ∧ j % t.residues.period = t.residues.inside ∧
+    l % t.residues.period = t.residues.after := by
   obtain ⟨hd,h₁,h₂,h₃⟩ := hit
   have divides : (t.residues.period : ℤ) ∣ n := by exact_mod_cast hd
   have lift (z : ℤ) (x d : ℕ) (hx : (x : ℤ) = z % n) (h : x % t.residues.period = d) :
       z % t.residues.period = d := by
     have cast : (x : ℤ) % t.residues.period = d := by exact_mod_cast h
     rwa [hx,Int.emod_emod_of_dvd z divides] at cast
-  exact t.blocks s valid (lift i _ _ hi h₁) (lift j _ _ hj h₂) (lift l _ _ hl h₃)
+  exact ⟨lift i _ _ hi h₁,lift j _ _ hj h₂,lift l _ _ hl h₃⟩
+
+private theorem Test.blocks_of_cover {n a b c : ℕ} (t : Test) {s : ℤ} (valid : t.Valid s)
+    (hit : t.residues.covers n a b c) {i j l : ℤ} (hi : (a : ℤ) = i % n)
+    (hj : (b : ℤ) = j % n) (hl : (c : ℤ) = l % n) : ¬ Block (middle s i j l) r e := by
+  obtain ⟨x,y,z⟩ := t.residues_of_cover hit hi hj hl
+  exact t.blocks s valid x y z
 
 private theorem family {n k size : ℕ} (hn : 0 < (n : ℤ)) (s : ℤ) (tests : Fin size → Test)
     (valid : ∀ v, (tests v).Valid s)
@@ -271,20 +317,15 @@ private theorem parity_readings :
 
 /-- If Aᵐ has central image, so does every product of conjugates of Aᵐ
 and its inverse. The exterior powers contribute only their sum. -/
-private theorem central_inner_errors {p m a : ℕ} (φ : F →* (M p)ˣ)
-    (period : Scalar ((φ dx)^m)) (base : Scalar (φ (powerCandidate 6) * (φ dx)^a))
-    (apart : (φ r).val.trace ≠ (φ e).val.trace) (i l : ℤ) {v : F}
+private theorem central_inner_group {G : Type*} [Group G] {m a : ℕ} (φ : F →* G)
+    (per : (φ dx)^m ∈ Subgroup.center G) (base : φ (powerCandidate 6) * (φ dx)^a ∈ Subgroup.center G)
+    (apart : ¬ IsConj (φ r) (φ e)) (i l : ℤ) {v : F}
     (hv : v ∈ Subgroup.normalClosure ({dx^m} : Set F)) (hs : (i+l) % m = a) :
     let u := powerCandidate 6 * (dx^i * v * dx^l)
     Block r f u ∧ ¬ Block u r e := by
   dsimp only
-  have per := Power54.central_of_scalar period
-  have sub : Subgroup.normalClosure ({dx^m} : Set F) ≤ (Subgroup.center _).comap φ :=
-    Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr (by
-      change φ (dx^m) ∈ Subgroup.center _
-      rwa [map_pow]))
-  have inner : φ v ∈ Subgroup.center _ := sub hv
-  have outer := Power54.central_mul_zpow_at_residue (Power54.central_of_scalar base) per hs
+  have inner := central_power_error φ per hv
+  have outer := Power54.central_mul_zpow_at_residue base per hs
   have mid : φ (powerCandidate 6 * (dx^i * v * dx^l)) ∈ Subgroup.center _ := by
     simp only [map_mul,map_zpow]
     simpa only [zpow_add,mul_assoc,Subgroup.mem_center_iff.mp inner ((φ dx)^l)] using
@@ -295,9 +336,18 @@ private theorem central_inner_errors {p m a : ℕ} (φ : F →* (M p)ˣ)
     Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr (C.pow_mem ha m))
   have left := MiddleCorrections.corrected_left 6
     (C.mul_mem (C.mul_mem (C.zpow_mem ha i) (corrections hv)) (C.zpow_mem ha l))
-  exact ⟨left,fun right => apart (Power48.trace_of_conjugate (central_image_test
+  exact ⟨left,fun right => apart (central_image_test
     ((block_iff_matches ..).mp left) ((block_iff_matches ..).mp right) φ
-    (fun w => (Subgroup.mem_center_iff.mp mid (φ w)).symm)))⟩
+    (fun w => (Subgroup.mem_center_iff.mp mid (φ w)).symm))⟩
+
+private theorem central_inner_errors {p m a : ℕ} (φ : F →* (M p)ˣ)
+    (period : Scalar ((φ dx)^m)) (base : Scalar (φ (powerCandidate 6) * (φ dx)^a))
+    (apart : (φ r).val.trace ≠ (φ e).val.trace) (i l : ℤ) {v : F}
+    (hv : v ∈ Subgroup.normalClosure ({dx^m} : Set F)) (hs : (i+l) % m = a) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
+    Block r f u ∧ ¬ Block u r e :=
+  central_inner_group φ (Power54.central_of_scalar period) (Power54.central_of_scalar base)
+    (fun h => apart (Power48.trace_of_conjugate h)) i l hv hs
 
 private theorem conjugated_power_mem {m : ℕ} (g : F) (j : ℤ) (hj : j % m = 0) :
     g * dx^j * g⁻¹ ∈ Subgroup.normalClosure ({dx^m} : Set F) := by
@@ -731,6 +781,186 @@ theorem necessary_squared_conjugator (i j l : ℤ) (right : Block (middle 2 i j 
     exact ⟨hi.symm,hl.symm⟩
   · exact False.elim ((squaredFive v).blocks_of_cover (squaredFive_valid v) hit hi hj.symm hl right)
 
+/-- In this action A has order three and B has order seven. The images of r and e
+have the same order but only e has a fixed point. -/
+private def squaredSixteen : F →* Equiv.Perm (Fin 16) := action
+  ([0,5,10,8,15,2,6,13,1,4,11,9,14,3,7,12].formPerm)
+  ([0,3,4].formPerm * [1,2,5].formPerm * [6,9,11].formPerm * [7,8,10].formPerm *
+    [12,13].formPerm * [14,15].formPerm)
+
+/-- The remaining exterior pair is excluded even when the conjugating exponent varies modulo seven. -/
+private theorem sixteen_error (s i j l : ℤ)
+    (hs : s % 7 = 2) (hi : i % 3 = 0) (hj : j % 3 = 2) (hl : l % 3 = 2) :
+    ∀ {v : F}, v ∈ Subgroup.normalClosure ({dx^(3 : ℕ)} : Set F) →
+      Block r f (middle s i j l * v) → ¬ Block (middle s i j l * v) r e := by
+  have bp : (squaredSixteen dy)^(7 : ℕ) = 1 := by decide +kernel
+  have bs : (squaredSixteen dy)^s = (squaredSixteen dy)^(2 : ℤ) := by
+    rw [zpow_eq_zpow_emod' s bp]
+    exact congrArg (fun z : ℤ => (squaredSixteen dy)^z) hs
+  have base : anchor squaredSixteen s ⟨3,0,2,2⟩ = 1 := by
+    unfold anchor
+    rw [bs]
+    decide +kernel
+  have apart : ¬ IsConj (squaredSixteen r) (squaredSixteen e) :=
+    Power22.nonconjugate_of_fixed (by decide +kernel) (p := 4) (by decide +kernel)
+  intro v hv
+  exact excludes_error squaredSixteen s ⟨3,0,2,2⟩ (central_of_one (by decide +kernel))
+    (central_of_one base) apart hi hj hl hv
+
+theorem two_mod_seven_obstruction (s i j l : ℤ)
+    (hs : s % 7 = 2) (hi : i % 3 = 0) (hj : j % 3 = 2) (hl : l % 3 = 2) :
+    Block r f (middle s i j l) ∧ ¬ Block (middle s i j l) r e := by
+  refine ⟨left_block ..,?_⟩
+  simpa using sixteen_error s i j l hs hi hj hl (v := 1) (Subgroup.one_mem _) (by simpa using left_block s i j l)
+
+/-- The entire coset of each B² middle word modulo the normal closure of A⁶
+passes the first block and fails the second. -/
+theorem squared_conjugator_errors (i j l : ℤ) {v : F}
+    (hv : v ∈ Subgroup.normalClosure ({dx^(6 : ℕ)} : Set F)) :
+    Block r f (middle 2 i j l * v) ∧ ¬ Block (middle 2 i j l * v) r e := by
+  let g := dy^(2 : ℤ)
+  let z := (g * dx^j * g⁻¹) * (dx^l * v * (dx^l)⁻¹)
+  have form : middle 2 i j l * v = powerCandidate 6 * (dx^i * z * dx^l) := by
+    dsimp only [middle,g,z]
+    group
+  have mem {m : ℕ} (hm : m ∣ 6) (hj : j % m = 0) : z ∈ Subgroup.normalClosure ({dx^m} : Set F) :=
+    Subgroup.mul_mem _ (conjugated_power_mem g j hj)
+      (Subgroup.Normal.conj_mem (H := Subgroup.normalClosure ({dx^m} : Set F)) inferInstance _ (power_errors_le hm hv) _)
+  by_cases even : j % 2 = 0
+  · rw [form]; exact square_corrections i l (mem (by decide) even)
+  by_cases three : j % 3 = 0
+  · rw [form]; exact cube_corrections i l (mem (by decide) three)
+  let C := MiddleCorrections.corrections
+  have ha : dx ∈ C := Subgroup.subset_normalClosure (Set.mem_insert ..)
+  have le : Subgroup.normalClosure ({dx^(6 : ℕ)} : Set F) ≤ C :=
+    Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr (C.pow_mem ha 6))
+  have left : Block r f (middle 2 i j l * v) := by
+    unfold middle
+    rw [mul_assoc]
+    exact MiddleCorrections.corrected_left 6 (C.mul_mem (conjugated_mem g i j l) (le hv))
+  refine ⟨left,?_⟩
+  have pos : 0 < ((6 : ℕ) : ℤ) := by decide
+  have hi := residue_val pos i
+  have hl := residue_val pos l
+  have blocks {b : ℕ} (t : Test) (valid : t.Valid 2)
+      (hit : t.residues.covers 6 (residue pos i).val b (residue pos l).val) (hj : j % 6 = b) :
+      ¬ Block (middle 2 i j l * v) r e := by
+    obtain ⟨x,y,z'⟩ := t.residues_of_cover hit hi hj.symm hl
+    exact t.blocks_error 2 valid x y z' (power_errors_le hit.1 hv) left
+  rcases (show j % 6 = 1 ∨ j % 6 = 5 by omega) with hj | hj
+  · have cover : ∀ a c : Fin 6, ∃ k, (squaredOne k).residues.covers 6 a.val 1 c.val := by decide +kernel
+    obtain ⟨k,hit⟩ := cover (residue pos i) (residue pos l)
+    exact blocks _ (squaredOne_valid k) hit hj
+  · rcases squaredFive_covers (residue pos i) (residue pos l) with ⟨x,y⟩ | ⟨k,hit⟩
+    · rw [x] at hi
+      rw [y] at hl
+      exact sixteen_error 2 i j l (by decide) (by omega) (by omega) (by omega) (power_errors_le (by decide) hv) left
+    · exact blocks _ (squaredFive_valid k) hit hj
+
+/-- With conjugator B², every interior and exterior placement fails the second block. -/
+theorem squared_conjugator (i j l : ℤ) :
+    Block r f (middle 2 i j l) ∧ ¬ Block (middle 2 i j l) r e := by
+  simpa using squared_conjugator_errors i j l (v := 1) (Subgroup.one_mem _)
+
+/-- Each of the 66 base points has two sheets. A set bit interchanges the sheets above that point. -/
+private abbrev ElevenBase := Fin 6 × Fin 11
+
+private def onSheets (σ : Equiv.Perm ElevenBase) (mask : Fin 6 → ℕ) :
+    Equiv.Perm (ElevenBase × Bool) :=
+  let flip (a : ElevenBase) (b : Bool) := xor b ((mask a.1).testBit a.2.val)
+  { toFun := fun (a,b) => (σ a,flip a b)
+    invFun := fun (a,b) => (σ.symm a,flip (σ.symm a) b)
+    left_inv := by rintro ⟨a,b⟩; simp [flip]
+    right_inv := by rintro ⟨a,b⟩; simp [flip] }
+
+private def sheetX : Equiv.Perm ElevenBase where
+  toFun := fun (k,t) => (k+1,if k = 5 then 2*t else t)
+  invFun := fun (k,t) => (k-1,if k = 0 then 6*t else t)
+  left_inv := by decide +kernel
+  right_inv := by decide +kernel
+
+private def sheetY : Equiv.Perm ElevenBase :=
+  let c : Fin 6 → Fin 11 := ![2,6,9,10,9,9]
+  { toFun := fun (k,t) => (k,2*t+c k)
+    invFun := fun (k,t) => (k,6*(t-c k))
+    left_inv := by decide +kernel
+    right_inv := by decide +kernel }
+
+private def elevenSheets : F →* Equiv.Perm (ElevenBase × Bool) := action
+  (onSheets sheetX ![0,0,0,0,0,1]) (onSheets sheetY ![233,935,905,1214,1727,817])
+
+private theorem elevenSheets_readings :
+    (elevenSheets dx)^11 = 1 ∧ elevenSheets (powerCandidate 6) * (elevenSheets dx)^5 = 1 ∧
+    (elevenSheets e)^60 = 1 ∧ ((elevenSheets r)^60) ((0,0),false) = ((0,0),true) := by
+  decide +kernel
+
+/-- The entries are indexed by the residue of the exterior sum; the period is eleven. -/
+private def eleven : Fin 9 → Fin 11 × Probe := ![
+  ⟨0, .matrices 241 (unit !![0,240;1,27] !![27,1;240,0]) (unit !![116,189;1,172] !![172,52;240,116])⟩,
+  ⟨2, .permutations 12 24 ([0,2,6,8,5,10,3,7,4,9,11,1].formPerm)
+    ([0,1,2,3,4,5].formPerm * [6,7,8,9].formPerm)⟩,
+  ⟨3, .matrices 463 (unit !![0,460;1,17] !![160,1;154,0]) (unit !![300,186;1,388] !![388,277;462,300])⟩,
+  ⟨4, .matrices 131 (unit !![0,129;1,54] !![27,1;65,0]) (unit !![43,27;3,8] !![8,104;128,43])⟩,
+  ⟨6, .matrices 131 (unit !![0,129;1,43] !![87,1;65,0]) (unit !![99,6;1,53] !![53,125;130,99])⟩,
+  ⟨7, .matrices 23 (unit !![0,22;1,4] !![4,1;22,0]) (unit !![6,15;3,0] !![0,8;20,6])⟩,
+  ⟨8, .matrices 43 (unit !![0,41;1,2] !![1,1;21,0]) (unit !![16,32;3,41] !![41,11;40,16])⟩,
+  ⟨9, .matrices 1033 (unit !![0,1032;1,433] !![433,1;1032,0]) (unit !![475,54;1,957] !![957,979;1032,475])⟩,
+  ⟨10, .matrices 23 (unit !![0,22;1,10] !![10,1;22,0]) (unit !![14,1;2,15] !![15,22;21,14])⟩]
+
+private theorem eleven_valid (v : Fin 9) :
+    (Test.mk ⟨11,(eleven v).1.val,0,0⟩ (eleven v).2).Valid 0 := by
+  fin_cases v <;> decide +kernel
+
+private theorem inner_probe (p : Probe) {m a : ℕ}
+    (valid : (Test.mk ⟨m,a,0,0⟩ p).Valid 0) (i l : ℤ) {v : F}
+    (hv : v ∈ Subgroup.normalClosure ({dx^m} : Set F)) (hs : (i+l) % m = a) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  cases p with
+  | matrices _ x y =>
+    obtain ⟨period,base,apart⟩ := valid
+    exact central_inner_errors (action x y) period (by simpa [anchor] using base) apart i l hv hs
+  | permutations _ n x y =>
+    obtain ⟨period,base,rp,ep⟩ := valid
+    exact central_inner_group (action x y) (central_of_one period)
+      (central_of_one (by simpa [anchor] using base)) (fun c => ep (isConj_one_right.mp (rp ▸ c.pow n)))
+      i l hv hs
+
+private theorem apart_of_moved_power {T : Type*} {r' e' : Equiv.Perm T} {n : ℕ} {x y : T}
+    (ep : e'^n = 1) (moved : (r'^n) x = y) (ne : x ≠ y) : ¬ IsConj r' e' := by
+  intro c
+  have hc := c.pow n
+  rw [ep] at hc
+  have rp : r'^n = 1 := isConj_one_right.mp hc.symm
+  rw [rp] at moved
+  exact ne moved
+
+/-- For these ten exterior sums the middle correction may be any product of conjugates
+of A¹¹ and its inverse. -/
+theorem eleven_power_corrections (i l : ℤ) {v : F}
+    (hv : v ∈ Subgroup.normalClosure ({dx^(11 : ℕ)} : Set F))
+    (h₁ : (i+l) % 11 ≠ 1) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  have pos : 0 < ((11 : ℕ) : ℤ) := by decide
+  let d := residue pos (i+l)
+  have hd : (d.val : ℤ) = (i+l) % 11 := residue_val pos (i+l)
+  have cover : ∀ a : Fin 11, a = 1 ∨ a = 5 ∨ ∃ k, (eleven k).1 = a := by decide +kernel
+  rcases cover d with h | h | ⟨k,h⟩
+  · exact False.elim (h₁ (hd.symm.trans (by rw [h]; decide)))
+  · have hs : (i+l) % (11 : ℤ) = 5 := hd.symm.trans (by rw [h]; decide)
+    obtain ⟨period,base,ep,moved⟩ := elevenSheets_readings
+    have apart := apart_of_moved_power (r' := elevenSheets r) (e' := elevenSheets e)
+      (n := 60) (x := ((0,0),false)) (y := ((0,0),true)) ep moved (by decide)
+    exact central_inner_group elevenSheets (central_of_one period) (central_of_one base) apart i l hv hs
+  · exact inner_probe (eleven k).2 (eleven_valid k) i l hv (by rw [h]; exact hd.symm)
+
+theorem eleven_dvd_inner (g : F) (i j l : ℤ) (hj : j % 11 = 0)
+    (h₁ : (i+l) % 11 ≠ 1) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e :=
+  eleven_power_corrections i l (conjugated_power_mem g j hj) h₁
+
 /-- Move just one exterior A from left to right, leaving both signed counts fixed. -/
 theorem placement_readings :
     let φ := action leftX leftY
@@ -752,7 +982,8 @@ run_cmd do
       ``seven_dvd_inner, ``even_sum_readings, ``square_corrections, ``even_inner,
       ``cube_corrections, ``three_dvd_inner, ``necessary_inner_exponent,
       ``fifth_power_corrections, ``five_dvd_inner, ``both_five_mod_six, ``both_orientations,
-      ``squared_one_mod_three, ``necessary_squared_conjugator, ``placement_readings] do
+      ``squared_one_mod_three, ``necessary_squared_conjugator, ``two_mod_seven_obstruction,
+      ``squared_conjugator_errors, ``squared_conjugator, ``eleven_power_corrections, ``eleven_dvd_inner, ``placement_readings] do
     let axs ← collectAxioms n
     unless axs.all ([``propext,``Classical.choice,``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
