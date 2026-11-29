@@ -10,7 +10,7 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 
 ### Lean 統合の参照点
 
-クラウドキットの基準は `093e85a` の `AK3LiftOuterPowers`。今回の拡張を統合するには、Lean 4.35.0 でその後に `AK3LiftAnchorWords`、`AK3LiftXSquare`、`AK3LiftCubicCover` の順でビルドする。各ファイル末尾で主要定理の公理依存を検査する。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
+クラウドキットの基準は `093e85a` の `AK3LiftOuterPowers`。今回の拡張を統合するには、Lean 4.35.0 でその後に `AK3LiftAnchorWords`、`AK3LiftXSquare`、`AK3LiftCubicCover`、`AK3LiftThreeCycles` の順でビルドする。各ファイル末尾で主要定理の公理依存を検査する。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
 
 ### 統合後にもう一度問う不達
 
@@ -42,7 +42,25 @@ $N_m=\langle\!\langle A^m\rangle\!\rangle$ とおく。**$F/N_3$ で $v$ と同�
 
 前の証明で残った $(i,j,\ell)\equiv(2,1,2)\pmod3$ に対し、4点の各点に $\mathbb Z/5$ の座標を付けた。$x$ は基点を $(0\,1\,2\,3)$ で動かし、出発点 $0,1,2,3$ に応じて座標に $(4,1,1,0)$ を足す。$y$ の置換は $(0\,1\,2)$、加算量は $(1,0,0,0)$ である。この作用 $\varphi$ では $A^3$ と $TA^2(x^2Ax^{-2})A^2$ が恒等置換になる。$r$ は基点0と1の上の10点を固定し、$e$ は固定点を持たない。第二段があれば両者の像が共役になるので、この差で不達が従う。同じ作用で $g=x^{4t+2}$ のすべての整数 $t$ についても、この剰余類が排除される。[置換の値と不達の証明](AK3LiftCubicCover.lean)
 
-指数 $i,j,\ell$ を固定する。この作用で $TA^i(gA^jg^{-1})A^\ell$ を恒等置換に写す共役語 $g$ が**少なくとも一つ存在する**ための必要十分条件は $j\not\equiv0\pmod3$ かつ $i+\ell\equiv1\pmod3$ である。例えば $j=1$ で外側の和が $0,2\pmod3$ の場合、どの $g$ に対してもこの恒等置換の判定は使えない。この範囲に別の作用を探すのが次の問いになる。任意の作用で同じ議論を使うための補題は `of_separating_action`。探索はリポジトリのルートから `python3 research/normal-return/search_cubic_lift.py xx 2 1 2` で再現できる。共役語・三つの指数・層の素数を変えて、同じ4点を基に新しい作用を探せる。[判定範囲の定理 `exists_killed_iff`](AK3LiftCubicCover.lean)・[探索スクリプト](search_cubic_lift.py)
+指数 $i,j,\ell$ を固定する。この作用で $TA^i(gA^jg^{-1})A^\ell$ を恒等置換に写す共役語 $g$ が**少なくとも一つ存在する**ための必要十分条件は $j\not\equiv0\pmod3$ かつ $i+\ell\equiv1\pmod3$ である。例えば $j=1$ で外側の和が $0,2\pmod3$ の場合、どの $g$ に対してもこの恒等置換の判定は使えない。この範囲を扱う別の作用を次節に示す。任意の作用で同じ議論を使うための補題は `of_separating_action`。探索はリポジトリのルートから `python3 research/normal-return/search_cubic_lift.py xx 2 1 2` で再現できる。共役語・三つの指数・層の素数を変えて、同じ4点を基に新しい作用を探せる。[判定範囲の定理 `exists_killed_iff`](AK3LiftCubicCover.lean)・[探索スクリプト](search_cubic_lift.py)
+
+### 3点の行き先で共役語を判定する
+
+$j=1$ とし、$d=(i+\ell)\bmod 3$ で下表の作用を一つ選ぶ。$g$ が左の3点を右の3点に同じ巡回順で送れば、**その和を持つすべての $(i,\ell)$ で第一段は到達し、第二段は不達**となる。どの点から巡回順を読み始めてもよい。$j\equiv 2\pmod3$ の場合は逆の巡回順が条件になる。これが選んだ作用で中間語が恒等置換になる必要十分条件である。どちらの向きでも、条件を満たす $g$ は $F/N_3$ で以前の $A^p x^2 A^q$ の族の外にある（`outside_xsquare`）。[単一の共役語の判定 `killed_iff`、`excludes_conjugator`](AK3LiftThreeCycles.lean)
+
+| $d$ | 作用の点数 | $a=\varphi(A)$ | 移す先の巡回置換 $b$ | $r,e$ の位数 |
+|---|---:|---|---|---|
+| 0 | 7 | $(0\;5\;1)$ | $(2\;4\;6)$ | 6, 3 |
+| 1 | 8 | $(0\;1\;2)$ | $(3\;4\;5)$ | 6, 4 |
+| 2 | 6 | $(0\;2\;1)$ | $(3\;4\;5)$ | 6, 2 |
+
+各行で $a,b$ は互いに素な3サイクルで、$\varphi(T)a^d b=1$。このため外側の $A$ を左右に何個ずつ置いたかを区別する必要がない。$r,e$ は位数が異なり、像が共役になれない。$F/N_3$ で補正語と同じ像を持つ任意の語にも不達が従う。共役語の途中に任意の語の840乗やその逆を挿入しても、三つの作用で読みは変わらない。[作用の定義と証明](AK3LiftThreeCycles.lean)
+
+三つの行に同時に合う具体例は、順向きが $g_+=$ `yxxxxYYXYxxxx`、逆向きが $g_-=$ `yXYYYXXyXyx`（大文字は逆元）。従って $j\equiv1\pmod3$ なら同じ $g_+$、$j\equiv2\pmod3$ なら同じ $g_-$ で、外側の全配置が排除される。向き付き3サイクルの軌道の大きさは探索で順に70、112、40、三作用で同時に取れる組は $313600=70\cdot112\cdot40$ 個だった。リポジトリのルートで `python3 research/normal-return/search_three_cycles.py --search` を実行すると両方の語が再現する。`--search` を共役語に替えると各行での判定を表示する。[具体語の Lean 定理 `seed_band`](AK3LiftThreeCycles.lean)・[探索スクリプト](search_three_cycles.py)
+
+**この判定は共役を何個掛けても使える。** 一つの行を選び、積の各因子 $g_t A^{k_t}g_t^{-1}$ で $g_t A g_t^{-1}$ が $a,b,b^{-1}$ のどれに写るかを読む。$a$ の符号付き指数和を $m$、$b$ の符号付き指数和を $n$ とすると、その行で中間語が消えるのは $m\equiv d,\ n\equiv1\pmod3$ のときに限る。例えば $H_+=g_+Ag_+^{-1}$、$H_-=g_-Ag_-^{-1}$ とすると、補正 $H_+ A H_- A^{-1} H_+$ は $d=0$ の行で排除される。因子の順序を変えても同じである。[任意長の積の判定 `product_test_iff`、`excludes_product`](AK3LiftThreeCycles.lean)
+
+次の具体例は $g=y,\ j=1,\ (i,\ell)=(2,0)$。20点の作用では和が2のため中間語が消えず、今回の6点の作用でも $y$ は指定の3点を目標に送らない。別の作用でこの中間語を消しつつ $r,e$ を区別できるかが残る。[3作用での $y$ の読み `generator_y_misses`](AK3LiftThreeCycles.lean)
 
 ### 共役を任意個に広げる問い
 
@@ -178,7 +196,7 @@ $4\mid j$ のとき、外側の和 $i+\ell$ が奇数なら法251の既存の証
 
 同じ二つの作用は、中央の $gA^jg^{-1}$ を $A^2$ の正規閉包に属する任意の語 $v$ に替えても効く。つまり、$A^2$ と $A^{-2}$ の共役を任意個、任意の順で掛けても、$fr^6 A^i v A^\ell$ は第一段を通り、第二段は不達になる（`square_corrections`）。[正規閉包に対する証明](AK3LiftOuterPowers.lean)
 
-再検査は下の「ソースと再検査」にあるコマンドをリポジトリのルートから実行する。`AK3LiftOuterPowers` が行列・置換の値と剰余類の被覆を検査し、続く `AK3LiftAnchorWords` が任意長の語への拡張と七つの置換作用を検査する。`AK3LiftXSquare` が共役語 $x^2$ の被覆を検査し、`AK3LiftCubicCover` が $F/N_3$ で残った剰余類と20点の作用の判定範囲を検査する。各ファイルで公理を監査する。別担当が進めている「同じ補正で三つの係数を同時に0にできるか」の資料は、このREADME末尾にある。
+再検査は下の「ソースと再検査」にあるコマンドをリポジトリのルートから実行する。`AK3LiftOuterPowers` が行列・置換の値と剰余類の被覆を検査し、続く `AK3LiftAnchorWords` が任意長の語への拡張と七つの置換作用を検査する。`AK3LiftXSquare` が共役語 $x^2$ の被覆を検査し、`AK3LiftCubicCover` が $F/N_3$ で残った剰余類と20点の作用の判定範囲を検査する。続く `AK3LiftThreeCycles` が3サイクルの移動と任意長の積の判定を検査する。各ファイルで公理を監査する。別担当が進めている「同じ補正で三つの係数を同時に0にできるか」の資料は、このREADME末尾にある。
 
 ## 結果
 
@@ -221,7 +239,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers AK3LiftAnchorWords AK3LiftXSquare AK3LiftCubicCover; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers AK3LiftAnchorWords AK3LiftXSquare AK3LiftCubicCover AK3LiftThreeCycles; do
     lean -j1 -s 32768 -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
