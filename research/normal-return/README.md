@@ -45,7 +45,7 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections; do
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection; do
     lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
@@ -100,5 +100,17 @@ lake env bash -ec '
 三段の経路では、第一段を終えたのと同じ語を第二段で固定する。$fr^k$ と $x^k y^{-1}$ の指数和はいずれも $(k,-1)$ だが、$|k|<367567200$ では前者は第一段だけ、後者は第二段だけを通れる。$k=2$ では、第一段を両方とも通る二語でも9点検査の反応が分かれ、10点検査では両方の第二段を排除できる。[同じ中間語での接続条件と具体例](AK3LiftSameMiddle.lean)
 
 三段経路の中間語は、共役と反転をそろえると $fr^k c$ と書ける。補正 $c$ は $[x,r]$ と $[y,r]$ の正規閉包をちょうど全体として動く。$k\equiv6\pmod 9$ では、$[y,r]$ と $[x,r]^7$ の共役や逆元を任意順に何個掛けても、第二段は不達。$k\equiv6\pmod{90}$ では、補正 $[x,r^{10}]$ が9点で動いても、10点では第二段が落ちる。補正 $[x,r]$ は同じ指数で両方の作用を動かすが、別の9点作用が第二段を排除する。この作用は $6\mid k$、$j\equiv1\pmod 9$ の全域で $fr^k[x,r]^j$ を排除する。[中間語を漏れなく表す定理と置換作用の証明](AK3LiftMiddleCorrections.lean)
+
+$A=[x,r]$, $B=[y,r]$ とする。$k\equiv6\pmod{60}$ なら、すべての整数 $j$ について $fr^k A^j$ を第一段で作れるが、その語を固定した第二段は不達。$j$ を9で割った余り $0,2,3,5,8$ を法19の行列、$1,4,7$ を法53の行列、$6$ を10点置換で排除した。$A^9$ と $B^{270}$ の正規閉包に入る語を $A^j$ の後ろに掛けても同じ結論が成り立つ。[全整数を覆うLean証明](AK3LiftSingleCorrection.lean)
+
+$k=6$ で $A$ の直後に $B$ を一つ入れると、七つの作用すべてで $fr^6AB$ の像は $x$ の像と可換でなくなる。別の7点作用では同じ中間語が全点を固定し、$r^7=1$ と $e^7\ne1$ が第二段を排除する。この排除は $k\equiv6\pmod 7$, $j\equiv1\pmod 5$, $h\equiv1\pmod 4$ の $fr^k A^j B^h$ に広がる。[二種類を混ぜた補正のLean証明](AK3LiftSingleCorrection.lean)
+
+$k=6$ では、補正に $B$ を一つ入れる位置を自由に選べる場合も排除できる。すべての整数 $i,\ell$ について、第一段では $u=fr^6 A^i B A^\ell$ を作れる。この同じ $u$ を固定すると、第二段で何手かけても $r$ から $e$ には渡れない。$i,\ell$ を6で割った余りの36組を、12個の行列作用と二つの9点置換作用で覆った。最後の組の代表 $i=3,\ell=5$ では、法193で $u$ の像はスカラー行列 $125I$、$r,e$ のトレースはそれぞれ16と62になる。[全配置を覆うLean証明](AK3LiftPlacedCorrection.lean)
+
+同じ証明は $k\equiv6\pmod{2880}$、$h\equiv1\pmod{41677020}$ の $fr^k A^i B^h A^\ell$ にも通る。さらに $A^6$ と $B^{41677020}$ の正規閉包に属する任意の語を右に掛けてよい。$B^h$ を末尾に置く場合は、三つの検査だけで $k\equiv6\pmod{18}$、$h\equiv1\pmod{42}$ の全域を覆える。[周期を動かす定理と正規閉包の範囲](AK3LiftPlacedCorrection.lean)
+
+$B$ を逆向きに一つ入れた $u=fr^k A^i B^{-1} A^\ell$ は、$6\mid k$ なら、すべての整数 $i,\ell$ で第一段を通り、同じ $u$ を固定する第二段は不達になる。新しい11点作用では $A$ の像は恒等置換、$f$ と $B$ の像は同じ位数4の置換である。$6\mid k$ なら $r^k$ も恒等置換になるので、$B^{-1}$ が $f$ をちょうど打ち消す。一方、$r^6$ は恒等置換で $e^6$ は点を動かす。前回と合わせ、$k=6$ の補正語を $A^{\pm1},B^{\pm1}$ で書いて第二段を渡るには、$B$ または $B^{-1}$ の文字が合計で少なくとも二つ必要になる。[逆向きの証明と正負を合わせた定理](AK3LiftInverseCorrection.lean)
+
+任意の符号付き補正語 $w(A,B)$ について、$s_A,s_B$ をそれぞれの正味の個数とする。11点作用で $fr^k w(A,B)$ が全点を固定する条件は、ちょうど $k\equiv0\pmod6$ かつ $s_B\equiv3\pmod4$。このとき、$A$ と $B^4$ の正規閉包の任意の元を右に掛けても不達が続く。さらに $k\equiv6\pmod{18}$ では、第二段を渡るなら、同じ $w$ で $s_A\not\equiv0\pmod7$ と $s_B\not\equiv3\pmod4$ の両方が必要になる。前者は以前の9点作用から従う。たとえば $k=6$ の $AB$ は両方の個数条件を満たすが、前回の全配置の定理がこれを排除する。[11点検査の正確な範囲と二つの必要条件](AK3LiftInverseCorrection.lean)
 
 三段経路で両側を通れる補正 $c$ の存在は未決。原始語が初めて現れる右乗法4回目の枝では、別担当が同じ補正で三つの係数を同時に0にできるかを調べている。[別担当の対象と検証範囲](https://github.com/kushuel-pixel/vesta-lean-verification/blob/ed6c3190e69b4149beb393dcc70f7732a28a25c9/research/ak3-central-edges/2026-11-21/AK3_HOME_EXIT_PRIMITIVE_FOUR_2026-11-29/18-triple/START_HERE_ja.md)
