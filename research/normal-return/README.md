@@ -8,6 +8,30 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 
 作業ブランチは `research/normal-return-lift`。いま調べている問いは、第二語を $r$ に固定して第一語を $f$ から $u$ に変えたあと、**その同じ $u$ を固定して第二語を $r$ から $e$ に変えられるか**。どちらの段も手数と途中の語長に上限はない。Lean では前者を `Block r f u`、後者を `Block u r e` と書く。[一段の操作の定義](AK3LiftRowBlocks.lean)
 
+### Lean 統合の参照点
+
+統合する証明の基準は `093e85a`。Lean 4.35.0 で `AK3LiftOuterPowers` までビルドすると、同ファイル末尾で主要定理の公理依存を検査する。公開定理の名前空間は `AK3.Lift.OuterPowers`。[基準コミット](https://github.com/kushuel-pixel/ak3-fixed-endpoint-right-multiplication/commit/093e85a81afb7d8c812c68c27bae15128153aae8)・[ビルド順と再検査コマンド](#ソースと再検査)
+
+### 統合後にもう一度問う不達
+
+$A=[x,r]$ とする。**$j=1$ のとき、どの共役語 $g\in F$ と整数 $i,\ell$ を選んでも、第二段は不達なのか。** この族の $u=fr^6A^i(gAg^{-1})A^\ell$ はすべて第一段で作れる。したがって、同じ $u$ で $r$ を $e$ に変える第二段の手列が一つでもあれば、この全称命題への反例になる。統合先では次の `#check` で未解決の命題の型を確認できる。
+
+```lean
+import AK3LiftOuterPowers
+
+open AK3.Lift.DeepReturn AK3.Lift.SingleCorrection AK3.Lift.MiddleWord AK3.Lift.RowBlocks
+
+#check (∀ (g : F) (i l : ℤ),
+  let u := powerCandidate 6 * (dx^i * (g * dx * g⁻¹) * dx^l)
+  ¬ Block u r e)
+```
+
+一般の $j$ で第二段を渡るには $\gcd(|j|,510510)=1$ が必要で、$510510=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17$ である。$j=1$ はこの条件を満たす（`necessary_coprime_510510`）。
+
+この七つの素数のそれぞれについて $N_p=\langle\!\langle A^p\rangle\!\rangle$ とおく。どれか一つの商 $F/N_p$ で $gAg^{-1}=A^k$ となれば、同じ商で $gA^jg^{-1}=A^{kj}$ となるため、残りの差は $N_p$ の補正として吸収できる。その $g$ では全指数で第二段が不達になる（`cyclic_image_conjugator`）。例えば $g=xA^{17}x^{-1}$ は $F/N_{17}$ で恒等元に写り、$j=1$ でも排除される。従って反例を探すときは、七つすべての商で $gAg^{-1}\notin\langle A\rangle$ となる $g$ が候補に残る。指数の排除を延ばす方向では、次の対象は $19\mid j$ である。[必要条件と共役語に対する定理](AK3LiftOuterPowers.lean)
+
+### 法17までの証明
+
 **$17\mid j$ なら、任意の共役語 $g$ とすべての整数 $i,\ell$ で第二段は不達。** $A=[x,r]$ とおく。$u=fr^6A^i(gA^jg^{-1})A^\ell$ は第一段で作れるが、その同じ $u$ を固定して $r$ から $e$ には到達できない（`seventeen_dvd_inner`）。さらに、中央の $gA^jg^{-1}$ を $A^{17}$ の正規閉包に属する任意の語 $v$ に替えても、第一段の到達と第二段の不達が成り立つ（`seventeenth_power_corrections`）。[法17の定理と全剰余類の被覆](AK3LiftOuterPowers.lean)
 
 外側の和 $d=(i+\ell)\bmod17$ が $0,1,2,3,5,6,9,10,11,12,13,14$ のとき、順に法 $307,443,17,67,101,239,17,67,67,577,17,67$ の2次行列を使う。各作用で $A^{17}$ と $fr^6A^d$ はスカラー行列となり、$r,e$ はトレースが異なる。例えば $d=1$ では $fr^6A=-I$ で、トレースは $218,290$ になる。[12個の行列作用](AK3LiftOuterPowers.lean)
@@ -25,10 +49,6 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 例えば $d=8$ の10次行列では、$r^{16}=I$、$e^{16}$ の右上成分は $6$ になる。
 
 この5作用の構成では、まず $x$ の像を先頭と末尾の対角成分が $1$ の対角行列 $X$ とし、$y$ の像 $Y$ は対角が $X^6$ の上三角行列とする。対角に近い順に $Y$ の成分を選んで $fr^6A^d=I$ を満たすようにする。最後に、右上隅だけを変える中心元 $Z=I+cE_{1,m}$（$m$ は上三角行列の次数）を用い、$X,Y$ を $XZ,YZ^6$ に替える。この変更で $r,e$ の像にはともに $Z$ が掛かり、$A$ と $fr^6$ の像は保たれる。表の各行では $c$ を選ぶと $r^N=I$ になり、$e^N$ の右上成分が残る。[構成後の生成行列](AK3LiftSeventeenMatrix.lean)
-
-**$j=1$ を含めて共役語から排除できる場合。** $p\in\{2,3,5,7,11,13,17\}$、$N_p=\langle\!\langle A^p\rangle\!\rangle$ とする。どれか一つの商 $F/N_p$ で $gAg^{-1}=A^k$ となる整数 $k$ があれば、その $g$ ではすべての $i,j,\ell$ で第二段は不達（`cyclic_image_conjugator`）。実際、同じ商では $gA^jg^{-1}=A^{kj}$ なので、二つの語の差は $N_p$ の補正として吸収できる。例えば $g=xA^{17}x^{-1}$ は $F/N_{17}$ で恒等元に写るため、$j=1$ でも使えない。[共役語に対する定理](AK3LiftOuterPowers.lean)
-
-**次の問い。** 既存の排除と合わせ、第二段を渡るには $\gcd(|j|,510510)=1$ が必要になった（`necessary_coprime_510510`）。$510510=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17$ である。この方向で次に調べるのは $19\mid j$。また、$j=1$ で共役語 $g$ を自由に選んだとき、両段を渡れる語があるかも未解決である。
 
 **$13\mid j$ では、任意の共役語 $g$ とすべての整数 $i,\ell$ で第二段は不達。** $A=[x,r]$, $B=[y,r]$ とおく。$u=fr^6 A^i(gA^jg^{-1})A^\ell$ は第一段で作れるが、その $u$ を固定して $r$ から $e$ には到達できない（`thirteen_dvd_inner`）。中央の $gA^jg^{-1}$ を $A^{13}$ の正規閉包に属する任意の語に替えても同じ結論が成り立つ（`thirteenth_power_corrections`）。[法13の全剰余類に対する定理](AK3LiftOuterPowers.lean)
 
