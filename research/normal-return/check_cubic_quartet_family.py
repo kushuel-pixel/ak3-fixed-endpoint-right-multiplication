@@ -1,7 +1,7 @@
 """Reconstruct the two gap polynomials and replay one word on all 73 quartets."""
 from collections import Counter
 from itertools import combinations
-from math import prod
+from math import comb, prod
 
 from flint import fmpz_mod_poly_ctx, fq_default_ctx, nmod_poly
 
@@ -27,14 +27,16 @@ def check_word(model, roots, counts, coefficients, passes_top):
     return solution
 
 
-def mixed_orbits(roots, one):
-    """Count the extra quartets containing one or both quadratic roots."""
-    eigenvalues = {prod((roots[i] for i in p), start=one)**6 for p in combinations(range(16), 4)}
-    check(len(eigenvalues) == 1820, "all 16-root quartet eigenvalues are distinct")
+def mixed_orbits(roots, one, size=4):
+    """Four- or five-root Frobenius representatives containing quadratic roots."""
+    expected_lengths = {4: {14: 58, 7: 1}, 5: {14: 169}}[size]
+    eigenvalues = {prod((roots[i] for i in p), start=one)**6 for p in combinations(range(16), size)}
+    check(len(eigenvalues) == comb(16, size), "distinct eigenvalues at this subset size")
     frobenius = [roots.index(x**3) for x in roots]
     seen = set()
     lengths = Counter()
-    for p in combinations(range(16), 4):
+    representatives = []
+    for p in combinations(range(16), size):
         if p[-1] < 14 or p in seen:
             continue
         orbit = set()
@@ -42,10 +44,12 @@ def mixed_orbits(roots, one):
         while q not in orbit:
             orbit.add(q)
             q = tuple(sorted(frobenius[i] for i in q))
-        check(q == p and orbit.isdisjoint(seen), "disjoint mixed quartet orbits")
+        check(q == p and orbit.isdisjoint(seen), "disjoint mixed orbits")
         seen.update(orbit)
         lengths[len(orbit)] += 1
-    check(len(seen) == 819 and lengths == {14: 58, 7: 1}, "extra mixed quartets")
+        representatives.append((p, len(orbit)))
+    check(len(seen) == comb(16, size) - comb(14, size) and lengths == expected_lengths, "mixed orbit coverage")
+    return representatives
 
 
 def read_family_coefficients():

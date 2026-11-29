@@ -36,8 +36,8 @@ def ideal_pivots(cube, interval, paths, zero):
     return echelon(rows, zero)
 
 
-def chain_action(model, roots, path):
-    """Solve the middle relation and diagonalize y on one maximal subset chain."""
+def chain_matrices(model, roots, path):
+    """Solve the middle relation on a maximal chain, including repeated y-eigenvalues."""
     vertices = [0]
     for i in path:
         vertices.append(vertices[-1] | (1 << i))
@@ -52,6 +52,15 @@ def chain_action(model, roots, path):
     y = complete_middle(model, x, POWER(x, 6), u, bands)
     middle, a, z, r, e, d = model.words(x, y)
     check(np.array_equal(middle, identity), "full middle relation")
+    check(all(d[i, j] == identity[i, j] for i in range(size) for j in range(size) if j-i < 2),
+          "D-I starts in degree two")
+    return vertices, y, a, z, r, e, d
+
+
+def chain_action(model, roots, path):
+    vertices, y, a, z, r, e, d = chain_matrices(model, roots, path)
+    size = len(vertices)
+    identity = model.diag([model.one] * size)
     basis = eigenbasis(y, model)
     inv = model.inverse(basis)
     n = inv @ d @ basis - identity

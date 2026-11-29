@@ -9,10 +9,13 @@ from math import prod
 import numpy as np
 from flint import fmpz_mod_poly_ctx, fq_default_ctx, fq_default_poly_ctx, nmod_poly
 
-from check_cubic_five_root_gaps import MULTIPLIERS, chain_action, gap_directions, ideal_pivots
+from check_cubic_five_root_gaps import MULTIPLIERS, chain_action, chain_matrices, gap_directions, ideal_pivots
 from check_cubic_four_root_paths import POWER, check_quartet_eigenvalues, echelon, ordered_word, remainder, shift_walk
 from check_cubic_mixed_triples import F14, HERE, Paths, PowerBasis, check, read_counts
 from check_cubic_quartet_family import read_family_coefficients
+
+
+FIRST_MIXED = ("10011101101-10", "101---000-0001")
 
 
 class OrderedCoefficients:
@@ -109,7 +112,10 @@ def record_chain(table, vertices, path, matrix):
 
 
 def solve_quintet(quintet):
-    field, model, roots, modulus, counts, prefix, coefficients = inputs()
+    return solve_quintet_system(quintet, *inputs())
+
+
+def solve_quintet_system(quintet, field, model, roots, modulus, counts, prefix, coefficients):
     zero, one = model.zero, model.one
     roots = [roots[i] for i in quintet]
     top = PowerBasis(field, prod(roots, start=one)**6)
@@ -177,7 +183,7 @@ def literal_replay(roots, extra):
     identity = model.diag([model.one] * (size+1))
     cube, word = defaultdict(dict), defaultdict(dict)
     for p in permutations(range(size)):
-        vertices, y, a, z, r, e, d, *_ = chain_action(model, roots, p)
+        vertices, y, a, z, r, e, d = chain_matrices(model, roots, p)
         w = literal_prefix(model, y, d, extra) @ literal_prefix(model, y, d, prefix)
         w = w @ ordered_word(model, y, d, z, counts)
         record_chain(cube, vertices, p, a @ a @ a - identity)
@@ -211,7 +217,7 @@ def check_mixed_extension(field, model, roots, quartet_modulus, quintet_modulus,
     # Lift the two local gap corrections by the product of both pure moduli.
     # Changing H_j by a multiple of the quintet modulus fixes its 143 residues.
     lifted = polys.copy()
-    for j, text in enumerate(("10011101101-10", "101---000-0001")):
+    for j, text in enumerate(FIRST_MIXED):
         change = nmod_poly([-1 if c == "-" else int(c) for c in text], 3)
         lifted[j] = polys[j] + quintet_modulus*change
     check(not literal_replay(mixed_roots, signed_gap_rows(quartet_modulus, lifted)),
