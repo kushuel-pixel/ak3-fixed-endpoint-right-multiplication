@@ -1,4 +1,5 @@
 import AK3LiftElevenMatrix
+import AK3LiftSeventeenMatrix
 
 /-! Unrestricted exterior powers of A around the conjugate of an interior A-power. -/
 namespace AK3.Lift.OuterPowers
@@ -540,15 +541,20 @@ private theorem sevenSum_readings (d : Fin 7) :
     (φ r).val.trace ≠ (φ e).val.trace := by
   fin_cases d <;> decide +kernel
 
-/-- Every multiple of seven works for any conjugating word and any
-integer exterior exponents, by reducing only the exterior sum. -/
-theorem seven_dvd_inner (g : F) (i j l : ℤ) (hj : j % 7 = 0) :
-    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+/-- For a seventh-power insertion, only the exterior sum modulo seven is needed. -/
+theorem seventh_power_corrections (i l : ℤ) {v : F} (hv : v ∈ Subgroup.normalClosure ({dx^(7 : ℕ)} : Set F)) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
     Block r f u ∧ ¬ Block u r e := by
   have pos : 0 < ((7 : ℕ) : ℤ) := by decide
   let d := residue pos (i+l)
   obtain ⟨period,base,apart⟩ := sevenSum_readings d
-  exact central_inner_period (sevenSumAction d).2 period base apart g i j l hj (residue_val pos (i+l)).symm
+  exact central_inner_errors (sevenSumAction d).2 period base apart i l hv (residue_val pos (i+l)).symm
+
+/-- Every multiple of seven fails the second block, with arbitrary conjugator and exterior exponents. -/
+theorem seven_dvd_inner (g : F) (i j l : ℤ) (hj : j % 7 = 0) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e :=
+  seventh_power_corrections i l (conjugated_power_mem g j hj)
 
 /-- The exterior sum modulo three selects an action in which both A³ and f r⁶ Aᵈ are scalar. -/
 private def threeSumAction : Fin 3 → (p : ℕ) × (F →* (M p)ˣ) := ![
@@ -1044,6 +1050,104 @@ theorem necessary_coprime_30030 (g : F) (i j l : ℤ)
   intro hd
   exact (thirteen_dvd_inner g i j l (Int.emod_eq_zero_of_dvd (Int.natCast_dvd.mpr hd))).2 right
 
+/-- The twelve exterior sums detected by traces of two-dimensional matrices. -/
+private def seventeen : Fin 12 → Fin 17 × Probe := ![
+  ⟨0, .matrices 307 (unit !![0,305;1,133] !![220,1;153,0]) (unit !![24,216;2,82] !![82,91;305,24])⟩,
+  ⟨1, .matrices 443 (unit !![0,442;1,73] !![73,1;442,0]) (unit !![426,420;2,159] !![159,23;441,426])⟩,
+  ⟨2, .matrices 17 (unit !![0,14;1,4] !![7,1;11,0]) (unit !![1,13;4,2] !![2,4;13,1])⟩,
+  ⟨3, .matrices 67 (unit !![0,65;1,20] !![10,1;33,0]) (unit !![65,8;1,29] !![29,59;66,65])⟩,
+  ⟨5, .matrices 101 (unit !![0,99;1,36] !![18,1;50,0]) (unit !![73,68;1,30] !![30,33;100,73])⟩,
+  ⟨6, .matrices 239 (unit !![0,238;1,85] !![85,1;238,0]) (unit !![198,223;1,47] !![47,16;238,198])⟩,
+  ⟨9, .matrices 17 (unit !![0,16;1,2] !![2,1;16,0]) (unit !![13,11;2,7] !![7,6;15,13])⟩,
+  ⟨10, .matrices 67 (unit !![0,65;1,14] !![7,1;33,0]) (unit !![30,9;1,45] !![45,58;66,30])⟩,
+  ⟨11, .matrices 67 (unit !![0,65;1,10] !![5,1;33,0]) (unit !![52,41;1,24] !![24,26;66,52])⟩,
+  ⟨12, .matrices 577 (unit !![0,572;1,170] !![34,1;346,0]) (unit !![60,491;2,26] !![26,86;575,60])⟩,
+  ⟨13, .matrices 17 (unit !![0,14;1,4] !![7,1;11,0]) (unit !![8,4;2,16] !![16,13;15,8])⟩,
+  ⟨14, .matrices 67 (unit !![0,66;1,15] !![15,1;66,0]) (unit !![32,23;1,51] !![51,44;66,32])⟩]
+
+set_option maxHeartbeats 8000000 in
+private theorem seventeen_valid (k : Fin 12) :
+    (Test.mk ⟨17,(seventeen k).1.val,0,0⟩ (seventeen k).2).Valid 0 := by
+  fin_cases k <;> decide +kernel
+
+/-- Every insertion from the normal closure of A¹⁷ fails the second block. -/
+theorem seventeenth_power_corrections (i l : ℤ) {v : F}
+    (hv : v ∈ Subgroup.normalClosure ({dx^(17 : ℕ)} : Set F)) :
+    let u := powerCandidate 6 * (dx^i * v * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  have pos : 0 < ((17 : ℕ) : ℤ) := by decide
+  let d := residue pos (i+l)
+  have hd : (d.val : ℤ) = (i+l) % 17 := residue_val pos (i+l)
+  have cover : ∀ a : Fin 17, (∃ k, (seventeen k).1 = a) ∨
+      ∃ k, SeventeenCertificate.exterior k = a := by decide +kernel
+  rcases cover d with ⟨k,hk⟩ | ⟨k,hk⟩
+  · exact inner_probe (seventeen k).2 (seventeen_valid k) i l hv (by rw [hk]; exact hd.symm)
+  · obtain ⟨G,inst,φ,period,anchor,apart⟩ := SeventeenCertificate.witness k
+    exact central_inner_group φ (central_of_one period) (central_of_one anchor) apart i l hv
+      (by rw [hk]; exact hd.symm)
+
+/-- Every multiple of seventeen fails the second block for every conjugating word. -/
+theorem seventeen_dvd_inner (g : F) (i j l : ℤ) (hj : j % 17 = 0) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e :=
+  seventeenth_power_corrections i l (conjugated_power_mem g j hj)
+
+/-- A necessary condition on the interior exponent for an arbitrary conjugating word. -/
+theorem necessary_coprime_510510 (g : F) (i j l : ℤ)
+    (right : Block (powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)) r e) :
+    Nat.Coprime j.natAbs 510510 := by
+  change Nat.Coprime j.natAbs (30030 * 17)
+  apply Nat.coprime_mul_iff_right.mpr
+  refine ⟨necessary_coprime_30030 g i j l right, ?_⟩
+  apply Nat.Coprime.symm
+  apply (show Nat.Prime 17 by decide).coprime_iff_not_dvd.mpr
+  intro hd
+  exact (seventeen_dvd_inner g i j l (Int.emod_eq_zero_of_dvd (Int.natCast_dvd.mpr hd))).2 right
+
+private theorem cyclic_image_block {m : ℕ}
+    (exclude : ∀ (i l : ℤ) {v : F}, v ∈ Subgroup.normalClosure ({dx^m} : Set F) →
+      let u := powerCandidate 6 * (dx^i * v * dx^l)
+      Block r f u ∧ ¬ Block u r e)
+    (g : F) (i j l k : ℤ)
+    (hg : (g * dx * g⁻¹) / dx^k ∈ Subgroup.normalClosure ({dx^m} : Set F)) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  let H := Subgroup.normalClosure ({dx^m} : Set F)
+  let π := QuotientGroup.mk' H
+  have base : π (g*dx*g⁻¹) = π (dx^k) := by
+    apply div_eq_one.mp
+    rw [← map_div]
+    exact (QuotientGroup.eq_one_iff _).mpr hg
+  have power : π (g*dx^j*g⁻¹) = π (dx^(k*j)) := calc
+    _ = (π (g*dx*g⁻¹))^j := by rw [← map_zpow, conj_zpow]
+    _ = _ := by rw [base,map_zpow,map_zpow,zpow_mul]
+  let v := (g*dx^j*g⁻¹) / dx^(k*j)
+  have hv : v ∈ H := by
+    apply (QuotientGroup.eq_one_iff _).mp
+    change π ((g*dx^j*g⁻¹) / dx^(k*j)) = 1
+    rw [map_div]
+    exact div_eq_one.mpr power
+  have h := exclude i (k*j+l) hv
+  dsimp only at h ⊢
+  simpa only [v,div_eq_mul_inv,zpow_add, mul_assoc,inv_mul_cancel_left] using h
+
+/-- If conjugation sends A to a power of A modulo the normal closure of Aᵖ for
+any tested prime p, every interior exponent is excluded, including one. -/
+theorem cyclic_image_conjugator (p : ℕ) (hp : p ∈ [2,3,5,7,11,13,17]) (g : F) (i j l k : ℤ)
+    (hg : (g * dx * g⁻¹) / dx^k ∈ Subgroup.normalClosure ({dx^p} : Set F)) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  apply cyclic_image_block (m := p) ?_ g i j l k hg
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+  rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact square_corrections
+  · exact cube_corrections
+  · exact fifth_power_corrections
+  · exact seventh_power_corrections
+  · exact eleventh_power_corrections
+  · exact thirteenth_power_corrections
+  · exact seventeenth_power_corrections
+
 /-- Move just one exterior A from left to right, leaving both signed counts fixed. -/
 theorem placement_readings :
     let φ := action leftX leftY
@@ -1062,13 +1166,15 @@ run_cmd do
       ``necessary_outer_residues, ``even_inner_odd_exterior, ``necessary_at_four,
       ``backward_one_mod_three, ``four_dvd_inner, ``inner_four, ``inner_four_readings, ``forward_four_mod_six,
       ``necessary_forward_one_mod_three, ``forward_seven_mod_twelve, ``both_one_mod_three,
-      ``seven_dvd_inner, ``even_sum_readings, ``square_corrections, ``even_inner,
+      ``seventh_power_corrections, ``seven_dvd_inner, ``even_sum_readings, ``square_corrections, ``even_inner,
       ``cube_corrections, ``three_dvd_inner, ``necessary_inner_exponent,
       ``fifth_power_corrections, ``five_dvd_inner, ``both_five_mod_six, ``both_orientations,
       ``squared_one_mod_three, ``necessary_squared_conjugator, ``two_mod_seven_obstruction,
       ``squared_conjugator_errors, ``squared_conjugator, ``eleven_power_corrections, ``eleven_dvd_inner,
       ``eleventh_power_corrections, ``eleven_dvd_inner_all, ``necessary_coprime_2310,
-      ``thirteenth_power_corrections, ``thirteen_dvd_inner, ``necessary_coprime_30030, ``placement_readings] do
+      ``thirteenth_power_corrections, ``thirteen_dvd_inner, ``necessary_coprime_30030,
+      ``seventeenth_power_corrections, ``seventeen_dvd_inner, ``necessary_coprime_510510,
+      ``cyclic_image_conjugator, ``placement_readings] do
     let axs ← collectAxioms n
     unless axs.all ([``propext,``Classical.choice,``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"

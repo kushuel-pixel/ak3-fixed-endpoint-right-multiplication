@@ -8,6 +8,28 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 
 作業ブランチは `research/normal-return-lift`。いま調べている問いは、第二語を $r$ に固定して第一語を $f$ から $u$ に変えたあと、**その同じ $u$ を固定して第二語を $r$ から $e$ に変えられるか**。どちらの段も手数と途中の語長に上限はない。Lean では前者を `Block r f u`、後者を `Block u r e` と書く。[一段の操作の定義](AK3LiftRowBlocks.lean)
 
+**$17\mid j$ なら、任意の共役語 $g$ とすべての整数 $i,\ell$ で第二段は不達。** $A=[x,r]$ とおく。$u=fr^6A^i(gA^jg^{-1})A^\ell$ は第一段で作れるが、その同じ $u$ を固定して $r$ から $e$ には到達できない（`seventeen_dvd_inner`）。さらに、中央の $gA^jg^{-1}$ を $A^{17}$ の正規閉包に属する任意の語 $v$ に替えても、第一段の到達と第二段の不達が成り立つ（`seventeenth_power_corrections`）。[法17の定理と全剰余類の被覆](AK3LiftOuterPowers.lean)
+
+外側の和 $d=(i+\ell)\bmod17$ が $0,1,2,3,5,6,9,10,11,12,13,14$ のとき、順に法 $307,443,17,67,101,239,17,67,67,577,17,67$ の2次行列を使う。各作用で $A^{17}$ と $fr^6A^d$ はスカラー行列となり、$r,e$ はトレースが異なる。例えば $d=1$ では $fr^6A=-I$ で、トレースは $218,290$ になる。[12個の行列作用](AK3LiftOuterPowers.lean)
+
+残る5類には次の上三角行列を使う。どの行でも $A^{17}=fr^6A^d=I$ かつ $r^N=I$, $e^N\ne I$。したがって $r,e$ の像は共役になれない。Lean では拡大体の係数を $\mathbf F_{17}$ 上の行列に展開し、生成元と逆行列、語の積、二進展開に沿った各べき乗を検査する。[上三角行列と検証](AK3LiftSeventeenMatrix.lean)
+
+| $d$ | 上三角行列 | $\mathbf F_{17}$ 上の次元 | $N$ |
+|---:|---|---:|---:|
+| 4 | $\mathbf F_{17^3}$ 上の13次行列 | 39 | 1228 |
+| 7 | $\mathbf F_{17^4}$ 上の12次行列 | 48 | 83520 |
+| 8 | $\mathbf F_{17}$ 上の10次行列 | 10 | 16 |
+| 15 | $\mathbf F_{17^2}$ 上の6次行列 | 12 | 32 |
+| 16 | $\mathbf F_{17^4}$ 上の11次行列 | 44 | 83520 |
+
+例えば $d=8$ の10次行列では、$r^{16}=I$、$e^{16}$ の右上成分は $6$ になる。
+
+この5作用の構成では、まず $x$ の像を先頭と末尾の対角成分が $1$ の対角行列 $X$ とし、$y$ の像 $Y$ は対角が $X^6$ の上三角行列とする。対角に近い順に $Y$ の成分を選んで $fr^6A^d=I$ を満たすようにする。最後に、右上隅だけを変える中心元 $Z=I+cE_{1,m}$（$m$ は上三角行列の次数）を用い、$X,Y$ を $XZ,YZ^6$ に替える。この変更で $r,e$ の像にはともに $Z$ が掛かり、$A$ と $fr^6$ の像は保たれる。表の各行では $c$ を選ぶと $r^N=I$ になり、$e^N$ の右上成分が残る。[構成後の生成行列](AK3LiftSeventeenMatrix.lean)
+
+**$j=1$ を含めて共役語から排除できる場合。** $p\in\{2,3,5,7,11,13,17\}$、$N_p=\langle\!\langle A^p\rangle\!\rangle$ とする。どれか一つの商 $F/N_p$ で $gAg^{-1}=A^k$ となる整数 $k$ があれば、その $g$ ではすべての $i,j,\ell$ で第二段は不達（`cyclic_image_conjugator`）。実際、同じ商では $gA^jg^{-1}=A^{kj}$ なので、二つの語の差は $N_p$ の補正として吸収できる。例えば $g=xA^{17}x^{-1}$ は $F/N_{17}$ で恒等元に写るため、$j=1$ でも使えない。[共役語に対する定理](AK3LiftOuterPowers.lean)
+
+**次の問い。** 既存の排除と合わせ、第二段を渡るには $\gcd(|j|,510510)=1$ が必要になった（`necessary_coprime_510510`）。$510510=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17$ である。この方向で次に調べるのは $19\mid j$。また、$j=1$ で共役語 $g$ を自由に選んだとき、両段を渡れる語があるかも未解決である。
+
 **$13\mid j$ では、任意の共役語 $g$ とすべての整数 $i,\ell$ で第二段は不達。** $A=[x,r]$, $B=[y,r]$ とおく。$u=fr^6 A^i(gA^jg^{-1})A^\ell$ は第一段で作れるが、その $u$ を固定して $r$ から $e$ には到達できない（`thirteen_dvd_inner`）。中央の $gA^jg^{-1}$ を $A^{13}$ の正規閉包に属する任意の語に替えても同じ結論が成り立つ（`thirteenth_power_corrections`）。[法13の全剰余類に対する定理](AK3LiftOuterPowers.lean)
 
 外側の和 $d=(i+\ell)\bmod13$ に応じて、$A^{13}$ と $fr^6A^d$ がともに中心に写る作用を選ぶ。すると中間語の像も中心に入る。第二段を渡れれば $r,e$ の像は共役になるが、各作用で次のように区別できる。[有限作用と検査表](AK3LiftOuterPowers.lean)
@@ -20,8 +42,6 @@ $C=F/\langle\!\langle r,b\rangle\!\rangle$。元の自由群の語に公式の14
 | $10$ | 法181の2次行列 | トレース |
 | $1$ | 法1117の2次行列 | トレースはそれぞれ $753,29$ |
 | $6$ | $\mathbf P^1(\mathbf F_{25})$ の26点の置換 | $r^2=1$、$e^2$ は点 $0$ を $9$ へ移す |
-
-**次の問い。** これで任意の $g$ について、第二段を渡るためには $\gcd(|j|,30030)=1$ が必要になった（`necessary_coprime_30030`）。$30030=2\cdot3\cdot5\cdot7\cdot11\cdot13$ である。この方向で次に調べるのは $17\mid j$ の場合で、外側の和を法17で分ける。$j=1$ で共役語 $g$ を自由に選んだ場合も未解決である。
 
 **$11\mid j$ では、共役語 $g$ と外側の指数 $i,\ell$ をどう選んでも第二段は不達。** $u=fr^6 A^i(gA^jg^{-1})A^\ell$ は第一段で作れるが、その $u$ を固定した第二段で $r$ から $e$ には到達できない（`eleven_dvd_inner_all`）。さらに中央の語を $A^{11}$ の正規閉包に属する任意の語に替えても同じ結論が成り立つ（`eleventh_power_corrections`）。[すべての外側の和に対する定理](AK3LiftOuterPowers.lean)
 
@@ -157,8 +177,8 @@ lake env bash -ec '
   objects="$PWD/.lake/endpoint-replay"
   export LEAN_PATH="$objects:$LEAN_PATH"
   cd research/normal-return
-  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftOuterPowers; do
-    lean -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
+  for m in AK3NormalReturn AK3Lift AK3LiftHeisenberg AK3LiftEndpoints AK3LiftDeepReturn AK3LiftPowerRepair AK3LiftFeedback AK3LiftCrossing AK3LiftPolygon AK3LiftEarlyTurn AK3LiftFirstExcursion AK3LiftRepairFrame AK3LiftAlignedReturn AK3LiftAlignedLength AK3LiftThreeWrites AK3LiftRowBlocks AK3LiftExitRow AK3LiftMiddleWord AK3LiftPower22 AK3LiftPower40 AK3LiftPower48 AK3LiftPower54 AK3LiftPower180 AK3LiftRowWords AK3LiftPower18900 AK3LiftMovingColor AK3LiftMovingAffine AK3LiftRecolor AK3LiftRealRecolor AK3ReviewNormalClosure AK3LiftSameMiddle AK3LiftMiddleCorrections AK3LiftSingleCorrection AK3LiftPlacedCorrection AK3LiftInverseCorrection AK3LiftOppositePair AK3LiftPackedMatrix AK3LiftElevenMatrix AK3LiftSeventeenMatrix AK3LiftOuterPowers; do
+    lean -j1 -s 32768 -DwarningAsError=true -o "$objects/$m.olean" "$m.lean"
   done
 '
 ~~~
