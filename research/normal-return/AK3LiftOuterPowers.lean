@@ -74,7 +74,7 @@ private def unit {p : ℕ} (x y : M p) (h : x*y = 1 := by decide +kernel)
 
 private inductive Probe where
   | matrices (p : ℕ) (x y : (M p)ˣ)
-  | permutations (rPeriod : ℕ) (x y : Equiv.Perm (Fin 10))
+  | permutations (degree rPeriod : ℕ) (x y : Equiv.Perm (Fin degree))
 
 private structure Test where
   residues : Residues
@@ -86,7 +86,7 @@ private def Test.Valid (t : Test) (s : ℤ) : Prop := match t.probe with
   | .matrices _ x y =>
     let φ := action x y
     Scalar ((φ dx)^t.residues.period) ∧ Scalar (anchor φ s t.residues) ∧ (φ r).val.trace ≠ (φ e).val.trace
-  | .permutations n x y =>
+  | .permutations _ n x y =>
     let φ := action x y
     (φ dx)^t.residues.period = 1 ∧ anchor φ s t.residues = 1 ∧ (φ r)^n = 1 ∧ (φ e)^n ≠ 1
 
@@ -106,7 +106,7 @@ private theorem Test.blocks (t : Test) (s : ℤ) (cert : t.Valid s) {i j l : ℤ
     obtain ⟨period,base,apart⟩ := cert
     exact excludes (action x y) s a (Power54.central_of_scalar period) (Power54.central_of_scalar base)
       (fun c => apart (Power48.trace_of_conjugate c)) hi hj hl
-  | permutations n x y =>
+  | permutations _ n x y =>
     obtain ⟨period,base,rp,apart⟩ := cert
     exact excludes (action x y) s a (central_of_one period) (central_of_one base)
       (fun c => apart (isConj_one_right.mp (rp ▸ c.pow n))) hi hj hl
@@ -144,7 +144,7 @@ private def forward : Fin 15 → Test := ![
     (unit !![0,22;1,8] !![8,1;22,0]) (unit !![10,2;1,21] !![21,21;22,10])⟩,
   ⟨⟨12,9,1,6⟩, .matrices 47
     (unit !![0,42;1,1] !![19,1;28,0]) (unit !![18,3;0,34] !![34,44;0,18])⟩,
-  ⟨⟨4,3,1,2⟩, .permutations 6 ([0,1,5,3,6,4].formPerm) ([1,2,3,4,5,6,7].formPerm)⟩]
+  ⟨⟨4,3,1,2⟩, .permutations 10 6 ([0,1,5,3,6,4].formPerm) ([1,2,3,4,5,6,7].formPerm)⟩]
 
 set_option maxHeartbeats 8000000 in
 private theorem forward_valid (v : Fin 15) : (forward v).Valid (1) := by
@@ -176,7 +176,7 @@ private def backward : Fin 12 → Test := ![
     (unit !![0,232;1,82] !![80,1;34,0]) (unit !![181,30;1,86] !![86,209;238,181])⟩,
   ⟨⟨6,1,1,3⟩, .matrices 59
     (unit !![0,58;1,26] !![26,1;58,0]) (unit !![21,8;1,51] !![51,51;58,21])⟩,
-  ⟨⟨6,1,1,0⟩, .permutations 10 ([0,5,1,6,4,8,2,7,3,9].formPerm) ([2,3,4].formPerm * [5,6,7,8,9].formPerm)⟩]
+  ⟨⟨6,1,1,0⟩, .permutations 10 10 ([0,5,1,6,4,8,2,7,3,9].formPerm) ([2,3,4].formPerm * [5,6,7,8,9].formPerm)⟩]
 
 set_option maxHeartbeats 8000000 in
 private theorem backward_valid (v : Fin 12) : (backward v).Valid (-1) := by
@@ -392,6 +392,67 @@ theorem necessary_forward_one_mod_three (i j l : ℤ) (hj : j % 3 = 1)
   have h₄ : j % 6 ≠ 4 := fun h => (forward_four_mod_six i j l h).2 path
   exact ⟨by omega,(necessary_outer_residues i j l hj).1 path⟩
 
+/-- Four exterior pairs modulo twelve escape the old forward tests at j = 7.
+Each new certificate has projective A-period four. -/
+private def seven : Fin 4 → Test := ![
+  ⟨⟨4,3,3,0⟩, .permutations 7 4 ([1,3,2,6,4].formPerm) ([0,1,2,3,4,5,6].formPerm)⟩,
+  ⟨⟨4,3,3,2⟩, .permutations 11 11 ([0,2,7,6,5,3,10,1,8,9,4].formPerm)
+    ([0,1,2,3,4,5,6,7].formPerm * [8,9].formPerm)⟩,
+  ⟨⟨4,1,3,0⟩, .matrices 7 (unit !![0,4;1,3] !![1,1;2,0]) (unit !![5,5;1,4] !![4,2;6,5])⟩,
+  ⟨⟨4,1,3,2⟩, .permutations 10 4 ([1,3,6,2].formPerm * [4,8,7,9].formPerm)
+    ([0,1,2].formPerm * [3,4,5].formPerm * [6,7,8].formPerm)⟩]
+
+private theorem seven_valid (v : Fin 4) : (seven v).Valid 1 := by
+  fin_cases v <;> decide +kernel
+
+private theorem seven_covers : ∀ i l : Fin 12,
+    (∃ v, (forward v).residues.covers 12 i.val 7 l.val) ∨
+    (∃ v, (seven v).residues.covers 12 i.val 7 l.val) := by decide +kernel
+
+/-- The last forward interior class left by necessary_forward_one_mod_three.
+There is no bound on the exterior powers or the length of either block. -/
+theorem forward_seven_mod_twelve (i j l : ℤ) (hj : j % 12 = 7) :
+    Block r f (middle 1 i j l) ∧ ¬ Block (middle 1 i j l) r e := by
+  have pos : 0 < ((12 : ℕ) : ℤ) := by decide
+  refine ⟨left_block ..,?_⟩
+  rcases seven_covers (residue pos i) (residue pos l) with ⟨v,hit⟩ | ⟨v,hit⟩
+  · exact (forward v).blocks_of_cover (forward_valid v) hit (residue_val pos i) hj.symm (residue_val pos l)
+  · exact (seven v).blocks_of_cover (seven_valid v) hit (residue_val pos i) hj.symm (residue_val pos l)
+
+/-- Every interior congruent to one modulo three fails the right block in both orientations. -/
+theorem both_one_mod_three (i j l : ℤ) (hj : j % 3 = 1) :
+    (Block r f (middle 1 i j l) ∧ ¬ Block (middle 1 i j l) r e) ∧
+    (Block r f (middle (-1) i j l) ∧ ¬ Block (middle (-1) i j l) r e) := by
+  refine ⟨⟨left_block ..,fun path => ?_⟩,backward_one_mod_three i j l hj⟩
+  exact (forward_seven_mod_twelve i j l (necessary_forward_one_mod_three i j l hj path).1).2 path
+
+/-- The index is the exterior sum modulo seven. In each action A⁷ and
+the corresponding exterior power multiplied on the left by f r⁶ are scalar. -/
+private def sevenSumAction : Fin 7 → (p : ℕ) × (F →* (M p)ˣ) := ![
+  ⟨337, action (unit !![0,336;1,20] !![20,1;336,0]) (unit !![323,296;3,105] !![105,41;334,323])⟩,
+  ⟨29, action (unit !![0,28;1,13] !![13,1;28,0]) (unit !![9,3;1,23] !![23,26;28,9])⟩,
+  ⟨13, action (unit !![0,12;1,2] !![2,1;12,0]) (unit !![5,2;1,11] !![11,11;12,5])⟩,
+  ⟨727, action (unit !![0,726;1,6] !![6,1;726,0]) (unit !![183,253;2,551] !![551,474;725,183])⟩,
+  ⟨43, action (unit !![0,42;1,4] !![4,1;42,0]) (unit !![42,36;2,13] !![13,7;41,42])⟩,
+  ⟨13, action (unit !![0,12;1,4] !![4,1;12,0]) (unit !![5,12;1,0] !![0,1;12,5])⟩,
+  ⟨97, action (unit !![0,96;1,11] !![11,1;96,0]) (unit !![84,5;2,29] !![29,92;95,84])⟩]
+
+private theorem sevenSum_readings (d : Fin 7) :
+    let φ := (sevenSumAction d).2
+    Scalar ((φ dx)^7) ∧ Scalar (φ (powerCandidate 6) * (φ dx)^d.val) ∧
+    (φ r).val.trace ≠ (φ e).val.trace := by
+  fin_cases d <;> decide +kernel
+
+/-- Every multiple of seven works for any conjugating word and any
+integer exterior exponents, by reducing only the exterior sum. -/
+theorem seven_dvd_inner (g : F) (i j l : ℤ) (hj : j % 7 = 0) :
+    let u := powerCandidate 6 * (dx^i * (g * dx^j * g⁻¹) * dx^l)
+    Block r f u ∧ ¬ Block u r e := by
+  have pos : 0 < ((7 : ℕ) : ℤ) := by decide
+  let d := residue pos (i+l)
+  obtain ⟨period,base,apart⟩ := sevenSum_readings d
+  exact central_inner_period (sevenSumAction d).2 period base apart g i j l hj (residue_val pos (i+l)).symm
+
 /-- Move just one exterior A from left to right, leaving both signed counts fixed. -/
 theorem placement_readings :
     let φ := action leftX leftY
@@ -409,7 +470,8 @@ run_cmd do
   for n in [``left_block, ``forward_family, ``backward_family, ``inner_one,
       ``necessary_outer_residues, ``even_inner_odd_exterior, ``necessary_at_four,
       ``backward_one_mod_three, ``four_dvd_inner, ``inner_four, ``inner_four_readings, ``forward_four_mod_six,
-      ``necessary_forward_one_mod_three, ``placement_readings] do
+      ``necessary_forward_one_mod_three, ``forward_seven_mod_twelve, ``both_one_mod_three,
+      ``seven_dvd_inner, ``placement_readings] do
     let axs ← collectAxioms n
     unless axs.all ([``propext,``Classical.choice,``Quot.sound].contains ·) do
       throwError m!"Unexpected axiom for {n}: {axs}"
