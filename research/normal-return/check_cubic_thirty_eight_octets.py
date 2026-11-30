@@ -1,4 +1,4 @@
-"""Check mixed octets with one, two or three degree-31 roots in the 38-root set."""
+"""Check selected mixed octet types in the 38-root set."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
@@ -113,15 +113,33 @@ def check_triple(case):
     return result
 
 
+def quintet_control(t_indices):
+    zs = (0, 1, 2, 3, 4)
+    result = check_roots(t_indices[1:]+(0,), zs, control=True)
+    check(result == (140, 140, 0), "five-degree-31 control")
+    return t_indices+zs+result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--pairs", action="store_true", help="also test the 15 unordered degree-31 pair gaps")
     group.add_argument("--triples", action="store_true", help="test all 435 five-plus-three representatives")
+    group.add_argument("--quintet-controls", action="store_true",
+                       help="test the first degree-31 quintet for each of the five degree-14 triples")
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
+    if args.quintet_controls:
+        triples = [p for p in combinations(range(0, 14, 2), 3)
+                   if p == min(tuple(sorted((i+2*k) % 14 for i in p)) for k in range(7))]
+        check(len(triples) == 5, "all cyclic triples of even degree-14 indices")
+        print("t0 t1 t2 z0 z1 z2 z3 z4 top_columns saved_rank quotient_dimension", flush=True)
+        with ProcessPoolExecutor(args.jobs) as pool:
+            for row in pool.map(quintet_control, triples):
+                print(*row, flush=True)
+        return
     if args.triples:
         cases = triple_cases()
         check_orbits(triple_indices(*case) for case in cases)
