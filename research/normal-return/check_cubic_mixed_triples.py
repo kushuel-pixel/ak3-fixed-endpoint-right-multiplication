@@ -32,20 +32,21 @@ def horner(coeffs, value, zero):
     return acc
 
 
-def compositum():
+def compositum(left_modulus=F14, right_modulus=F31):
     """Change from the basis t^i u^j to powers of w = t + u."""
-    size = 14 * 31
-    p = np.zeros((14, 31), dtype=np.int64)
+    rows_left, rows_right = len(left_modulus)-1, len(right_modulus)-1
+    size = rows_left * rows_right
+    p = np.zeros((rows_left, rows_right), dtype=np.int64)
     p[0, 0] = 1
     rows = []
-    left, right = np.array(F14[:-1]), np.array(F31[:-1])
+    left, right = np.array(left_modulus[:-1]), np.array(right_modulus[:-1])
     for _ in range(size):
         rows.append(p.flatten().tolist())
         shifted = np.zeros_like(p)
         shifted[1:, :] += p[:-1, :]
         shifted[:, 1:] += p[:, :-1]
         p = (shifted - left[:, None] * p[-1, :] - p[:, -1, None] * right) % 3
-    targets = [[int(i == 31), int(i == 1), int(p.flat[i])] for i in range(size)]
+    targets = [[int(i == rows_right), int(i == 1), int(p.flat[i])] for i in range(size)]
     t, u, relation = nmod_mat(rows, 3).transpose().solve(nmod_mat(targets, 3)).transpose().tolist()
     polys = fmpz_mod_poly_ctx(3)
     mod = polys([int(-c) % 3 for c in relation] + [1])
@@ -53,7 +54,7 @@ def compositum():
     field = fq_default_ctx(modulus=mod, var="w")
     t, u = field(list(map(int, t))), field(list(map(int, u)))
     check(t + u == field.gen() and
-          horner(F14, t, field.zero()) == horner(F31, u, field.zero()) == field.zero(),
+          horner(left_modulus, t, field.zero()) == horner(right_modulus, u, field.zero()) == field.zero(),
           "input roots in the compositum")
     return field, t, u
 

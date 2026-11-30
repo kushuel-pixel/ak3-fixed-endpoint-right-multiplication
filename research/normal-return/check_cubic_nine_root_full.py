@@ -63,13 +63,13 @@ def ternary(value):
     return sum(int(c)*3**i for i, c in enumerate(value.to_list()))
 
 
-def ordered_paths():
+def ordered_paths(labels=9, max_degree=9):
     return [np.empty((1, 0), dtype=np.int8)] + [
-        np.array(list(permutations(range(9), k)), dtype=np.int8) for k in range(1, 10)]
+        np.array(list(permutations(range(labels), k)), dtype=np.int8) for k in range(1, max_degree+1)]
 
 
-def path_codes(paths):
-    return paths @ (9**np.arange(paths.shape[1]-1, -1, -1, dtype=np.int32))
+def path_codes(paths, base=9):
+    return paths @ (base**np.arange(paths.shape[1]-1, -1, -1, dtype=np.int32))
 
 
 class GroupWords:
@@ -111,14 +111,16 @@ class GroupWords:
         return self.times(square, a) if n % 2 else square
 
 
-def coefficients(field, paths):
+def coefficients(field, paths, model, chosen, *, include_powers):
     """Read the literal group words; solve each new band of y from the middle relation."""
-    _, model, roots, *_ = prior()
-    chosen = roots[:14:2]+roots[-2:]
     n = field.n
-    beta = np.zeros(512, dtype=np.int32)
-    slopes = np.full(512, n, dtype=np.int32)
-    for s in range(1, 512):
+    size = 1 << len(chosen)
+    max_degree = len(paths)-1
+    beta = np.zeros(size, dtype=np.int32)
+    slopes = np.full(size, n, dtype=np.int32)
+    for s in range(1, size):
+        if s.bit_count() > max_degree:
+            continue
         ratio = model.one
         for i, root in enumerate(chosen):
             if s & (1 << i):
@@ -131,18 +133,20 @@ def coefficients(field, paths):
         check((slopes[s] == n) == (s.bit_count() == 1), "middle slope")
 
     words = GroupWords()
+    operations = words.ops if include_powers else words.ops[:words.middle-1]
+    difference = None
     factors = {w: ((beta.astype(np.int64)*w) % n).astype(np.int32) for w in set(words.weight)}
     tables = [[]]
     cubes = [None]
-    keys = [path_codes(p) for p in paths]
-    bits = (1 << np.arange(9, dtype=np.int32))
-    for degree in range(1, 10):
+    keys = [path_codes(p, len(chosen)) for p in paths]
+    bits = (1 << np.arange(len(chosen), dtype=np.int32))
+    for degree in range(1, max_degree+1):
         p = paths[degree]
         masks = bits[p].sum(axis=1, dtype=np.int32)
         slices = []
         for k in range(1, degree):
-            left = np.searchsorted(keys[k], path_codes(p[:, :k])).astype(np.int32)
-            right = np.searchsorted(keys[degree-k], path_codes(p[:, k:])).astype(np.int32)
+            left = np.searchsorted(keys[k], path_codes(p[:, :k], len(chosen))).astype(np.int32)
+            right = np.searchsorted(keys[degree-k], path_codes(p[:, k:], len(chosen))).astype(np.int32)
             suffix = bits[p[:, k:]].sum(axis=1, dtype=np.int32)
             slices.append((k, left, right, suffix))
         zero = np.full(len(p), n, dtype=np.int32)
@@ -159,7 +163,7 @@ def coefficients(field, paths):
         # On a nonempty split pq, the trailing coefficient is acted on by
         # x^weight(a), multiplying it by beta(q)^weight(a). Both factors are
         # already known from shorter paths. Keep their sum for the second pass.
-        for node, (a, b) in enumerate(words.ops, 2):
+        for node, (a, b) in enumerate(operations, 2):
             bias = zero
             for k, left, right, suffix in slices:
                 u = tables[k][a][left]
@@ -170,19 +174,18 @@ def coefficients(field, paths):
             data.append(evaluate(a, b, bias))
         # Solve Tv=1 from short to long with free edge entries equal to one.
         data[1] = np.zeros_like(zero) if degree == 1 else field.scale(data[words.middle], (n//2-slopes[masks]) % n)
-        for node, ((a, b), bias) in enumerate(zip(words.ops, biases), 2):
+        for node, ((a, b), bias) in enumerate(zip(operations, biases), 2):
             data[node] = evaluate(a, b, bias)
         check(np.all(data[words.middle] == n), "literal middle word at every path")
         tables.append(data)
         cubes.append(data[words.cube])
         if degree <= 2:
             check(np.all(cubes[degree] == n), "the cubic relations start at length three")
-        if degree < 9:
+        if include_powers and degree < max_degree:
             check(np.all(data[words.r_power] == n) and np.all(data[words.e_power] == n),
                   "literal Nth powers on every proper interval")
-        else:
+        elif include_powers:
             difference = field.add(data[words.r_power], field.negative(data[words.e_power]))
-            check(field.exp[difference[0]] == 2167595, "first raw path")
         print("evaluated length", degree, "on", len(p), "paths", flush=True)
     return cubes, difference
 
@@ -236,7 +239,9 @@ def main():
     args = parser.parse_args()
     field = LogField()
     paths = ordered_paths()
-    cubes, difference = coefficients(field, paths)
+    _, model, roots, *_ = prior()
+    cubes, difference = coefficients(field, paths, model, roots[:14:2]+roots[-2:], include_powers=True)
+    check(field.exp[difference[0]] == 2167595, "first raw path")
     # The original verifier constructs ordinary triangular matrices using FLINT,
     # without the logarithm table or normalized path multiplication.
     keys = [path_codes(p) for p in paths]
