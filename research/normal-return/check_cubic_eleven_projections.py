@@ -4,11 +4,12 @@ from itertools import accumulate, combinations, permutations
 from math import prod
 
 import numpy as np
-
-from check_cubic_four_root_paths import remainder
-from check_cubic_mixed_triples import F14, Paths, check
-from check_cubic_thirty_three import normalized_paths
 from flint import fmpz_mod_poly_ctx, fq_default_ctx
+
+from check_cubic_mixed_triples import F14, Paths, check
+from check_cubic_nine_root_obstruction import sparse_pivots
+from check_cubic_thirty_three import normalized_paths
+from check_cubic_thirty_three_octets import project_row
 
 
 def paths_with_chains(lengths):
@@ -74,23 +75,15 @@ def quartic_rank(paths, forms, coefficient, model):
     width = forms.shape[1]
     if width == 0:
         return 0
-    sparse = [[(j, int(row[j])) for j in np.flatnonzero(row)] for row in forms]
-    pivots = []
+    # Only nonzero coordinates of the cubic normal forms contribute.
+    sparse = [{j: int(row[j]) for j in np.flatnonzero(row)} for row in forms]
+    rows = []
     for group in interval_rows(paths, 4):
-        row = [model.zero]*width
-        for col, word in group:
-            if sparse[col]:
-                value = coefficient(word)
-                for j, scale in sparse[col]:
-                    row[j] += scale*value
-        row = remainder(row, pivots, model.zero)
-        pivot = next((j for j, v in enumerate(row) if v != model.zero), None)
-        if pivot is not None:
-            pivots.append((pivot, [v/row[pivot] for v in row]))
-            pivots.sort(key=lambda item: item[0])
-            if len(pivots) == width:
-                break
-    return len(pivots)
+        terms = ((col, coefficient(word)) for col, word in group if sparse[col])
+        row = project_row(terms, sparse, model.zero)
+        if row:
+            rows.append(row)
+    return len(sparse_pivots(rows, width, model.zero))
 
 
 def main():
@@ -98,6 +91,8 @@ def main():
     model, t = Paths(field), field.gen()
     q = field([(1158831//3**i) % 3 for i in range(14)])
     roots = [t**(3**i) for i in range(0, 14, 2)]+[q]
+    check([root**9 for root in roots] == roots[1:7]+[roots[0], q],
+          "ninth powers rotate the seven t labels and fix q")
     for root in roots:
         x = model.diag([root, model.one])
         y = model.diag([root**6, model.one])
@@ -127,7 +122,7 @@ def main():
         return (a @ a @ a)[0, 4]
 
     cases = [((7, 0), 330, 0), ((6, 1), 2310, 14), ((5, 2), 6930, 132),
-             ((4, 3), 11550, 352), ((5, 1, 1), 13860, 287)]
+             ((4, 3), 11550, 352), ((5, 1, 1), 13860, 287), ((4, 2, 1), 34650, 1300)]
     for chains, count, cubic_dim in cases:
         paths = paths_with_chains(chains)
         check(len(paths) == len(set(paths)) == count, "distinct paths in the projection")
