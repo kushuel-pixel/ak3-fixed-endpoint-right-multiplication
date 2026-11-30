@@ -1,6 +1,6 @@
-"""Reduce four projections of the eleven-root component with four copies of q."""
+"""Reduce projections of the eleven-root component with four copies of q."""
 from functools import lru_cache
-from itertools import combinations
+from itertools import accumulate, combinations, permutations
 from math import prod
 
 import numpy as np
@@ -11,16 +11,20 @@ from check_cubic_thirty_three import normalized_paths
 from flint import fmpz_mod_poly_ctx, fq_default_ctx
 
 
-def paths_with_two_chains(first):
-    # Within the t letters keep 0,...,first-1 and first,...,6 in their
-    # respective orders. Label 7 is the repeated quadratic letter.
+def paths_with_chains(lengths):
+    # Consecutive t labels retain their order within each stated chain.
+    check(sum(lengths) == 7 and min(lengths) >= 0, "partition of the seven t letters")
+    cuts = set(accumulate(lengths))
+    successors = [i for i in range(1, 7) if i not in cuts]
+    orders = [p for p in permutations(range(7)) if all(p.index(i-1) < p.index(i) for i in successors)]
     paths = []
     for q_slots in combinations(range(11), 4):
         t_slots = [i for i in range(11) if i not in q_slots]
-        for second_slots in combinations(t_slots, 7-first):
-            left, right = iter(range(first)), iter(range(first, 7))
-            paths.append(tuple(7 if i in q_slots else next(right) if i in second_slots else next(left)
-                               for i in range(11)))
+        for order in orders:
+            word = [7]*11
+            for slot, label in zip(t_slots, order):
+                word[slot] = label
+            paths.append(tuple(word))
     return sorted(paths)
 
 
@@ -122,13 +126,16 @@ def main():
         a = model.words(model.diag(diag), u @ model.diag([s**6 for s in diag]))[1]
         return (a @ a @ a)[0, 4]
 
-    for first, count, cubic_dim in ((7, 330, 0), (6, 2310, 14), (5, 6930, 132), (4, 11550, 352)):
-        paths = paths_with_two_chains(first)
+    cases = [((7, 0), 330, 0), ((6, 1), 2310, 14), ((5, 2), 6930, 132),
+             ((4, 3), 11550, 352), ((5, 1, 1), 13860, 287)]
+    for chains, count, cubic_dim in cases:
+        paths = paths_with_chains(chains)
+        check(len(paths) == len(set(paths)) == count, "distinct paths in the projection")
         forms = cubic_forms(paths)
         check(forms.shape == (count, cubic_dim), "cubic quotient dimension")
         rank = quartic_rank(paths, forms, coefficient, model)
         check(rank == cubic_dim, "quartic rows span the remainder")
-        print("t chains", first, 7-first, "paths", count,
+        print("t chains", *chains, "paths", count,
               "dimensions after cubic and quartic rows", cubic_dim, cubic_dim-rank, flush=True)
 
 
