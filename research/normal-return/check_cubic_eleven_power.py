@@ -50,7 +50,7 @@ def check_full_orbits(field, top, difference):
     check(len(codes)-np.count_nonzero(same) == 191520, "every nonsingular full-orbit representative")
 
 
-def power_row(field, paths, *, verify_full_orbits=False):
+def power_coefficients(field, paths):
     model, roots = projection_roots()
     _, difference = coefficients(field, paths, model, roots, include_powers=True, verify_resonant_powers=True)
     # Compare with literal 12 by 12 matrices, including the published handoff example.
@@ -66,6 +66,12 @@ def power_row(field, paths, *, verify_full_orbits=False):
         raw = np.linalg.matrix_power(r, field.n) - np.linalg.matrix_power(e, field.n)
         check(field.exp[difference[index]] == ternary(raw[0, 11]), "literal power difference")
     check(np.all(difference != field.n), "all nonsingular raw coefficients are nonzero")
+    return difference
+
+
+def power_row(field, paths, *, verify_full_orbits=False):
+    top = paths[-1]
+    difference = power_coefficients(field, paths)
     if verify_full_orbits:
         check_full_orbits(field, top, difference)
     ctx = fq_default_ctx(modulus=fmpz_mod_poly_ctx(3)(F14))
@@ -159,30 +165,38 @@ def check_projection(chains, model, coefficient, target, reverse, q_limit, expec
           dims[start], len(residue), flush=True)
 
 
-def check_native_quartics(executable, words, sizes, field, coefficient, target, expected):
-    # The C++ reducer reads logarithms in F_(3^14) and visits leaves in lexicographic order.
+def write_native_inputs(directory, words, field, coefficient, weights):
+    # The C++ reducer reads field logarithms and visits leaves in lexicographic order.
     quartics = np.full(8**4, field.n, dtype="<u4")
     for i, word in enumerate(product(range(8), repeat=4)):
         if len(set(word)-{7}) + word.count(7) == 4:
             quartics[i] = field.log[ternary(coefficient(word))]
+    field.sums[:field.n].astype("<u4").tofile(directory / "zech.bin")
+    quartics.tofile(directory / "quartics.bin")
+    weights.tofile(directory / "forward.bin")
+    reversed_codes = path_codes(np.asarray(words, dtype=np.int8)[:, ::-1], 8)
+    weights[np.argsort(reversed_codes)].tofile(directory / "reverse.bin")
+
+
+def native_quartic_result(executable, directory, sizes, direction):
+    run = subprocess.run([str(executable.resolve()), str(directory), direction, *map(str, sizes)],
+                         check=True, stdout=subprocess.PIPE, text=True)
+    result = tuple(map(int, run.stdout.split()))
+    print(direction, "quartic dimension, states, maximum columns, nonzero target coordinates:",
+          *result, flush=True)
+    return result
+
+
+def check_native_quartics(executable, words, sizes, field, coefficient, target, expected):
     weights = np.fromiter((field.log[ternary(target[w])] if w in target else field.n for w in words),
                           dtype="<u4", count=len(words))
     with TemporaryDirectory() as temp:
-        directory = Path(temp)
-        field.sums[:field.n].astype("<u4").tofile(directory / "zech.bin")
-        quartics.tofile(directory / "quartics.bin")
-        weights.tofile(directory / "forward.bin")
-        reversed_codes = path_codes(np.asarray(words, dtype=np.int8)[:, ::-1], 8)
-        weights[np.argsort(reversed_codes)].tofile(directory / "reverse.bin")
+        write_native_inputs(Path(temp), words, field, coefficient, weights)
         for direction in ("forward", "reverse"):
-            run = subprocess.run([str(executable.resolve()), temp, direction, *map(str, sizes)],
-                                 check=True, stdout=subprocess.PIPE, text=True)
-            result = tuple(map(int, run.stdout.split()))
+            result = native_quartic_result(executable, temp, sizes, direction)
             dimension, width = expected
             states = 5*prod(size+1 for size in sizes)
             check(result == (dimension, states, width, 0), f"{direction} quartic quotient and power support")
-            print(direction, "quartic dimension, states, maximum columns, nonzero target coordinates:",
-                  *result, flush=True)
 
 
 def main():

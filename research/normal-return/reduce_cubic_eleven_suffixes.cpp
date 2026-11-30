@@ -112,10 +112,13 @@ class SuffixQuotient {
             std::stable_sort(rows.begin(), rows.end(),
                              [](const Row& a, const Row& b) { return a.size() < b.size(); });
             Vector row(width);
-            for (const Row& sparse : rows) {
+            for (Row& sparse : rows) {
                 std::fill(row.begin(), row.end(), zero);
                 for (auto [j, value] : sparse) row[j] = value;
-                for (int j = sparse.front().first; j < width; ++j) {
+                int first = sparse.front().first;
+                // Release each input row as the echelon basis grows.
+                Row{}.swap(sparse);
+                for (int j = first; j < width; ++j) {
                     Scalar lead = row[j];
                     if (lead == zero) continue;
                     if (!used[j]) {
