@@ -60,7 +60,7 @@ def remaining_relations(chosen, cubes, before, last):
                 yield ((w+suffix+(last,), value) for w, value in generator)
 
 
-def quotient_dimension(model, cubes, top_rows=None):
+def quotient_dimension(model, cubes, top_rows=None, *, top_matrix=None):
     """Return the codimension of the chosen top rows and the width after reducing all shorter suffixes."""
     last = 7
     forms = {(last,): {(last,): model.one}}
@@ -76,7 +76,10 @@ def quotient_dimension(model, cubes, top_rows=None):
             for i, terms in enumerate(remaining_relations(chosen, cubes, before, last)):
                 if length == 7 and top_rows is not None and i not in top_rows:
                     continue
-                insert(project_row(terms, before, model.zero), columns, pivots, model)
+                row = project_row(terms, before, model.zero)
+                if length == 7 and top_matrix is not None:
+                    top_matrix[i] = [row.get(key, model.zero) for key in columns]
+                insert(row, columns, pivots, model)
                 if len(pivots) == len(columns):
                     break
             dimension = len(columns)-len(pivots)

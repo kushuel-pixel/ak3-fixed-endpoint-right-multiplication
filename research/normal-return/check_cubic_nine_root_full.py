@@ -82,6 +82,7 @@ class GroupWords:
         self.r = self.product(x, x, self.power(yi, 5), xi, self.power(y, 5))
         self.e = self.product(x, x, yi, xi, y)
         a = self.product(x, self.r, xi, self.inverse(self.r))
+        self.commutator = a
         f = self.product(xi, self.power(y, 3), x, self.power(yi, 4))
         self.cube = self.power(a, 3)
         self.middle = self.product(f, self.power(self.r, 6), y, a, a, yi, a)

@@ -34,8 +34,8 @@ def middle_slope(words):
     return low, [int(c) for c in poly]
 
 
-def normalized_paths(model, roots, paths):
-    """Read Y and A^3 on ordered subpaths supplied in increasing length."""
+def normalized_paths(model, roots, paths, *, commutator=False):
+    """Read Y and either A or A^3 on subpaths supplied in increasing length."""
     words = GroupWords()
     ops = words.ops[:words.middle-1]
     low, polynomial = middle_slope(words)
@@ -72,7 +72,7 @@ def normalized_paths(model, roots, paths):
         values = [v+c*edge for v, c in zip(values, slope)]
         check(values[words.middle] == model.zero, "solved normalized middle relation")
         tables[path] = values
-        yield path, edge, values[words.cube]
+        yield path, edge, values[words.commutator if commutator else words.cube]
 
 
 def middle_triangle(model, roots):
