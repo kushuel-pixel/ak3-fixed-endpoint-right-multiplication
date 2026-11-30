@@ -1,6 +1,10 @@
 """Evaluate the central power difference on chain projections of the eleven-root orbit."""
 import argparse
+import subprocess
+from itertools import product
 from math import prod
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from flint import fmpz_mod_poly_ctx, fq_default_ctx
@@ -137,11 +141,45 @@ def check_projection(chains, model, coefficient, target, reverse, q_limit, expec
           dims[start], len(residue), flush=True)
 
 
+def check_native_quartics(executable, words, sizes, field, coefficient, target, expected):
+    # The C++ reducer reads logarithms in F_(3^14) and visits leaves in lexicographic order.
+    quartics = np.full(8**4, field.n, dtype="<u4")
+    for i, word in enumerate(product(range(8), repeat=4)):
+        if len(set(word)-{7}) + word.count(7) == 4:
+            quartics[i] = field.log[ternary(coefficient(word))]
+    weights = np.fromiter((field.log[ternary(target[w])] if w in target else field.n for w in words),
+                          dtype="<u4", count=len(words))
+    with TemporaryDirectory() as temp:
+        directory = Path(temp)
+        field.sums[:field.n].astype("<u4").tofile(directory / "zech.bin")
+        quartics.tofile(directory / "quartics.bin")
+        weights.tofile(directory / "forward.bin")
+        reversed_codes = path_codes(np.asarray(words, dtype=np.int8)[:, ::-1], 8)
+        weights[np.argsort(reversed_codes)].tofile(directory / "reverse.bin")
+        for direction in ("forward", "reverse"):
+            run = subprocess.run([str(executable.resolve()), temp, direction, *map(str, sizes)],
+                                 check=True, stdout=subprocess.PIPE, text=True)
+            result = tuple(map(int, run.stdout.split()))
+            dimension, width = expected
+            states = 5*prod(size+1 for size in sizes)
+            check(result == (dimension, states, width, 0), f"{direction} quartic quotient and power support")
+            print(direction, "quartic dimension, states, maximum columns, nonzero target coordinates:",
+                  *result, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--projection", choices=("2+2+2+1", "3+1+1+1+1"), default="2+2+2+1")
-    projection = parser.parse_args().projection
-    if projection == "3+1+1+1+1":
+    parser.add_argument("--projection", choices=("2+2+2+1", "3+1+1+1+1", "2+2+1+1+1"), default="2+2+2+1")
+    parser.add_argument("--quartic-reducer", type=Path, metavar="EXECUTABLE",
+                        help="use the compiled reduce_cubic_eleven_suffixes for the quartic calculation")
+    args = parser.parse_args()
+    projection = args.projection
+    if projection == "2+2+1+1+1":
+        count, nonsingular, cubics, quartics = 415800, 335160, 926100, 295680
+        cubic_result = (28893, 28890)
+        first = ((0, 2, 1, 7, 3, 7, 4, 7, 5, 7, 6), 4197068)
+        quotients = [(None, (756, 3632))]
+    elif projection == "3+1+1+1+1":
         count, nonsingular, cubics, quartics = 277200, 223440, 645120, 213080
         cubic_result = (16961, 16957)
         first = ((0, 3, 1, 7, 2, 7, 4, 7, 5, 7, 6), 4494531)
@@ -161,7 +199,8 @@ def main():
     words = paths_with_chains(sizes)
     check(len(words) == len(set(words)) == count, "distinct paths in the projection")
     paths = nonsingular_paths(words, nonsingular)
-    target = power_row(LogField(), paths)
+    field = LogField()
+    target = power_row(field, paths)
     print("nonzero raw coefficients:", len(target), flush=True)
     model, coefficient = projection_model()
     check_cubic_remainder(words, target, model, cubics, cubic_result, first)
@@ -170,6 +209,9 @@ def main():
                   for a, b, c, d in zip(path, path[1:], path[2:], path[3:]))
     check(ordered == quartics, "number of quartic interval rows")
     for q_limit, expected in quotients:
+        if q_limit is None and args.quartic_reducer:
+            check_native_quartics(args.quartic_reducer, words, sizes, field, coefficient, target, expected)
+            continue
         for reverse in (False, True):
             check_projection(chains, model, coefficient, target, reverse, q_limit, expected)
 
