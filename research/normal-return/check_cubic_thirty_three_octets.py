@@ -1,8 +1,9 @@
 """Check rooted eight-letter Lie quotients over F_(3^62) using the length 3–5 cubes."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-from functools import lru_cache
+from functools import lru_cache, partial
 from itertools import combinations, islice, permutations, zip_longest
+from pathlib import Path
 
 from check_cubic_mixed_triples import F31, Paths, check, compositum
 from check_cubic_thirty_three import normalized_paths
@@ -59,8 +60,8 @@ def remaining_relations(chosen, cubes, before, last):
                 yield ((w+suffix+(last,), value) for w, value in generator)
 
 
-def quotient_dimension(model, cubes):
-    """Return the top quotient dimension and the width after reducing shorter suffixes."""
+def quotient_dimension(model, cubes, top_rows=None):
+    """Return the codimension of the chosen top rows and the width after reducing all shorter suffixes."""
     last = 7
     forms = {(last,): {(last,): model.one}}
     for length in range(1, 8):
@@ -72,7 +73,9 @@ def quotient_dimension(model, cubes):
                 before[p+(last,)] = {(p[0],)+w: v for w, v in forms[p[1:]+(last,)].items()}
             columns = sorted({key for row in before.values() for key in row})
             pivots = {}
-            for terms in remaining_relations(chosen, cubes, before, last):
+            for i, terms in enumerate(remaining_relations(chosen, cubes, before, last)):
+                if length == 7 and top_rows is not None and i not in top_rows:
+                    continue
                 insert(project_row(terms, before, model.zero), columns, pivots, model)
                 if len(pivots) == len(columns):
                     break
@@ -95,7 +98,7 @@ def field_model():
     return Paths(field), q, [z**(3**i) for i in range(31)]
 
 
-def check_octet(indices):
+def check_octet(indices, top_rows=None):
     model, q, conjugates = field_model()
     roots = [conjugates[i] for i in indices]
     if len(indices) == 6:
@@ -104,6 +107,12 @@ def check_octet(indices):
     paths = (p for length in range(1, 6) for p in permutations(range(8), length)
              if 7 not in p or p[-1] == 7)
     cubes = {p: value for p, _, value in normalized_paths(model, roots, paths)}
+    if top_rows is not None:
+        missing, width = quotient_dimension(model, cubes, top_rows)
+        if missing == 0:
+            return 0, width
+        print("degree-31 indices", indices, "selected rows span", width-missing, "of", width,
+              "columns, running full reduction", flush=True)
     return quotient_dimension(model, cubes)
 
 
@@ -147,6 +156,8 @@ def main():
     selection.add_argument("--batch", type=int, nargs=2, metavar=("START", "COUNT"),
                            help="a zero-based slice of the 108546 non-progression orbits")
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--try-top-minor", action="store_true",
+                        help="try the saved 140 rows first, then use the full reduction if needed")
     args = parser.parse_args()
     if args.indices is not None:
         if len(set(args.indices)) != len(args.indices) or len(args.indices) not in (6, 7) or not all(
@@ -163,8 +174,13 @@ def main():
         octets = progression_octets()
     if args.jobs < 1:
         parser.error("--jobs must be positive")
+    top_rows = None
+    if args.try_top_minor:
+        path = Path(__file__).with_name("cubic_thirty_three_top_rows.txt")
+        top_rows = frozenset(map(int, path.read_text().split()))
+        check(len(top_rows) == 140 and min(top_rows) >= 0, "saved top-row indices")
     with ProcessPoolExecutor(args.jobs) as pool:
-        for indices, (dimension, width) in zip(octets, pool.map(check_octet, octets)):
+        for indices, (dimension, width) in zip(octets, pool.map(partial(check_octet, top_rows=top_rows), octets)):
             print("degree-31 indices", indices, "top columns", width, "rooted Lie dimension", dimension, flush=True)
             if args.indices is None and args.batch is None:
                 check(dimension == 0, "arithmetic-progression octet")

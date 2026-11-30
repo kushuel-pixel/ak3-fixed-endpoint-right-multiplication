@@ -1,0 +1,17 @@
+degree-31 indices (0, 1, 2, 3, 4, 5, 11) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 10) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 5, 12) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 11) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 5, 13) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 12) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 5, 14) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 13) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 5, 15) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 14) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 5, 16) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 15) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 5, 17) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 16) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 5, 18) top columns 140 rooted Lie dimension 0
+degree-31 indices (0, 1, 2, 3, 4, 17) top columns 140 rooted Lie dimension 0
+checked 16 orbits
