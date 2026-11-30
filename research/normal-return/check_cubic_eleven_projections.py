@@ -1,6 +1,6 @@
 """Reduce projections of the eleven-root component with four copies of q."""
 from functools import lru_cache
-from itertools import accumulate, combinations, permutations
+from itertools import accumulate, combinations, permutations, product
 from math import prod
 
 import numpy as np
@@ -8,7 +8,7 @@ from flint import fmpz_mod_poly_ctx, fq_default_ctx
 
 from check_cubic_mixed_triples import F14, Paths, check
 from check_cubic_nine_root_obstruction import sparse_pivots
-from check_cubic_thirty_three import normalized_paths
+from check_cubic_thirty_three import middle_triangle, normalized_paths
 from check_cubic_thirty_three_octets import project_row
 
 
@@ -39,12 +39,10 @@ def interval_rows(paths, length):
     return groups.values()
 
 
-def cubic_forms(paths):
-    # All internal orderings have the same nonzero cubic coefficient. Eliminate
-    # their sums over F_3, then express every path in the remaining coordinates.
-    rows = sorted(interval_rows(paths, 3), key=len)
+def cubic_pivots(rows):
+    # All internal orderings have the same nonzero cubic coefficient.
     pivots = {}
-    for group in rows:
+    for group in sorted(rows, key=len):
         row = {col: 1 for col, _ in group}
         while row:
             i = min(row)
@@ -58,6 +56,12 @@ def cubic_forms(paths):
                     row[j] = value
                 else:
                     row.pop(j, None)
+    return pivots
+
+
+def cubic_forms(paths):
+    rows = interval_rows(paths, 3)
+    pivots = cubic_pivots(rows)
     free = sorted(set(range(len(paths)))-pivots.keys())
     forms = np.zeros((len(paths), len(free)), dtype=np.int16)
     for j, i in enumerate(free):
@@ -86,7 +90,7 @@ def quartic_rank(paths, forms, coefficient, model):
     return len(sparse_pivots(rows, width, model.zero))
 
 
-def projection_model():
+def projection_model(*, verify_quintics=False):
     field = fq_default_ctx(modulus=fmpz_mod_poly_ctx(3)(F14))
     model, t = Paths(field), field.gen()
     q = field([(1158831//3**i) % 3 for i in range(14)])
@@ -109,7 +113,21 @@ def projection_model():
         return list(normalized_paths(model, [roots[a], roots[b]], paths))[-1][1]
 
     @lru_cache(None)
+    def commutator_entry(word):
+        # In the fifth band of (A-I)^3 each factor uses at most three letters.
+        subpaths = (tuple(range(i, i+n)) for n in range(1, len(word)+1)
+                    for i in range(len(word)+1-n))
+        entries = normalized_paths(model, [roots[a] for a in word], subpaths, commutator=True)
+        return list(entries)[-1][2]
+
+    @lru_cache(None)
     def coefficient(word):
+        if len(word) == 5:
+            check(word.count(7) <= 2, "quintic coefficient avoids the singular q,q,q interval")
+            check(prod((roots[i] for i in word), start=model.one) != model.one, "quintic forced by x")
+            return sum((commutator_entry(word[:i])*commutator_entry(word[i:j])*commutator_entry(word[j:])
+                        for i, j in combinations(range(1, 5), 2)), model.zero)
+        check(len(word) == 4, "quartic coefficient")
         rs = [roots[i] for i in word]
         diag = [prod(rs[i:], start=model.one) for i in range(5)]
         u = model.diag([model.one]*5)
@@ -121,6 +139,20 @@ def projection_model():
         a = model.words(model.diag(diag), u @ model.diag([s**6 for s in diag]))[1]
         return (a @ a @ a)[0, 4]
 
+    if verify_quintics:
+        # A ninth power fixes q and rotates the seven t labels. Start with t_0
+        # as the first non-q letter to check one word from every orbit.
+        checked = 0
+        for word in product(range(8), repeat=5):
+            ts = [i for i in word if i != 7]
+            if len(ts) < 3 or len(set(ts)) != len(ts) or ts[0] != 0:
+                continue
+            x, y = middle_triangle(model, [roots[i] for i in word])
+            a = model.words(x, y)[1]
+            check(coefficient(word) == (a @ a @ a)[0, 5], "quintic coefficient against a literal matrix")
+            checked += 1
+        check(checked == 1260, "all quintic Frobenius representatives with at most two q's")
+        print("quintic matrix controls:", checked, flush=True)
     return model, coefficient
 
 

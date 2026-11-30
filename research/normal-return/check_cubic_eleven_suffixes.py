@@ -1,17 +1,19 @@
-"""Compute the length-3 and length-4 relation quotient by suffixes of chain shuffles."""
+"""Compute interval relation quotients by suffixes of chain shuffles."""
 import argparse
 from collections import defaultdict
 from itertools import permutations, product
 
-from check_cubic_eleven_projections import cubic_forms, paths_with_chains, projection_model, quartic_rank
+from check_cubic_eleven_projections import (cubic_forms, cubic_pivots, interval_rows, paths_with_chains,
+                                            projection_model, quartic_rank)
 from check_cubic_mixed_triples import check
 from check_cubic_thirty_three_octets import add_to, insert, project_row
 
 
-def prefix_rows(state, next_state, dims, prepend, offset, quartic, model):
+def prefix_rows(state, next_state, dims, prepend, offset, coefficient, model, quintic_max_q):
     """Rows from relations starting at this state, acting on an arbitrary suffix basis vector."""
     paths = [(state, ())]
-    for length in range(1, 5):
+    max_length = 4 if quintic_max_q is None else 5
+    for length in range(1, max_length+1):
         paths = [(dest, path+((src, label),)) for src, path in paths
                  for label, dest in next_state[src].items()]
         if length < 3:
@@ -20,7 +22,14 @@ def prefix_rows(state, next_state, dims, prepend, offset, quartic, model):
         for dest, path in paths:
             if dims[dest]:
                 # All length-3 coefficients for this destination are the same nonzero scalar.
-                value = model.one if length == 3 else quartic(tuple(label for _, label in path))
+                if length == 3:
+                    value = model.one
+                else:
+                    word = tuple(label for _, label in path)
+                    # This count is the same for all terms having this destination.
+                    if length == 5 and word.count(7) > quintic_max_q:
+                        continue
+                    value = coefficient(word)
                 groups[dest].append((path, value))
         for dest, terms in groups.items():
             for basis in range(dims[dest]):
@@ -35,7 +44,7 @@ def prefix_rows(state, next_state, dims, prepend, offset, quartic, model):
                 yield row
 
 
-def suffix_dimension(chains, quartic, model):
+def suffix_dimension(chains, coefficient, model, quintic_max_q=None):
     """Return the top quotient dimension, state count, and largest intermediate column count."""
     alphabet = set()
     for chain in chains:
@@ -61,7 +70,8 @@ def suffix_dimension(chains, quartic, model):
         largest = max(largest, width)
         pivots = {}
         if width:
-            for row in prefix_rows(state, next_state, dims, prepend, offset, quartic, model):
+            rows = prefix_rows(state, next_state, dims, prepend, offset, coefficient, model, quintic_max_q)
+            for row in sorted(rows, key=len):
                 insert(row, range(width), pivots, model)
                 if len(pivots) == width:
                     break
@@ -80,41 +90,76 @@ def suffix_dimension(chains, quartic, model):
     return dims[(0,)*len(chains)], len(states), largest
 
 
+def check_both_ends(name, chains, coefficient, model, expected, quintic_max_q=None):
+    for reverse in (False, True):
+        # Reversing each path must preserve its original interval coefficient.
+        ordered = tuple(chain[::-1] for chain in chains) if reverse else chains
+        value = (lambda word: coefficient(word[::-1])) if reverse else coefficient
+        result = suffix_dimension(ordered, value, model, quintic_max_q)
+        end = "reversed" if reverse else "forward"
+        check(result == expected, f"{name} {end} quotient")
+        print(name, end, "dimension, states, maximum columns:", *result, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cubic-only", action="store_true",
-                        help="check the 138600-path cubic quotient by direct elimination")
-    if parser.parse_args().cubic_only:
-        paths = paths_with_chains((3, 2, 1, 1))
-        forms = cubic_forms(paths)
-        check(forms.shape == (138600, 7741), "direct cubic quotient of the larger projection")
-        print("3+2+1+1 cubic rank and quotient dimension:", len(paths)-forms.shape[1], forms.shape[1])
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cubic-only", action="store_true",
+                      help="check the cubic quotients of the 138600- and 207900-path projections")
+    mode.add_argument("--quintic-max-q", type=int, choices=(0, 2),
+                      help="also impose length-5 rows with at most this many q letters on 2+2+2+1")
+    args = parser.parse_args()
+    if args.cubic_only:
+        cases = (((3, 2, 1, 1), 138600, 333900, 112840, 7741),
+                 ((2, 2, 2, 1), 207900, 480060, 157080, 13176))
+        for sizes, count, cubics, quartics, expected in cases:
+            paths = paths_with_chains(sizes)
+            check(len(paths) == len(set(paths)) == count, "distinct paths in the cubic projection")
+            rows = interval_rows(paths, 3)
+            check(len(rows) == cubics, "number of cubic interval rows")
+            rank = len(cubic_pivots(rows))
+            check(count-rank == expected, "direct cubic quotient dimension")
+            # Sorting the interval respects each chain and picks one path in each row.
+            ordered = sum(a <= b <= c <= d for path in paths
+                          for a, b, c, d in zip(path, path[1:], path[2:], path[3:]))
+            check(ordered == quartics, "number of quartic interval rows")
+            if sizes == (2, 2, 2, 1):
+                counts = [0]*5
+                for path in paths:
+                    for a, b, c, d, e in zip(path, path[1:], path[2:], path[3:], path[4:]):
+                        if a <= b <= c <= d <= e:
+                            counts[(a, b, c, d, e).count(7)] += 1
+                check((counts[0], sum(counts[:3]), sum(counts)) == (1575, 24465, 43995),
+                      "number of quintic rows by q content")
+            print("+".join(map(str, sizes)), "cubic rank and quotient dimension:", rank, count-rank, flush=True)
+            del rows
         return
-    model, quartic = projection_model()
+    model, coefficient = projection_model(verify_quintics=args.quintic_max_q is not None)
+    pairs = ((0, 1), (2, 3), (4, 5), (6,), (7,)*4)
+    if args.quintic_max_q is not None:
+        limit = args.quintic_max_q
+        expected = (104, 270, 759) if limit == 0 else (77, 270, 567)
+        check_both_ends(f"2+2+2+1 length 5, q limit {limit}", pairs, coefficient, model, expected, limit)
+        return
     # A proper interval with a nonzero quotient checks the basis maps against
     # direct elimination, including a repeated letter and a two-letter chain.
     control = ((0, 1), (2,), (7, 7))
     paths = sorted(p for p in set(permutations((0, 1, 2, 7, 7))) if p.index(0) < p.index(1))
     forms = cubic_forms(paths)
-    dim = forms.shape[1]-quartic_rank(paths, forms, quartic, model)
-    check(dim == 7 and suffix_dimension(control, quartic, model)[0] == dim,
+    dim = forms.shape[1]-quartic_rank(paths, forms, coefficient, model)
+    check(dim == 7 and suffix_dimension(control, coefficient, model)[0] == dim,
           "nonzero five-letter control against direct elimination")
     print("five-letter control, dimension", dim, flush=True)
 
     chains = ((0, 1, 2), (3, 4), (5, 6), (7,)*4)
-    result = suffix_dimension(chains, quartic, model)
+    result = suffix_dimension(chains, coefficient, model)
     check(result == (0, 180, 145), "three-plus-two-plus-two suffix quotient")
     print("3+2+2 dimension, states, maximum columns:", *result, flush=True)
 
     larger = ((0, 1, 2), (3, 4), (5,), (6,), (7,)*4)
-    result = suffix_dimension(larger, quartic, model)
-    check(result == (0, 240, 559), "three-plus-two-plus-one-plus-one suffix quotient")
-    print("3+2+1+1 dimension, states, maximum columns:", *result, flush=True)
-    # Read each whole path backwards, preserving the original quartic value.
-    reverse_chains = tuple(chain[::-1] for chain in larger)
-    reverse = suffix_dimension(reverse_chains, lambda word: quartic(word[::-1]), model)
-    check(reverse[:2] == result[:2], "three-plus-two-plus-one-plus-one from the opposite end")
-    print("3+2+1+1 reversed dimension, states, maximum columns:", *reverse, flush=True)
+    for name, chains, expected in (("3+2+1+1", larger, (0, 240, 559)),
+                                   ("2+2+2+1", pairs, (114, 270, 875))):
+        check_both_ends(name, chains, coefficient, model, expected)
 
 
 if __name__ == "__main__":
