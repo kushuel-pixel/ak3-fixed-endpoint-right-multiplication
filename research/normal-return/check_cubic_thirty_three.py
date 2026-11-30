@@ -1,4 +1,4 @@
-"""Locate the next product-one orbit and evaluate its first raw path."""
+"""Locate product-one sets among the 47 roots and evaluate the first raw 33-root path."""
 from collections import Counter
 from itertools import combinations
 from math import comb, prod
@@ -87,13 +87,27 @@ def middle_triangle(model, roots):
 
 def main():
     _, old_model, old, *_ = prior()
-    unit_subsets = [p for size in range(1, 17) for p in combinations(range(16), size)
-                    if prod((old[i] for i in p), start=old_model.one) == old_model.one]
+    unit_subsets, minus_subsets = [], []
+    for size in range(1, 17):
+        for p in combinations(range(16), size):
+            value = prod((old[i] for i in p), start=old_model.one)
+            if value == old_model.one:
+                unit_subsets.append(p)
+            elif value == -old_model.one:
+                minus_subsets.append(p)
     check(unit_subsets == [tuple(range(i, 14, 2))+(14, 15) for i in (0, 1)] + [tuple(range(14))],
           "all previously treated product-one sets")
-    check(all(r != -old_model.one for r in old), "no singleton of product -1")
-    minus_pairs = [p for p in combinations(range(16), 2) if old[p[0]]*old[p[1]] == -old_model.one]
-    check(minus_pairs == [(14, 15)], "only the quadratic pair has product -1")
+    check(minus_subsets == [(14, 15), tuple(range(0, 14, 2)), tuple(range(1, 14, 2)), tuple(range(16))],
+          "all subsets that give product one together with the full degree-31 orbit")
+    print("product-one sizes containing degree-31 roots:", [31+len(p) for p in minus_subsets])
+    # In a 38-root set the degree-31 contribution can belong to the old
+    # field only for the empty or the full orbit, with signs +1 and -1.
+    for parity in (0, 1):
+        for size in range(8):
+            for p in combinations(range(parity, 14, 2), size):
+                value = prod((old[i] for i in p), start=old_model.one)
+                check((value in old) == (size == 1) and -value not in old,
+                      "old-field slope roots in a 38-root set")
     field, q, z = compositum([2, 1, 1], F31)
     model = Paths(field)
     order31 = 3**31-1

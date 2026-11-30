@@ -1,6 +1,7 @@
 """Prepare exact coefficient tables and independent FLINT controls for the full octet sweep."""
 import argparse
 from itertools import permutations
+from math import comb
 from pathlib import Path
 from random import Random
 
@@ -36,10 +37,21 @@ def main():
         for _, _, value in normalized_paths(Paths(field), roots, paths, commutator=True):
             out.write(encode(value))
 
+    # Independent coverage check: the square Frobenius generates every
+    # rotation of the 31 degree-31 labels and leaves the quadratic endpoint fixed.
+    seen = {6: set(), 7: set()}
+    mask = (1 << 31)-1
     for name, cases in (("octets.txt", remaining_octets()), ("progressions.txt", progression_octets())):
         with (directory/name).open("w") as out:
             for case in cases:
+                bits = sum(1 << i for i in case)
+                check(bits <= mask and bits.bit_count() == len(case), "distinct degree-31 labels")
+                key = min(((bits << shift) | (bits >> (31-shift))) & mask for shift in range(31))
+                check(key not in seen[len(case)], "duplicate octet orbit across both lists")
+                seen[len(case)].add(key)
                 print(*case, *([32] if len(case) == 6 else []), 31, file=out)
+    for size, keys in seen.items():
+        check(31*len(keys) == comb(31, size), "all octet orbits of this type")
 
     rng = Random(330062)
     with (directory/"arithmetic.bin").open("wb") as out:
