@@ -122,7 +122,8 @@ def main():
         return (a @ a @ a)[0, 4]
 
     cases = [((7, 0), 330, 0), ((6, 1), 2310, 14), ((5, 2), 6930, 132),
-             ((4, 3), 11550, 352), ((5, 1, 1), 13860, 287), ((4, 2, 1), 34650, 1300)]
+             ((4, 3), 11550, 352), ((5, 1, 1), 13860, 287), ((4, 2, 1), 34650, 1300),
+             ((3, 3, 1), 46200, 2081)]
     for chains, count, cubic_dim in cases:
         paths = paths_with_chains(chains)
         check(len(paths) == len(set(paths)) == count, "distinct paths in the projection")
