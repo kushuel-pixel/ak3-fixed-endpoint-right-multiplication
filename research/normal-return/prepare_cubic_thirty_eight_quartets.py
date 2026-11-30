@@ -59,7 +59,7 @@ def verify_record(record, representatives, jobs):
             samples.append((i, ts, zs, (width, rank, dim)))
     with ProcessPoolExecutor(min(jobs, len(samples))) as pool:
         for i, ts, zs, result in pool.map(direct_control, samples):
-            print("direct FLINT control", i, ts, zs, *result, flush=True)
+            print("direct FLINT control", i, tuple(2*j for j in ts), zs, *result, flush=True)
 
 
 def commutators(model, roots):
