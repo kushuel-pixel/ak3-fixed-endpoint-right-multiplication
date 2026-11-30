@@ -34,41 +34,53 @@ def middle_slope(words):
     return low, [int(c) for c in poly]
 
 
-def middle_triangle(model, roots):
+def normalized_paths(model, roots, paths):
+    """Read Y and A^3 on ordered subpaths supplied in increasing length."""
     words = GroupWords()
-    low, polynomial = middle_slope(words)
-    # Store only nodes needed for Tv. Each subpath is normalized to x_end=1.
     ops = words.ops[:words.middle-1]
-    size = len(roots)+1
-    ratios = {(i, j): prod(roots[i:j], start=model.one) for i in range(size) for j in range(i+1, size)}
-    twists = {w: {p: v**w for p, v in ratios.items()} for w in set(words.weight[:len(ops)+2])}
-    tables = {}
-    u = model.diag([model.one]*size)
-    for length in range(1, size):
-        for i in range(size-length):
-            j = i+length
-            ratio = ratios[i, j]
-            slope = model.zero
+    low, polynomial = middle_slope(words)
+    weights = [words.weight[a] for a, _ in ops]
+    tables, twists, slopes = {}, {}, {}
+    for path in paths:
+        mask = sum(1 << i for i in path)
+        if mask not in twists:
+            ratio = prod((roots[i] for i in path), start=model.one)
+            factors = {w: ratio**w for w in set(weights)}
+            twist = [factors[w] for w in weights]
+            linear = [model.zero, model.one]
+            for (a, b), f in zip(ops, twist):
+                linear.append(-linear[a]/f if b is None else linear[a]+f*linear[b])
+            expected = model.zero
             for digit in reversed(polynomial):
-                slope = slope*ratio + digit
-            slope *= ratio**low
-            check((slope == model.zero) == (length == 1), "slope on this chain")
-            values = [model.zero, model.zero]
-            biases = []
-            for node, (a, b) in enumerate(ops, 2):
-                twist = twists[words.weight[a]]
-                second = node if b is None else b
-                bias = sum((tables[i, k][a]*twist[k, j]*tables[k, j][second] for k in range(i+1, j)), model.zero)
-                biases.append(bias)
-                values.append(-(values[a]+bias)/twist[i, j] if b is None
-                              else values[a]+twist[i, j]*values[b]+bias)
-            values[1] = model.one if length == 1 else -values[words.middle]/slope
-            u[i, j] = values[1]
-            for node, ((a, b), bias) in enumerate(zip(ops, biases), 2):
-                twist = twists[words.weight[a]][i, j]
-                values[node] = -(values[a]+bias)/twist if b is None else values[a]+twist*values[b]+bias
-            check(values[words.middle] == model.zero, "solved normalized middle relation")
-            tables[i, j] = values
+                expected = expected*ratio + digit
+            check(linear[words.middle] == expected*ratio**low and
+                  (linear[words.middle] == model.zero) == (len(path) == 1), "middle slope")
+            twists[mask], slopes[mask] = twist, linear
+        splits = []
+        suffix_mask = mask
+        for k in range(1, len(path)):
+            suffix_mask ^= 1 << path[k-1]
+            splits.append((tables[path[:k]], tables[path[k:]], twists[suffix_mask]))
+        values = [model.zero, model.zero]
+        for node, ((a, b), twist) in enumerate(zip(ops, twists[mask]), 2):
+            second = node if b is None else b
+            bias = sum((left[a]*right_twist[node-2]*right[second] for left, right, right_twist in splits),
+                       model.zero)
+            values.append(-(values[a]+bias)/twist if b is None else values[a]+twist*values[b]+bias)
+        slope = slopes[mask]
+        edge = model.one if len(path) == 1 else -values[words.middle]/slope[words.middle]
+        values = [v+c*edge for v, c in zip(values, slope)]
+        check(values[words.middle] == model.zero, "solved normalized middle relation")
+        tables[path] = values
+        yield path, edge, values[words.cube]
+
+
+def middle_triangle(model, roots):
+    size = len(roots)+1
+    u = model.diag([model.one]*size)
+    paths = (tuple(range(i, i+length)) for length in range(1, size) for i in range(size-length))
+    for path, edge, _ in normalized_paths(model, roots, paths):
+        u[path[0], path[-1]+1] = edge
     diagonal = [prod(roots[i:], start=model.one) for i in range(size)]
     return model.diag(diagonal), u @ model.diag([v**6 for v in diagonal])
 
