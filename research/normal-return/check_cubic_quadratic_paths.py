@@ -1,7 +1,7 @@
 """Check the truncated two-generator algebra for the quadratic roots, using literal triangular matrices."""
 from collections import Counter
-from itertools import combinations_with_replacement, product
-from math import gcd
+from itertools import combinations, combinations_with_replacement, product
+from math import gcd, prod
 
 import numpy as np
 from flint import fmpz_mod_poly_ctx, fq_default_ctx, nmod_mat
@@ -141,6 +141,31 @@ def short_mixed_orbits():
         print("mixed product one, length", total, "t indices", ts, "q exponents", (1,)*(size-bs)+(3,)*bs)
 
 
+def check_eleven_intervals(model, single_roots, repeated_root, copies):
+    """Test every submultiset of length at least two in this eleven-letter orbit."""
+    check(len(single_roots)+copies == 11, "eleven roots with one repeated label")
+    for root in (*single_roots, repeated_root):
+        x = model.diag([root, model.one])
+        y = model.diag([root**6, model.one])
+        y[0, 1] = model.one
+        check(model.words(x, y)[1][0, 1] != model.zero, "nonzero first-band commutator")
+    checked = 0
+    for size in range(len(single_roots)+1):
+        for chosen in combinations(single_roots, size):
+            factor = prod(chosen, start=model.one)
+            for count in range(max(0, 2-size), copies+1):
+                ratio = factor*repeated_root**count
+                check((ratio == model.one) == (size+count == 11), "only the whole orbit has product one")
+                x = model.diag([ratio, model.one])
+                y = model.diag([ratio**6, model.one])
+                y[0, 1] = model.one
+                slope = model.words(x, y)[0][0, 1]
+                check((slope == model.zero) == (size == 0 and count == 3),
+                      "only three copies of the repeated root have singular middle slope")
+                checked += 1
+    check(checked == {3: 1014, 4: 631}[copies], "all submultisets of length at least two")
+
+
 def eleven_root_paths():
     # Interleave the repeated letters so the proper intervals of these three
     # paths have nonsingular middle slopes except at the singletons.
@@ -155,6 +180,9 @@ def eleven_root_paths():
         (13, 2, 13, 4, 13, 6, 14, 8, 15, 10, 12): (2436520, 676968, 1821553, 4421622),
     }
     for path, expected in paths.items():
+        counts = Counter(path)
+        repeated, copies = counts.most_common(1)[0]
+        check_eleven_intervals(model, [roots[i] for i in counts if counts[i] == 1], roots[repeated], copies)
         x, y = middle_triangle(model, [roots[i] for i in path])
         middle, a, _, r, e, _ = model.words(x, y)
         identity = model.diag([model.one]*12)

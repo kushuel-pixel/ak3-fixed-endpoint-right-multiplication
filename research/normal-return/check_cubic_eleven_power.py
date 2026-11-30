@@ -50,15 +50,16 @@ def check_full_orbits(field, top, difference):
     check(len(codes)-np.count_nonzero(same) == 191520, "every nonsingular full-orbit representative")
 
 
-def power_coefficients(field, paths):
-    model, roots = projection_roots()
+def power_coefficients(field, paths, *, q_power=1):
+    model, roots = projection_roots(q_power=q_power)
     _, difference = coefficients(field, paths, model, roots, include_powers=True, verify_resonant_powers=True)
     # Compare with literal 12 by 12 matrices, including the published handoff example.
     example = (7, 0, 7, 1, 7, 2, 7, 3, 4, 5, 6)
     top = paths[-1]
     indices = np.flatnonzero(np.all(top == example, axis=1))
     check(len(indices) == 1, "known eleven-root path in the projection")
-    check(field.exp[difference[indices[0]]] == 4310303, "published raw power difference")
+    known = {1: 4310303, 3: 3336051}
+    check(field.exp[difference[indices[0]]] == known[q_power], "published raw power difference")
     for index in np.linspace(0, len(top)-1, 9, dtype=int):
         x, y = middle_triangle(model, [roots[i] for i in top[index]])
         middle, _, _, r, e, _ = model.words(x, y)

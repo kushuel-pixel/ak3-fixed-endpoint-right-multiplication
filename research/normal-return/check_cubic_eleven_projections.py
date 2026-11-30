@@ -1,4 +1,4 @@
-"""Reduce projections of the eleven-root component with four copies of q."""
+"""Reduce eleven-root projections with four copies of the same quadratic root."""
 from functools import lru_cache
 from itertools import accumulate, combinations, permutations, product
 from math import prod
@@ -8,6 +8,7 @@ from flint import fmpz_mod_poly_ctx, fq_default_ctx
 
 from check_cubic_mixed_triples import F14, Paths, check
 from check_cubic_nine_root_obstruction import sparse_pivots
+from check_cubic_quadratic_paths import check_eleven_intervals
 from check_cubic_thirty_three import middle_triangle, normalized_paths
 from check_cubic_thirty_three_octets import project_row
 
@@ -90,28 +91,21 @@ def quartic_rank(paths, forms, coefficient, model):
     return len(sparse_pivots(rows, width, model.zero))
 
 
-def projection_roots():
+def projection_roots(*, q_power=1):
     field = fq_default_ctx(modulus=fmpz_mod_poly_ctx(3)(F14))
     model, t = Paths(field), field.gen()
     q = field([(1158831//3**i) % 3 for i in range(14)])
-    roots = [t**(3**i) for i in range(0, 14, 2)]+[q]
+    check(q_power in (1, 3), "quadratic root exponent")
+    roots = [t**(3**i) for i in range(0, 14, 2)]+[q**q_power]
     return model, roots
 
 
-def projection_model(*, verify_quintics=False):
-    model, roots = projection_roots()
+def projection_model(*, q_power=1, verify_quintics=False):
+    model, roots = projection_roots(q_power=q_power)
     q = roots[-1]
     check([root**9 for root in roots] == roots[1:7]+[roots[0], q],
-          "ninth powers rotate the seven t labels and fix q")
-    for root in roots:
-        x = model.diag([root, model.one])
-        y = model.diag([root**6, model.one])
-        y[0, 1] = model.one
-        check(model.words(x, y)[1][0, 1] != model.zero, "nonzero first-band commutator")
-    for length in (3, 4):
-        for count in range(length+1):
-            for group in combinations(roots[:7], count):
-                check(prod(group, start=q**(length-count)) != model.one, "cube forced by x")
+          "ninth powers rotate the seven t labels and fix the quadratic root")
+    check_eleven_intervals(model, roots[:7], q, 4)
 
     @lru_cache(None)
     def second_edge(a, b):
@@ -126,13 +120,16 @@ def projection_model(*, verify_quintics=False):
         entries = normalized_paths(model, [roots[a] for a in word], subpaths, commutator=True)
         return list(entries)[-1][2]
 
+    def cube_from_bands(word):
+        return sum((commutator_entry(word[:i])*commutator_entry(word[i:j])*commutator_entry(word[j:])
+                    for i, j in combinations(range(1, len(word)), 2)), model.zero)
+
     @lru_cache(None)
     def coefficient(word):
         if len(word) == 5:
-            check(word.count(7) <= 2, "quintic coefficient avoids the singular q,q,q interval")
+            check(word.count(7) <= 2, "quintic coefficient uses at most two quadratic letters")
             check(prod((roots[i] for i in word), start=model.one) != model.one, "quintic forced by x")
-            return sum((commutator_entry(word[:i])*commutator_entry(word[i:j])*commutator_entry(word[j:])
-                        for i, j in combinations(range(1, 5), 2)), model.zero)
+            return cube_from_bands(word)
         check(len(word) == 4, "quartic coefficient")
         rs = [roots[i] for i in word]
         diag = [prod(rs[i:], start=model.one) for i in range(5)]
@@ -143,26 +140,12 @@ def projection_model(*, verify_quintics=False):
             u[i, i+2] = second_edge(*word[i:i+2])
         # (A-I)^3 in degree four uses only first and second bands of A-I.
         a = model.words(model.diag(diag), u @ model.diag([s**6 for s in diag]))[1]
-        return (a @ a @ a)[0, 4]
+        value = (a @ a @ a)[0, 4]
+        check(value == cube_from_bands(word), "quartic cube agrees with its three band products")
+        return value
 
     if verify_quintics:
-        # Identify every singular middle slope that can enter a path for the
-        # target power, including intervals longer than those in the relations.
-        singular = []
-        checked = 0
-        for count in range(8):
-            for labels in combinations(range(7), count):
-                t_product = prod((roots[i] for i in labels), start=model.one)
-                for qs in range(max(0, 2-count), 5):
-                    ratio = t_product*q**qs
-                    x = model.diag([ratio, model.one])
-                    y = model.diag([ratio**6, model.one])
-                    y[0, 1] = model.one
-                    if model.words(x, y)[0][0, 1] == model.zero:
-                        singular.append((labels, qs))
-                    checked += 1
-        check(checked == 631 and singular == [((), 3)], "only q,q,q has singular slope above length one")
-        # A ninth power fixes q and rotates the seven t labels. Start with t_0
+        # A ninth power fixes the quadratic root and rotates the seven t labels. Start with t_0
         # as the first non-q letter to check one word from every orbit.
         checked = 0
         for word in product(range(8), repeat=5):
