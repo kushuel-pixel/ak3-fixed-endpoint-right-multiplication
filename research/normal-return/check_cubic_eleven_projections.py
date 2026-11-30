@@ -140,6 +140,22 @@ def projection_model(*, verify_quintics=False):
         return (a @ a @ a)[0, 4]
 
     if verify_quintics:
+        # Identify every singular middle slope that can enter a path for the
+        # target power, including intervals longer than those in the relations.
+        singular = []
+        checked = 0
+        for count in range(8):
+            for labels in combinations(range(7), count):
+                t_product = prod((roots[i] for i in labels), start=model.one)
+                for qs in range(max(0, 2-count), 5):
+                    ratio = t_product*q**qs
+                    x = model.diag([ratio, model.one])
+                    y = model.diag([ratio**6, model.one])
+                    y[0, 1] = model.one
+                    if model.words(x, y)[0][0, 1] == model.zero:
+                        singular.append((labels, qs))
+                    checked += 1
+        check(checked == 631 and singular == [((), 3)], "only q,q,q has singular slope above length one")
         # A ninth power fixes q and rotates the seven t labels. Start with t_0
         # as the first non-q letter to check one word from every orbit.
         checked = 0

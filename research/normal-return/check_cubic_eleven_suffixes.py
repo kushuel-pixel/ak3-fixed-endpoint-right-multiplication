@@ -124,6 +124,10 @@ def main():
                           for a, b, c, d in zip(path, path[1:], path[2:], path[3:]))
             check(ordered == quartics, "number of quartic interval rows")
             if sizes == (2, 2, 2, 1):
+                q_triples = [group for group in rows if group[0][1] == (7, 7, 7)]
+                check(all(len(group) == 1 for group in q_triples), "each q,q,q row kills an individual path")
+                killed = {group[0][0] for group in q_triples}
+                check((len(killed), count-len(killed)) == (40320, 167580), "paths with and without q,q,q")
                 counts = [0]*5
                 for path in paths:
                     for a, b, c, d, e in zip(path, path[1:], path[2:], path[3:], path[4:]):
