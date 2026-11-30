@@ -90,11 +90,17 @@ def quartic_rank(paths, forms, coefficient, model):
     return len(sparse_pivots(rows, width, model.zero))
 
 
-def projection_model(*, verify_quintics=False):
+def projection_roots():
     field = fq_default_ctx(modulus=fmpz_mod_poly_ctx(3)(F14))
     model, t = Paths(field), field.gen()
     q = field([(1158831//3**i) % 3 for i in range(14)])
     roots = [t**(3**i) for i in range(0, 14, 2)]+[q]
+    return model, roots
+
+
+def projection_model(*, verify_quintics=False):
+    model, roots = projection_roots()
+    q = roots[-1]
     check([root**9 for root in roots] == roots[1:7]+[roots[0], q],
           "ninth powers rotate the seven t labels and fix q")
     for root in roots:

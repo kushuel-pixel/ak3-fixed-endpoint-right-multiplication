@@ -69,7 +69,7 @@ def ordered_paths(labels=9, max_degree=9):
 
 
 def path_codes(paths, base=9):
-    return paths @ (base**np.arange(paths.shape[1]-1, -1, -1, dtype=np.int32))
+    return paths @ (base**np.arange(paths.shape[1]-1, -1, -1, dtype=np.int64))
 
 
 class GroupWords:
@@ -112,38 +112,45 @@ class GroupWords:
         return self.times(square, a) if n % 2 else square
 
 
-def coefficients(field, paths, model, chosen, *, include_powers):
+def coefficients(field, paths, model, chosen, *, include_powers, verify_resonant_powers=False):
     """Read the literal group words; solve each new band of y from the middle relation."""
     n = field.n
-    size = 1 << len(chosen)
     max_degree = len(paths)-1
-    beta = np.zeros(size, dtype=np.int32)
-    slopes = np.full(size, n, dtype=np.int32)
-    for s in range(1, size):
-        if s.bit_count() > max_degree:
-            continue
-        ratio = model.one
-        for i, root in enumerate(chosen):
-            if s & (1 << i):
+    # Lower bits identify distinct letters. The high digit counts copies of
+    # the final letter, which can repeat in the eleven-root calculation.
+    bits = 1 << np.arange(len(chosen), dtype=np.int32)
+    masks_by_degree = [bits[p].sum(axis=1, dtype=np.int32) for p in paths]
+    used = np.unique(np.concatenate(masks_by_degree[1:]))
+    beta = np.zeros(int(used[-1])+1, dtype=np.int32)
+    slopes = np.full_like(beta, n)
+    for s in used:
+        repeats, mask = divmod(int(s), int(bits[-1]))
+        ratio = chosen[-1]**repeats
+        for i, root in enumerate(chosen[:-1]):
+            if mask & (1 << i):
                 ratio *= root
         beta[s] = field.log[ternary(ratio)]
         x = model.diag([ratio, model.one])
         y = model.diag([ratio**6, model.one])
         y[0, 1] = model.one
         slopes[s] = field.log[ternary(model.words(x, y)[0][0, 1])]
-        check((slopes[s] == n) == (s.bit_count() == 1), "middle slope")
+        degree = mask.bit_count() + repeats
+        check((slopes[s] == n) == (degree == 1), "middle slope")
 
     words = GroupWords()
     operations = words.ops if include_powers else words.ops[:words.middle-1]
+    eigenvectors = {}
+    if verify_resonant_powers:
+        check(include_powers, "resonant check requires both power words")
+        eigenvectors = {(words.r, words.r_power): [None], (words.e, words.e_power): [None]}
     difference = None
     factors = {w: ((beta.astype(np.int64)*w) % n).astype(np.int32) for w in set(words.weight)}
     tables = [[]]
     cubes = [None]
     keys = [path_codes(p, len(chosen)) for p in paths]
-    bits = (1 << np.arange(len(chosen), dtype=np.int32))
     for degree in range(1, max_degree+1):
         p = paths[degree]
-        masks = bits[p].sum(axis=1, dtype=np.int32)
+        masks = masks_by_degree[degree]
         slices = []
         for k in range(1, degree):
             left = np.searchsorted(keys[k], path_codes(p[:, :k], len(chosen))).astype(np.int32)
@@ -187,6 +194,22 @@ def coefficients(field, paths, model, chosen, *, include_powers):
                   "literal Nth powers on every proper interval")
         elif include_powers:
             difference = field.add(data[words.r_power], field.negative(data[words.e_power]))
+        for (node, power), vectors in eigenvectors.items():
+            # Normalize the final eigenvector entry to one. The suffix ratio is
+            # the diagonal factor of M = Ux at the split point.
+            defect = data[node]
+            for k, left, right, suffix in slices:
+                term = field.multiply(tables[k][node][left], vectors[degree-k][right])
+                defect = field.add(defect, field.scale(term, beta[suffix]))
+            if degree < max_degree:
+                gap = field.add(0, field.negative(beta[masks]))  # log(1 - diagonal ratio)
+                check(np.all(gap != n), "proper diagonal differs from endpoint")
+                vectors.append(field.scale(defect, (-gap) % n))
+            else:
+                # (M-I)v = defect * e_0 and M e_0 = e_0. Thus the top entry
+                # of M^N-I is N * defect, with N = -1 in characteristic three.
+                check(np.all(beta[masks] == 0) and np.array_equal(field.negative(defect), data[power]),
+                      "literal power agrees with the endpoint eigenvector recurrence")
         print("evaluated length", degree, "on", len(p), "paths", flush=True)
     return cubes, difference
 

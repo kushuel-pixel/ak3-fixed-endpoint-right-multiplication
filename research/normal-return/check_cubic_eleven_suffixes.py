@@ -44,8 +44,8 @@ def prefix_rows(state, next_state, dims, prepend, offset, coefficient, model, qu
                 yield row
 
 
-def suffix_dimension(chains, coefficient, model, quintic_max_q=None):
-    """Return the top quotient dimension, state count, and largest intermediate column count."""
+def suffix_reduction(chains, coefficient, model, quintic_max_q=None):
+    """Compute the quotient at each state and the maps that prepend its outgoing letters."""
     alphabet = set()
     for chain in chains:
         check(alphabet.isdisjoint(chain), "each letter belongs to one chain")
@@ -87,7 +87,12 @@ def suffix_dimension(chains, coefficient, model, quintic_max_q=None):
         for label, dest in next_state[state].items():
             start = offset[label]
             prepend[state, label] = normal[start:start+dims[dest]]
-    return dims[(0,)*len(chains)], len(states), largest
+    return dims, next_state, prepend, largest
+
+
+def suffix_dimension(chains, coefficient, model, quintic_max_q=None):
+    dims, _, _, largest = suffix_reduction(chains, coefficient, model, quintic_max_q)
+    return dims[(0,)*len(chains)], len(dims), largest
 
 
 def check_both_ends(name, chains, coefficient, model, expected, quintic_max_q=None):
