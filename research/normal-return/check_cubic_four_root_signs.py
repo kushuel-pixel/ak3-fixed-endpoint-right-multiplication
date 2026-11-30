@@ -17,11 +17,14 @@ from check_cubic_mixed_triples import F14, Paths, check, horner, read_counts
 def eigenbasis(y, model):
     size = len(y)
     values = y.diagonal()
-    check(len(set(values)) == size, "distinct subset eigenvalues")
     basis = model.diag([model.one] * size)
     for j in range(size):
         for i in reversed(range(j)):
-            basis[i, j] = sum((y[i, k] * basis[k, j] for k in range(i + 1, j + 1)), model.zero) / (values[j] - values[i])
+            rhs = sum((y[i, k] * basis[k, j] for k in range(i + 1, j + 1)), model.zero)
+            if values[j] == values[i]:
+                check(rhs == model.zero, "consistent repeated eigenvalue with zero free entry")
+            else:
+                basis[i, j] = rhs / (values[j] - values[i])
     check(np.array_equal(y @ basis, basis @ model.diag(values)), "diagonalization of y")
     return basis
 

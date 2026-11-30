@@ -14,6 +14,9 @@ from check_cubic_mixed_triples import HERE, PowerBasis, check
 from check_cubic_quartet_family import mixed_orbits, read_family_coefficients
 
 
+FIRST_MIXED_QUINTET = ("-101-1--10-110", "1111-0-1-1--10", "10-011-11001-0", "---011-1---01-")
+
+
 def polynomial(text):
     return nmod_poly([-1 if c == "-" else int(c) for c in text], 3)
 
@@ -103,8 +106,7 @@ def check_first_mixed_quintet(m4, m5, mixed_modulus, lifted):
     check(ideal_rank == 60 and ranks == ((1, 2), (2, 3), (3, 4), (4, 4)), "first mixed quintet ranks")
     changes = [basis.lift(field(row)) for row in coordinates]
     texts = [digits(poly, 14) for poly in changes]
-    check(texts == ["-101-1--10-110", "1111-0-1-1--10", "10-011-11001-0", "---011-1---01-"],
-          "first mixed quintet multipliers")
+    check(tuple(texts) == FIRST_MIXED_QUINTET, "first mixed quintet multipliers")
     extended = [poly + m5*mixed_modulus*change for poly, change in zip(lifted, changes)]
     extra = signed_gap_rows(m4, extended)
     check(all((nmod_poly(row, 3) - m4*old) % (m4*m5*mixed_modulus) == 0 for row, old in zip(extra, lifted)),

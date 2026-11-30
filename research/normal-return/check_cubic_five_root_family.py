@@ -173,8 +173,12 @@ def digits(poly, width):
     return "".join("01-"[int(poly[i])] for i in range(width))
 
 
+def signed_rows(polynomials):
+    return [[(0, 1, -1)[int(c)] for c in poly] for poly in polynomials]
+
+
 def signed_gap_rows(modulus, polynomials):
-    return [[(0, 1, -1)[int(c)] for c in modulus*poly] for poly in polynomials]
+    return signed_rows(modulus*poly for poly in polynomials)
 
 
 def literal_replay(roots, extra):
