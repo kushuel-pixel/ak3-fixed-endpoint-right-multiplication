@@ -1,4 +1,7 @@
-"""Evaluate the central power difference on the 2+2+2+1 projection."""
+"""Evaluate the central power difference on chain projections of the eleven-root orbit."""
+import argparse
+from math import prod
+
 import numpy as np
 from flint import fmpz_mod_poly_ctx, fq_default_ctx
 
@@ -11,16 +14,12 @@ from check_cubic_thirty_three import middle_triangle
 from check_cubic_thirty_three_octets import add_to
 
 
-CHAINS = ((0, 1), (2, 3), (4, 5), (6,), (7,)*4)
-START = (0,)*len(CHAINS)
-
-
-def nonsingular_paths(words):
+def nonsingular_paths(words, expected):
     full = np.array(words, dtype=np.int8)
     q = full == 7
     keep = ~np.any(q[:, :-2] & q[:, 1:-1] & q[:, 2:], axis=1)
     full = full[keep]
-    check(len(full) == 167580, "paths surviving singleton cubic rows")
+    check(len(full) == expected, "paths surviving singleton cubic rows")
     levels = [np.empty((1, 0), dtype=np.int8)] + [None]*10 + [full]
     codes = path_codes(full, 8)
     for length in range(10, 0, -1):
@@ -53,8 +52,11 @@ def power_row(field, paths):
     return {tuple(word): ctx(d.tolist()) for word, d in zip(top.tolist(), digits)}
 
 
-def check_cubic_remainder(words, target, model):
-    pivots = cubic_pivots(interval_rows(words, 3))
+def check_cubic_remainder(words, target, model, row_count, expected, first_coordinate):
+    rows = interval_rows(words, 3)
+    check(len(rows) == row_count, "number of cubic interval rows")
+    pivots = cubic_pivots(rows)
+    del rows
     row = [target.get(word, model.zero) for word in words]
     for i in sorted(pivots):
         value = row[i]
@@ -65,14 +67,15 @@ def check_cubic_remainder(words, target, model):
                 row[j] = row[j]-value if scale == 1 else row[j]+value
         row[i] = model.zero
     nonzero = [i for i, value in enumerate(row) if value != model.zero]
-    check((len(words)-len(pivots), len(nonzero)) == (13176, 13175), "cubic quotient and target support")
+    dimension = len(words)-len(pivots)
+    check((dimension, len(nonzero)) == expected, "cubic quotient and target support")
     first = nonzero[0]
-    check(words[first] == (0, 2, 1, 7, 3, 7, 4, 7, 5, 7, 6) and ternary(row[first]) == 4197068,
+    check((words[first], ternary(row[first])) == first_coordinate,
           "first nonzero coefficient in the cubic normal form")
-    print("cubic quotient, nonzero target coordinates:", 13176, len(nonzero), flush=True)
+    print("cubic quotient, nonzero target coordinates:", dimension, len(nonzero), flush=True)
 
 
-def reduce_target(model, dims, outgoing, prepend, target, reverse):
+def reduce_target(start, model, dims, outgoing, prepend, target, reverse):
     """Accumulate the weighted path row a prefix at a time in its suffix quotient."""
     def visit(state, prefix):
         if not dims[state]:
@@ -89,13 +92,13 @@ def reduce_target(model, dims, outgoing, prepend, target, reverse):
                     add_to(result, col, coefficient*value, model.zero)
         return result
 
-    return visit(START, ())
+    return visit(start, ())
 
 
-def unit_path(outgoing, prepend, model):
+def unit_path(start, outgoing, prepend, model):
     # Each free column is the image of one outgoing letter times a free column
     # in its destination. Follow these columns down to an individual path.
-    state, column = START, 0
+    state, column = start, 0
     word = []
     while outgoing[state]:
         unit = {column: model.one}
@@ -107,37 +110,68 @@ def unit_path(outgoing, prepend, model):
     return tuple(word)
 
 
-def check_projection(model, coefficient, target, reverse, q_limit):
-    chains = tuple(chain[::-1] for chain in CHAINS) if reverse else CHAINS
+def check_projection(chains, model, coefficient, target, reverse, q_limit, expected):
+    start = (0,)*len(chains)
+    ordered = tuple(chain[::-1] for chain in chains) if reverse else chains
     value = (lambda word: coefficient(word[::-1])) if reverse else coefficient
-    dims, outgoing, prepend, width = suffix_reduction(chains, value, model, quintic_max_q=q_limit)
-    expected = (114, 875) if q_limit is None else (77, 567)
-    check((dims[START], width) == expected and len(dims) == 270, "suffix quotient and maximum width")
-    residue = reduce_target(model, dims, outgoing, prepend, target, reverse)
+    dims, outgoing, prepend, width = suffix_reduction(ordered, value, model, quintic_max_q=q_limit)
+    check((dims[start], width) == expected and len(dims) == prod(len(chain)+1 for chain in chains),
+          "suffix quotient, state count and maximum width")
+    residue = reduce_target(start, model, dims, outgoing, prepend, target, reverse)
     check(not residue, "power difference vanishes in the quotient")
-    # Changing a single surviving coefficient by one must change the first coordinate by one.
-    path = unit_path(outgoing, prepend, model)
-    word = path[::-1] if reverse else path
-    check(word in target, "unit path survived the q,q,q filter")
-    changed = target.copy()
-    changed[word] += model.one
-    control = reduce_target(model, dims, outgoing, prepend, changed, reverse)
-    check(control == {0: model.one}, "perturbed target is the first basis vector")
+    if not dims[start]:
+        # For 3+1+1+1+1, only the first letter of the ordered triple leaves a
+        # nonzero suffix. The relations starting at the root span its 500 columns.
+        check([dims[dest] for dest in outgoing[start].values()] == [500, 0, 0, 0, 0, 0],
+              "nonzero summand before the last elimination")
+    else:
+        # In a nonzero quotient one surviving path changes the first coordinate by one.
+        path = unit_path(start, outgoing, prepend, model)
+        word = path[::-1] if reverse else path
+        check(word in target, "unit path survived the q,q,q filter")
+        changed = target.copy()
+        changed[word] += model.one
+        control = reduce_target(start, model, dims, outgoing, prepend, changed, reverse)
+        check(control == {0: model.one}, "perturbed target is the first basis vector")
     print("reversed" if reverse else "forward", "quotient dimension, nonzero target coordinates:",
-          dims[START], len(residue), flush=True)
+          dims[start], len(residue), flush=True)
 
 
 def main():
-    words = paths_with_chains((2, 2, 2, 1))
-    check(len(words) == 207900, "size of the projection")
-    paths = nonsingular_paths(words)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--projection", choices=("2+2+2+1", "3+1+1+1+1"), default="2+2+2+1")
+    projection = parser.parse_args().projection
+    if projection == "3+1+1+1+1":
+        count, nonsingular, cubics, quartics = 277200, 223440, 645120, 213080
+        cubic_result = (16961, 16957)
+        first = ((0, 3, 1, 7, 2, 7, 4, 7, 5, 7, 6), 4494531)
+        quotients = [(None, (0, 1886))]
+    else:
+        count, nonsingular, cubics, quartics = 207900, 167580, 480060, 157080
+        cubic_result = (13176, 13175)
+        first = ((0, 2, 1, 7, 3, 7, 4, 7, 5, 7, 6), 4197068)
+        quotients = [(None, (114, 875)), (2, (77, 567))]
+    sizes = tuple(map(int, projection.split("+")))
+    chains = []
+    offset = 0
+    for size in sizes:
+        chains.append(tuple(range(offset, offset+size)))
+        offset += size
+    chains.append((7,)*4)
+    words = paths_with_chains(sizes)
+    check(len(words) == len(set(words)) == count, "distinct paths in the projection")
+    paths = nonsingular_paths(words, nonsingular)
     target = power_row(LogField(), paths)
     print("nonzero raw coefficients:", len(target), flush=True)
     model, coefficient = projection_model()
-    check_cubic_remainder(words, target, model)
-    for q_limit in (None, 2):
+    check_cubic_remainder(words, target, model, cubics, cubic_result, first)
+    # The sorted internal interval identifies exactly one representative of each row.
+    ordered = sum(a <= b <= c <= d for path in words
+                  for a, b, c, d in zip(path, path[1:], path[2:], path[3:]))
+    check(ordered == quartics, "number of quartic interval rows")
+    for q_limit, expected in quotients:
         for reverse in (False, True):
-            check_projection(model, coefficient, target, reverse, q_limit)
+            check_projection(chains, model, coefficient, target, reverse, q_limit, expected)
 
 
 if __name__ == "__main__":
