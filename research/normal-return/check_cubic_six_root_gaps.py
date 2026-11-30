@@ -54,11 +54,8 @@ def gap_coefficients(beta):
     return [basis.evaluate(poly) for poly in combined]
 
 
-def read_chain(path):
-    _, model, roots, counts, _, _, _, combined = prior()
-    vertices, y, a, z, r, e, d, basis, inv, n = chain_action(model, roots[:6], path)
-    size = len(vertices)
-    identity = model.diag([model.one]*size)
+def commutator_prefix(y, n, identity, coefficients):
+    size = len(y)
     ratios = {(i, k): y[i, i]/y[k, k] for i in range(size) for k in range(i+2, size)}
 
     # [1+N,1+N_j]-1 = (NN_j-N_jN)(1-N-N_j) through degree six.
@@ -76,8 +73,17 @@ def read_chain(path):
         simple.append(comm)
         for (i, k), beta in ratios.items():
             if k-i >= 4:
-                prefix[i, k] += comm[i, k]*gap_coefficients(beta)[gap-1]
+                prefix[i, k] += comm[i, k]*coefficients(beta)[gap-1]
 
+    return prefix, shifted, simple
+
+
+def read_chain(path):
+    _, model, roots, counts, _, _, _, combined = prior()
+    vertices, y, a, z, r, e, d, basis, inv, n = chain_action(model, roots[:6], path)
+    size = len(vertices)
+    identity = model.diag([model.one]*size)
+    prefix, shifted, simple = commutator_prefix(y, n, identity, gap_coefficients)
     base = ordered_word(model, y, d, z, counts)
     w = basis @ prefix @ inv @ base
     if path == tuple(range(6)):
