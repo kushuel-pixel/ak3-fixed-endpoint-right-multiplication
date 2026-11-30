@@ -75,6 +75,18 @@ def verify_frontier(model, roots):
     check(sum(3**i for i in range(31)) == order//2 and u**(order//2) == -extension.one(),
           "only all 31 conjugates together have product -1")
 
+    # Repeated weights occur in tensor powers of the abelianized group.
+    # Three copies of t^(3^i) carry to the next conjugate, cyclically.
+    order14 = (3**14-1)//4
+    t = pure[0]
+    check(t**order14 == model.one and
+          all(t**(order14//int(p)) != model.one for p, _ in fmpz(order14).factor()),
+          "exact order of the degree-fourteen root")
+    weights = [sum((k//3**i) % 3 for i in range(14))
+               for k in range(order14, 3**14, order14)]
+    check(weights == [14, 14, 14, 28], "minimum positive weight of a product-one multiset")
+    print("degree-fourteen root order and ternary weights of its multiples:", order14, weights)
+
     # The middle slope depends only on the product of the subset and is
     # Frobenius equivariant. Each ratio needs one 2-by-2 calculation per orbit.
     singular = set()
