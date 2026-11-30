@@ -32,7 +32,7 @@ def paths_with_chains(lengths):
 def interval_rows(paths, length):
     groups = {}
     for col, p in enumerate(paths):
-        for i in range(12-length):
+        for i in range(len(p)+1-length):
             w = p[i:i+length]
             key = (p[:i], tuple(sorted(w)), p[i+length:])
             groups.setdefault(key, []).append((col, w))
@@ -86,7 +86,7 @@ def quartic_rank(paths, forms, coefficient, model):
     return len(sparse_pivots(rows, width, model.zero))
 
 
-def main():
+def projection_model():
     field = fq_default_ctx(modulus=fmpz_mod_poly_ctx(3)(F14))
     model, t = Paths(field), field.gen()
     q = field([(1158831//3**i) % 3 for i in range(14)])
@@ -121,9 +121,14 @@ def main():
         a = model.words(model.diag(diag), u @ model.diag([s**6 for s in diag]))[1]
         return (a @ a @ a)[0, 4]
 
+    return model, coefficient
+
+
+def main():
+    model, coefficient = projection_model()
     cases = [((7, 0), 330, 0), ((6, 1), 2310, 14), ((5, 2), 6930, 132),
              ((4, 3), 11550, 352), ((5, 1, 1), 13860, 287), ((4, 2, 1), 34650, 1300),
-             ((3, 3, 1), 46200, 2081), ((4, 1, 1, 1), 69300, 2841)]
+             ((3, 3, 1), 46200, 2081), ((4, 1, 1, 1), 69300, 2841), ((3, 2, 2), 69300, 3534)]
     for chains, count, cubic_dim in cases:
         paths = paths_with_chains(chains)
         check(len(paths) == len(set(paths)) == count, "distinct paths in the projection")
