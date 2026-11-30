@@ -71,8 +71,28 @@ class SuffixQuotient {
         add_multiple(row, suffix, one, term.path[0]->offset);
     }
 
-    // The direct sum over first edges already enforces every nonempty-prefix relation.
-    // Impose the remaining rows, then save the coordinate maps for each first edge.
+    // Nonempty-prefix relations already hold in the direct sum over first edges.
+    // Group each remaining interval by its destination, keeping all suffix basis vectors.
+    Matrix interval_rows(int id, int width) const {
+        Matrix rows;
+        for (int length : {3, 4}) {
+            Groups groups;
+            Path path{};
+            collect(id, length, 0, path, groups);
+            for (const auto& [dest, terms] : groups) {
+                for (int b = 0; b < states[dest].dimension; ++b) {
+                    Vector row(width, zero);
+                    for (const Term& term : terms) add_term(row, term, length, b);
+                    Row sparse;
+                    for (int j = 0; j < width; ++j)
+                        if (row[j] != zero) sparse.emplace_back(j, row[j]);
+                    if (!sparse.empty()) rows.push_back(std::move(sparse));
+                }
+            }
+        }
+        return rows;
+    }
+
     void solve(int id) {
         State& state = states[id];
         int width = 0;
@@ -86,29 +106,29 @@ class SuffixQuotient {
         Matrix pivots(width);
         std::vector<bool> used(width);
         int rank = 0;
-        for (int length : {3, 4}) {
-            if (rank == width) break;
-            Groups groups;
-            Path path{};
-            collect(id, length, 0, path, groups);
-            for (const auto& [dest, terms] : groups) {
-                for (int b = 0; b < states[dest].dimension && rank < width; ++b) {
-                    Vector row(width, zero);
-                    for (const Term& term : terms) add_term(row, term, length, b);
-                    for (int j = 0; j < width; ++j) {
-                        Scalar lead = row[j];
-                        if (lead == zero) continue;
-                        if (!used[j]) {
-                            used[j] = true;
-                            for (int k = j+1; k < width; ++k)
-                                if (row[k] != zero) pivots[j].emplace_back(k, Field::divide(row[k], lead));
-                            ++rank;
-                            break;
-                        }
-                        for (auto [k, value] : pivots[j])
-                            row[k] = field.subtract(row[k], Field::wrap(lead + value));
+        if (width) {
+            // Short rows first limit fill-in in the largest suffix states.
+            Matrix rows = interval_rows(id, width);
+            std::stable_sort(rows.begin(), rows.end(),
+                             [](const Row& a, const Row& b) { return a.size() < b.size(); });
+            Vector row(width);
+            for (const Row& sparse : rows) {
+                std::fill(row.begin(), row.end(), zero);
+                for (auto [j, value] : sparse) row[j] = value;
+                for (int j = sparse.front().first; j < width; ++j) {
+                    Scalar lead = row[j];
+                    if (lead == zero) continue;
+                    if (!used[j]) {
+                        used[j] = true;
+                        for (int k = j+1; k < width; ++k)
+                            if (row[k] != zero) pivots[j].emplace_back(k, Field::divide(row[k], lead));
+                        ++rank;
+                        break;
                     }
+                    for (auto [k, value] : pivots[j])
+                        row[k] = field.subtract(row[k], Field::wrap(lead + value));
                 }
+                if (rank == width) break;
             }
         }
 

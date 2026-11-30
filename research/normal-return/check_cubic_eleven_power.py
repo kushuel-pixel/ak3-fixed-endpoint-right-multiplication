@@ -34,7 +34,23 @@ def nonsingular_paths(words, expected):
     return levels
 
 
-def power_row(field, paths):
+def check_full_orbits(field, top, difference):
+    # The ninth power fixes q and rotates the other seven labels by one.
+    # Rotate the first non-q label to zero to compare within each orbit.
+    first = top[np.arange(len(top)), np.argmax(top != 7, axis=1)]
+    shift = (-first) % 7
+    canonical = np.where(top == 7, 7, (top + shift[:, None]) % 7)
+    codes = path_codes(canonical, 8)
+    powers = 9**shift.astype(np.int64)
+    values = np.where(difference == field.n, field.n, (difference*powers) % field.n)
+    order = np.argsort(codes)
+    same = np.diff(codes[order]) == 0
+    check(np.all(np.diff(values[order])[same] == 0), "power difference on overlapping rotations")
+    # There are 266 admissible placements of the four q letters and 7!/7 orders per placement.
+    check(len(codes)-np.count_nonzero(same) == 191520, "every nonsingular full-orbit representative")
+
+
+def power_row(field, paths, *, verify_full_orbits=False):
     model, roots = projection_roots()
     _, difference = coefficients(field, paths, model, roots, include_powers=True, verify_resonant_powers=True)
     # Compare with literal 12 by 12 matrices, including the published handoff example.
@@ -50,6 +66,8 @@ def power_row(field, paths):
         raw = np.linalg.matrix_power(r, field.n) - np.linalg.matrix_power(e, field.n)
         check(field.exp[difference[index]] == ternary(raw[0, 11]), "literal power difference")
     check(np.all(difference != field.n), "all nonsingular raw coefficients are nonzero")
+    if verify_full_orbits:
+        check_full_orbits(field, top, difference)
     ctx = fq_default_ctx(modulus=fmpz_mod_poly_ctx(3)(F14))
     powers = 3**np.arange(14, dtype=np.int32)
     digits = (field.exp[difference, None]//powers) % 3
@@ -169,12 +187,18 @@ def check_native_quartics(executable, words, sizes, field, coefficient, target, 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--projection", choices=("2+2+2+1", "3+1+1+1+1", "2+2+1+1+1"), default="2+2+2+1")
+    parser.add_argument("--projection", choices=("2+2+2+1", "3+1+1+1+1", "2+2+1+1+1", "2+1+1+1+1+1"),
+                        default="2+2+2+1")
     parser.add_argument("--quartic-reducer", type=Path, metavar="EXECUTABLE",
                         help="use the compiled reduce_cubic_eleven_suffixes for the quartic calculation")
     args = parser.parse_args()
     projection = args.projection
-    if projection == "2+2+1+1+1":
+    if projection == "2+1+1+1+1+1":
+        count, nonsingular, cubics, quartics = 831600, 670320, 1784160, 555240
+        cubic_result = (63383, 63379)
+        first = ((0, 2, 1, 7, 3, 7, 4, 7, 5, 7, 6), 4197068)
+        quotients = [(None, (3910, 12543))]
+    elif projection == "2+2+1+1+1":
         count, nonsingular, cubics, quartics = 415800, 335160, 926100, 295680
         cubic_result = (28893, 28890)
         first = ((0, 2, 1, 7, 3, 7, 4, 7, 5, 7, 6), 4197068)
@@ -200,7 +224,7 @@ def main():
     check(len(words) == len(set(words)) == count, "distinct paths in the projection")
     paths = nonsingular_paths(words, nonsingular)
     field = LogField()
-    target = power_row(field, paths)
+    target = power_row(field, paths, verify_full_orbits=projection == "2+1+1+1+1+1")
     print("nonzero raw coefficients:", len(target), flush=True)
     model, coefficient = projection_model()
     check_cubic_remainder(words, target, model, cubics, cubic_result, first)
