@@ -86,8 +86,8 @@ class SuffixQuotient {
 
     // Nonempty-prefix relations already hold in the direct sum over first edges.
     // Group each remaining interval by its destination, keeping all suffix basis vectors.
-    Matrix interval_rows(int id, int width) const {
-        Matrix rows;
+    template<typename VisitRow>
+    void interval_rows(int id, int width, VisitRow visit) const {
         const int last = quintics.empty() ? 4 : 5;
         for (int length = 3; length <= last; ++length) {
             Groups groups;
@@ -100,11 +100,10 @@ class SuffixQuotient {
                     Row sparse;
                     for (int j = 0; j < width; ++j)
                         if (row[j] != zero) sparse.emplace_back(j, row[j]);
-                    if (!sparse.empty()) rows.push_back(std::move(sparse));
+                    if (!sparse.empty() && !visit(std::move(sparse))) return;
                 }
             }
         }
-        return rows;
     }
 
     int reduce_remainder(Vector& remainder, const Matrix& pivots, const std::vector<bool>& used) const {
@@ -118,7 +117,7 @@ class SuffixQuotient {
         return static_cast<int>(std::count_if(remainder.begin(), remainder.end(), [](Scalar v){ return v != zero; }));
     }
 
-    void solve(int id, const std::filesystem::path* decision_file) {
+    void solve(int id, const std::filesystem::path* decision_file, bool stream_root = false) {
         State& state = states[id];
         int width = 0;
         for (Edge& edge : state.edges) {
@@ -149,13 +148,13 @@ class SuffixQuotient {
                 return;
             }
         }
+        bool early_zero = false;
+        std::size_t rows_used = 0;
+        int checked_rank = 0;
         if (width) {
-            // Short rows first limit fill-in in the largest suffix states.
-            Matrix rows = interval_rows(id, width);
-            std::stable_sort(rows.begin(), rows.end(),
-                             [](const Row& a, const Row& b) { return a.size() < b.size(); });
             Vector row(width);
-            for (Row& sparse : rows) {
+            auto insert_row = [&](Row sparse) {
+                ++rows_used;
                 int previous_rank = rank;
                 std::fill(row.begin(), row.end(), zero);
                 for (auto [j, value] : sparse) row[j] = value;
@@ -175,20 +174,42 @@ class SuffixQuotient {
                     for (auto [k, value] : pivots[j])
                         row[k] = field.subtract(row[k], Field::wrap(lead + value));
                 }
-                if (decision_file && rank != previous_rank && rank % 256 == 0 &&
-                    reduce_remainder(remainder, pivots, used) == 0) {
-                    std::cout << "decision zero with " << rank << " root pivots\n";
-                    return;
+                // Dependent rows can dominate late in the run, so also check
+                // after a block of input rows when the basis has changed.
+                if (decision_file && rank != checked_rank &&
+                    (rows_used % 256 == 0 || (rank != previous_rank && rank % 256 == 0))) {
+                    checked_rank = rank;
+                    early_zero = reduce_remainder(remainder, pivots, used) == 0;
                 }
-                if (rank == width) break;
+                if (stream_root && rows_used % 2048 == 0)
+                    std::cerr << "root rows " << rows_used << ", pivots " << rank << '\n';
+                return !early_zero && rank != width;
+            };
+            if (stream_root) {
+                interval_rows(id, width, insert_row);
+            } else {
+                // Short rows first limit fill-in in the largest suffix states.
+                Matrix rows;
+                interval_rows(id, width, [&](Row sparse) {
+                    rows.push_back(std::move(sparse));
+                    return true;
+                });
+                std::stable_sort(rows.begin(), rows.end(),
+                                 [](const Row& a, const Row& b) { return a.size() < b.size(); });
+                for (Row& sparse : rows)
+                    if (!insert_row(std::move(sparse))) break;
             }
         }
 
         state.dimension = width-rank;
         if (decision_file) {
+            if (early_zero) {
+                std::cout << "decision zero with " << rank << " root pivots after " << rows_used << " rows\n";
+                return;
+            }
             const int support = reduce_remainder(remainder, pivots, used);
             std::cout << "decision " << (support ? "nonzero" : "zero") << ", dimension " << state.dimension
-                      << ", support " << support << '\n';
+                      << ", support " << support << ", root rows " << rows_used << '\n';
             return;
         }
         Matrix normal(width);
@@ -240,7 +261,8 @@ class SuffixQuotient {
 
 public:
     SuffixQuotient(const Field& field, const Vector& quartics, const Vector& quintics, bool reverse, int alphabet_size,
-                   const std::vector<std::vector<int>>& chains, const std::filesystem::path* decision_file, int jobs)
+                   const std::vector<std::vector<int>>& chains, const std::filesystem::path* decision_file,
+                   int jobs, bool stream_root)
         : field(field), quartics(quartics), quintics(quintics), reverse(reverse), alphabet_size(alphabet_size) {
         int size = 1;
         int letters = 0;
@@ -271,7 +293,7 @@ public:
             const auto& layer = layers[n];
             const int workers = std::min(jobs, static_cast<int>(layer.size()));
             if (workers == 1) {
-                for (int id : layer) solve(id, id == 0 ? decision_file : nullptr);
+                for (int id : layer) solve(id, id == 0 ? decision_file : nullptr, id == 0 && stream_root);
             } else {
                 // Outgoing edges always go to the preceding layer. Threads in
                 // this layer write separate states and read only completed ones.
@@ -314,7 +336,7 @@ public:
 
 int main(int argc, char** argv) {
     if (argc < 4) throw std::runtime_error(
-        "usage: reducer DIRECTORY forward|reverse [--third-orbit [--quintic] [--decision] [--jobs N]] CHAIN_SIZES...");
+        "usage: reducer DIRECTORY forward|reverse [--third-orbit [--quintic] [--decision [--stream-root]] [--jobs N]] CHAIN_SIZES...");
     const std::filesystem::path directory = argv[1];
     const std::string direction = argv[2];
     if (direction != "forward" && direction != "reverse") throw std::runtime_error("invalid direction");
@@ -323,6 +345,8 @@ int main(int argc, char** argv) {
     const int optional = 3 + third + quintic;
     const bool decision = third && argc > optional && std::string(argv[optional]) == "--decision";
     int first_size = optional + decision;
+    const bool stream_root = decision && argc > first_size && std::string(argv[first_size]) == "--stream-root";
+    first_size += stream_root;
     int jobs = 1;
     if (third && argc > first_size && std::string(argv[first_size]) == "--jobs") {
         if (argc <= first_size + 1) throw std::runtime_error("missing jobs value");
@@ -348,6 +372,6 @@ int main(int argc, char** argv) {
     Vector quintics = quintic ? read_table(directory / "quintics.bin", square*square*alphabet_size) : Vector{};
     const auto weight_file = directory / (direction + ".bin");
     SuffixQuotient quotient(field, quartics, quintics, direction == "reverse", alphabet_size, chains,
-                            decision ? &weight_file : nullptr, jobs);
+                            decision ? &weight_file : nullptr, jobs, stream_root);
     if (!decision) quotient.check_power(weight_file);
 }
