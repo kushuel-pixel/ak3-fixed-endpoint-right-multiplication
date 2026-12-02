@@ -87,7 +87,7 @@ def interval_coefficient(model, roots):
     return coefficient
 
 
-def power_row(field, model, roots, words, batch_size):
+def power_row(field, model, roots, words, batch_size, *, literal_powers=False):
     weight = np.full(len(words), field.n, dtype="<u4")
     for start in range(0, len(words), batch_size):
         chunk = words[start:start + batch_size]
@@ -95,7 +95,8 @@ def power_row(field, model, roots, words, batch_size):
         if not np.any(keep):
             continue
         levels = nonsingular_paths(chunk, np.count_nonzero(keep), alphabet_size=9)
-        _, difference = coefficients(field, levels, model, roots, include_powers=True, verify_resonant_powers=True)
+        _, difference = coefficients(field, levels, model, roots, include_powers=True,
+                                     verify_resonant_powers=literal_powers, recurrence_only=not literal_powers)
         weight[start + np.flatnonzero(keep)] = difference
     return weight
 
@@ -176,6 +177,7 @@ def main():
     parser.add_argument("directory", type=Path, help="destination for reducer inputs")
     parser.add_argument("--chains", nargs="+", type=int, default=(6, 2), metavar="SIZE")
     parser.add_argument("--batch-size", type=int, default=50000)
+    parser.add_argument("--literal-powers", action="store_true", help="also evaluate the power words directly")
     parser.add_argument("--python-check", action="store_true", help="also use direct and two-sided Python elimination")
     args = parser.parse_args()
     check(args.batch_size > 0, "positive batch size")
@@ -183,7 +185,7 @@ def main():
     context, model, roots = third_model()
     field = LogField()
     coefficient = interval_coefficient(model, roots)
-    weights = power_row(field, model, roots, words, args.batch_size)
+    weights = power_row(field, model, roots, words, args.batch_size, literal_powers=args.literal_powers)
     print("paths, nonsingular:", len(words), np.count_nonzero(nonsingular_mask(words, 9)), flush=True)
     check_literal_samples(model, roots, words, weights, field, coefficient)
     if args.python_check:

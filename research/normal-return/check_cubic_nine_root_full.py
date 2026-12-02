@@ -112,7 +112,8 @@ class GroupWords:
         return self.times(square, a) if n % 2 else square
 
 
-def coefficients(field, paths, model, chosen, *, include_powers, verify_resonant_powers=False):
+def coefficients(field, paths, model, chosen, *, include_powers, verify_resonant_powers=False,
+                 recurrence_only=False):
     """Read the literal group words; solve each new band of y from the middle relation."""
     n = field.n
     max_degree = len(paths)-1
@@ -138,9 +139,12 @@ def coefficients(field, paths, model, chosen, *, include_powers, verify_resonant
         check((slopes[s] == n) == (degree == 1), "middle slope")
 
     words = GroupWords()
-    operations = words.ops if include_powers else words.ops[:words.middle-1]
+    literal_powers = include_powers and not recurrence_only
+    check(not recurrence_only or include_powers and not verify_resonant_powers,
+          "recurrence-only mode computes the powers without also evaluating literal powers")
+    operations = words.ops if literal_powers else words.ops[:words.middle-1]
     eigenvectors = {}
-    if verify_resonant_powers:
+    if verify_resonant_powers or recurrence_only:
         check(include_powers, "resonant check requires both power words")
         eigenvectors = {(words.r, words.r_power): [None], (words.e, words.e_power): [None]}
     difference = None
@@ -189,11 +193,12 @@ def coefficients(field, paths, model, chosen, *, include_powers, verify_resonant
         cubes.append(data[words.cube])
         if degree <= 2:
             check(np.all(cubes[degree] == n), "the cubic relations start at length three")
-        if include_powers and degree < max_degree:
+        if literal_powers and degree < max_degree:
             check(np.all(data[words.r_power] == n) and np.all(data[words.e_power] == n),
                   "literal Nth powers on every proper interval")
-        elif include_powers:
+        elif literal_powers:
             difference = field.add(data[words.r_power], field.negative(data[words.e_power]))
+        resonant = {}
         for (node, power), vectors in eigenvectors.items():
             # Normalize the final eigenvector entry to one. The suffix ratio is
             # the diagonal factor of M = Ux at the split point.
@@ -208,8 +213,13 @@ def coefficients(field, paths, model, chosen, *, include_powers, verify_resonant
             else:
                 # (M-I)v = defect * e_0 and M e_0 = e_0. Thus the top entry
                 # of M^N-I is N * defect, with N = -1 in characteristic three.
-                check(np.all(beta[masks] == 0) and np.array_equal(field.negative(defect), data[power]),
-                      "literal power agrees with the endpoint eigenvector recurrence")
+                check(np.all(beta[masks] == 0), "coincident endpoints on the full paths")
+                resonant[power] = field.negative(defect)
+                if literal_powers:
+                    check(np.array_equal(resonant[power], data[power]),
+                          "literal power agrees with the endpoint eigenvector recurrence")
+        if recurrence_only and degree == max_degree:
+            difference = field.add(resonant[words.r_power], field.negative(resonant[words.e_power]))
         print("evaluated length", degree, "on", len(p), "paths", flush=True)
     return cubes, difference
 

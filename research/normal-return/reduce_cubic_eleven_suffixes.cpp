@@ -2,6 +2,8 @@
 // Tables and the lexicographically ordered power row come from check_cubic_eleven_power.py.
 #include "cubic_path_reduction.hpp"
 #include <array>
+#include <atomic>
+#include <future>
 #include <map>
 
 namespace {
@@ -15,6 +17,7 @@ struct Edge {
 
 struct State {
     int dimension = 0;
+    int width = 0;
     std::size_t paths = 0;
     std::vector<Edge> edges;
 };
@@ -30,7 +33,6 @@ class SuffixQuotient {
     bool reverse;
     int alphabet_size;
     std::vector<State> states;
-    int maximum_width = 0;
 
     // Both factors are nonzero. Field elements are logarithms, with order representing zero.
     void add_multiple(Vector& result, const Row& row, Scalar factor, int offset = 0) const {
@@ -55,6 +57,8 @@ class SuffixQuotient {
             return;
         }
         for (const Edge& edge : states[id].edges) {
+            // Anything with a suffix in a zero quotient already vanishes.
+            if (!states[edge.destination].dimension) continue;
             path.at(depth) = &edge;
             collect(edge.destination, length, depth+1, path, groups);
         }
@@ -64,11 +68,18 @@ class SuffixQuotient {
         Row suffix{{column, term.coefficient}};
         for (int k = length-1; k > 0; --k) {
             const Edge& edge = *term.path[k];
-            Vector next(states[term.path[k-1]->destination].dimension, zero);
-            for (auto [j, value] : suffix) add_multiple(next, edge.prepend[j], value);
-            suffix.clear();
-            for (int j = 0; j < static_cast<int>(next.size()); ++j)
-                if (next[j] != zero) suffix.emplace_back(j, next[j]);
+            if (suffix.size() == 1) {
+                const auto [j, scale] = suffix.front();
+                suffix = edge.prepend[j];
+                for (auto& entry : suffix) entry.second = Field::wrap(scale + entry.second);
+            } else {
+                Vector next(states[term.path[k-1]->destination].dimension, zero);
+                for (auto [j, value] : suffix) add_multiple(next, edge.prepend[j], value);
+                suffix.clear();
+                for (int j = 0; j < static_cast<int>(next.size()); ++j)
+                    if (next[j] != zero) suffix.emplace_back(j, next[j]);
+            }
+            if (suffix.empty()) return;
         }
         add_multiple(row, suffix, one, term.path[0]->offset);
     }
@@ -96,7 +107,18 @@ class SuffixQuotient {
         return rows;
     }
 
-    void solve(int id) {
+    int reduce_remainder(Vector& remainder, const Matrix& pivots, const std::vector<bool>& used) const {
+        for (std::size_t j = 0; j < remainder.size(); ++j) {
+            Scalar lead = remainder[j];
+            if (lead == zero || !used[j]) continue;
+            for (auto [k, value] : pivots[j])
+                remainder[k] = field.subtract(remainder[k], Field::wrap(lead + value));
+            remainder[j] = zero;
+        }
+        return static_cast<int>(std::count_if(remainder.begin(), remainder.end(), [](Scalar v){ return v != zero; }));
+    }
+
+    void solve(int id, const std::filesystem::path* decision_file) {
         State& state = states[id];
         int width = 0;
         for (Edge& edge : state.edges) {
@@ -105,10 +127,28 @@ class SuffixQuotient {
             width += child.dimension;
             state.paths += child.paths;
         }
-        maximum_width = std::max(maximum_width, width);
+        state.width = width;
         Matrix pivots(width);
         std::vector<bool> used(width);
         int rank = 0;
+        Vector remainder;
+        if (decision_file) {
+            Vector weights = read_table(*decision_file, state.paths);
+            remainder.assign(width, zero);
+            std::size_t first = 0;
+            for (const Edge& edge : state.edges) {
+                Vector image = project(edge.destination, weights, first);
+                std::copy(image.begin(), image.end(), remainder.begin() + edge.offset);
+                first += states[edge.destination].paths;
+            }
+            const int support = reduce_remainder(remainder, pivots, used);
+            std::cout << "decision input: paths " << state.paths << ", states " << states.size()
+                      << ", root width " << width << ", initial support " << support << std::endl;
+            if (support == 0) {
+                std::cout << "decision zero before root rows\n";
+                return;
+            }
+        }
         if (width) {
             // Short rows first limit fill-in in the largest suffix states.
             Matrix rows = interval_rows(id, width);
@@ -116,6 +156,7 @@ class SuffixQuotient {
                              [](const Row& a, const Row& b) { return a.size() < b.size(); });
             Vector row(width);
             for (Row& sparse : rows) {
+                int previous_rank = rank;
                 std::fill(row.begin(), row.end(), zero);
                 for (auto [j, value] : sparse) row[j] = value;
                 int first = sparse.front().first;
@@ -134,11 +175,22 @@ class SuffixQuotient {
                     for (auto [k, value] : pivots[j])
                         row[k] = field.subtract(row[k], Field::wrap(lead + value));
                 }
+                if (decision_file && rank != previous_rank && rank % 256 == 0 &&
+                    reduce_remainder(remainder, pivots, used) == 0) {
+                    std::cout << "decision zero with " << rank << " root pivots\n";
+                    return;
+                }
                 if (rank == width) break;
             }
         }
 
         state.dimension = width-rank;
+        if (decision_file) {
+            const int support = reduce_remainder(remainder, pivots, used);
+            std::cout << "decision " << (support ? "nonzero" : "zero") << ", dimension " << state.dimension
+                      << ", support " << support << '\n';
+            return;
+        }
         Matrix normal(width);
         if (state.dimension) {
             int free_column = state.dimension;
@@ -188,28 +240,55 @@ class SuffixQuotient {
 
 public:
     SuffixQuotient(const Field& field, const Vector& quartics, const Vector& quintics, bool reverse, int alphabet_size,
-                   const std::vector<std::vector<int>>& chains)
+                   const std::vector<std::vector<int>>& chains, const std::filesystem::path* decision_file, int jobs)
         : field(field), quartics(quartics), quintics(quintics), reverse(reverse), alphabet_size(alphabet_size) {
         int size = 1;
+        int letters = 0;
         std::vector<int> strides;
         for (const auto& chain : chains) {
             strides.push_back(size);
             size *= chain.size()+1;
+            letters += static_cast<int>(chain.size());
         }
         states.resize(size);
         states.back().dimension = 1;
         states.back().paths = 1;
-        // Advancing any chain increases the mixed-radix index.
+        std::vector<std::vector<int>> layers(letters + 1);
         for (int id = size-2; id >= 0; --id) {
+            int remaining = 0;
             for (std::size_t k = 0; k < chains.size(); ++k) {
                 int length = chains[k].size();
                 int pos = id/strides[k] % (length+1);
+                remaining += length - pos;
                 if (pos < length) {
                     int label = chains[k][reverse ? length-1-pos : pos];
                     states[id].edges.push_back({label, id+strides[k], 0, {}});
                 }
             }
-            solve(id);
+            layers[remaining].push_back(id);
+        }
+        for (int n = 1; n <= letters; ++n) {
+            const auto& layer = layers[n];
+            const int workers = std::min(jobs, static_cast<int>(layer.size()));
+            if (workers == 1) {
+                for (int id : layer) solve(id, id == 0 ? decision_file : nullptr);
+            } else {
+                // Outgoing edges always go to the preceding layer. Threads in
+                // this layer write separate states and read only completed ones.
+                std::atomic<std::size_t> next{0};
+                std::vector<std::future<void>> running;
+                for (int j = 0; j < workers; ++j) {
+                    running.push_back(std::async(std::launch::async, [&] {
+                        for (std::size_t k = next++; k < layer.size(); k = next++) solve(layer[k], nullptr);
+                    }));
+                }
+                for (auto& worker : running) worker.get();
+            }
+            if (decision_file && n < letters) {
+                int width = 0;
+                for (int id : layer) width = std::max(width, states[id].width);
+                std::cerr << "suffix length " << n << ", states " << layer.size() << ", max width " << width << '\n';
+            }
         }
     }
 
@@ -225,6 +304,8 @@ public:
             control[0] = field.subtract(control[0], one);
             if (control != residue) throw std::runtime_error("unit-path perturbation failed");
         }
+        int maximum_width = 0;
+        for (const auto& state : states) maximum_width = std::max(maximum_width, state.width);
         std::cout << states[0].dimension << ' ' << states.size() << ' ' << maximum_width << ' '
                   << std::count_if(residue.begin(), residue.end(), [](Scalar v){ return v != zero; }) << '\n';
     }
@@ -233,17 +314,27 @@ public:
 
 int main(int argc, char** argv) {
     if (argc < 4) throw std::runtime_error(
-        "usage: reducer DIRECTORY forward|reverse [--third-orbit [--quintic]] CHAIN_SIZES...");
+        "usage: reducer DIRECTORY forward|reverse [--third-orbit [--quintic] [--decision] [--jobs N]] CHAIN_SIZES...");
     const std::filesystem::path directory = argv[1];
     const std::string direction = argv[2];
     if (direction != "forward" && direction != "reverse") throw std::runtime_error("invalid direction");
     const bool third = std::string(argv[3]) == "--third-orbit";
     const bool quintic = third && argc > 4 && std::string(argv[4]) == "--quintic";
+    const int optional = 3 + third + quintic;
+    const bool decision = third && argc > optional && std::string(argv[optional]) == "--decision";
+    int first_size = optional + decision;
+    int jobs = 1;
+    if (third && argc > first_size && std::string(argv[first_size]) == "--jobs") {
+        if (argc <= first_size + 1) throw std::runtime_error("missing jobs value");
+        jobs = std::stoi(argv[first_size + 1]);
+        if (jobs <= 0) throw std::runtime_error("jobs must be positive");
+        first_size += 2;
+    }
     const int singletons = third ? 8 : 7;
     const int alphabet_size = singletons + 1;
     std::vector<std::vector<int>> chains;
     int label = 0;
-    for (int i = 3 + third + quintic; i < argc; ++i) {
+    for (int i = first_size; i < argc; ++i) {
         int size = std::stoi(argv[i]);
         if (size <= 0 || size > singletons-label) throw std::runtime_error("invalid chain size");
         chains.emplace_back();
@@ -255,6 +346,8 @@ int main(int argc, char** argv) {
     const int square = alphabet_size*alphabet_size;
     Vector quartics = read_table(directory / "quartics.bin", square*square);
     Vector quintics = quintic ? read_table(directory / "quintics.bin", square*square*alphabet_size) : Vector{};
-    SuffixQuotient quotient(field, quartics, quintics, direction == "reverse", alphabet_size, chains);
-    quotient.check_power(directory / (direction + ".bin"));
+    const auto weight_file = directory / (direction + ".bin");
+    SuffixQuotient quotient(field, quartics, quintics, direction == "reverse", alphabet_size, chains,
+                            decision ? &weight_file : nullptr, jobs);
+    if (!decision) quotient.check_power(weight_file);
 }
