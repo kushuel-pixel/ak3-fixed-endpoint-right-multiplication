@@ -118,6 +118,28 @@ python3 -B research/normal-return/project_cubic_eleven_third.py /tmp/third-16632
 
 831,600経路の長さ5では、同じ実行ファイルと `--jobs 2` で正順の二方式を同時に走らせた。最上段の入力までの時間は各約179秒、そこからの零判定は従来の行順で約124秒、逐次生成で約71秒だった。零の判定に使った最上段の行はそれぞれ7,168行と4,864行で、いずれも1,502ピボットを得た。
 
+#### 区画内の行から消去する試験
+
+経路空間を前後関係で \(V=V_+\oplus V_-\) に分ける。各側に収まる行の張る空間を \(R_+,R_-\)、両側を含む行の張る空間を \(R_\times\) とすると、一括の商は \((V_+/R_+\oplus V_-/R_-)/\overline{R_\times}\) と同型である。ここで \(\overline{R_\times}\) は、区画内の行で消去したあとの両側を含む行の像である。
+
+9,240経路の \(6+1+1\) 射影を \((t_{10},t_{12})\) の前後関係で二分した。[直接消去との照合](check_cubic_eleven_split.py) では、長さ3だけの場合、区画内の30,240行で36次元ずつが残り、両側を含む756行の像が追加する階数は4だった。合わせて68次元が残り、冪の差の剰余は全68座標で非零。一括消去と全剰余が一致した。この射影では長さ4を加えると区画内だけで両側の商が0次元になり、長さ5まで加えた結果も一致した。
+
+```sh
+python3 -B research/normal-return/check_cubic_eleven_third.py /tmp/third-split-pilot --chains 6 1 1
+python3 -B research/normal-return/check_cubic_eleven_split.py /tmp/third-split-pilot
+/tmp/reduce-eleven /tmp/third-split-pilot forward --third-orbit --quintic --internal-pair 6 7 6 1 1
+/tmp/reduce-eleven /tmp/third-split-pilot reverse --third-orbit --quintic --internal-pair 6 7 6 1 1
+```
+
+`--internal-pair A B` は二つの単独ラベルを両方含む区間行を保留する。415,800経路で \((t_8,q^3)\) の両方を含む行を保留して長さ5まで課すと、最上段の幅は330列から2,711列に増えた。正逆とも最上段の10,316行を処理し、商581次元、冪の差の非零座標520を得た。保留した行も課すと、同じ射影の商は40次元になり、差が消える。保留した行が加える階数はこの射影だけでも541である。
+
+元の1,663,200経路の区画内の行を415,800経路に射影すると、区画内の行または零になる。従って、元の経路集合でも区画内の行だけでは冪の差を消せない。また両側を含む行の像が追加する階数は少なくとも541である。これらは長さ3〜5の行を使う場合の判定である。
+
+```sh
+/tmp/reduce-eleven /tmp/third-order-00 forward --third-orbit --quintic --decision --jobs 2 --internal-pair 4 5 2 2 2 2
+/tmp/reduce-eleven /tmp/third-order-00 reverse --third-orbit --quintic --decision --jobs 2 --internal-pair 4 5 2 2 2 2
+```
+
 いま残っている $g=y$ の三乗挿入の問いでは、27配置のうち $(0,2,1)\bmod3$ だけが候補に残る。半径8646の11593項の語、17交換子を加えた語に続き、**39交換子を加えた `jointWord` も固定商 $Q$ で $zr\ne ez$ となる。** 根を $r_i=t^{3^i}$ とすると、`jointWord` は四つ組 $(0,1,2,3)$ と $(0,1,2,4)$ を通るが、$(0,1,2,5)$、すなわち $(t,t^3,t^9,t^{243})$ で失敗する。半径8646の別の語が $Q$ で共役等式を満たすかは未解決である。[第3代表の非零剰余](#因子の順序で半径8646の語を分ける)・[半径8645までの一括排除](#4092項の不達と251作用の合同式)
 
 第3代表の差は間隔1と2の交換子で打ち消せる。さらに、14次因子の四根を選ぶ全73代表の条件を同時に解くと、半径8646のまま一つの語を作れる。この語は二次因子の根を一つ入れた四つ組で失敗する。[73代表の同時修正と混合四つ組](#73代表の同時修正と混合四つ組)

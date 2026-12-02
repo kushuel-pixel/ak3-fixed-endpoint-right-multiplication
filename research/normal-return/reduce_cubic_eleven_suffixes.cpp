@@ -32,6 +32,7 @@ class SuffixQuotient {
     const Vector& quintics;
     bool reverse;
     int alphabet_size;
+    unsigned excluded_pair;
     std::vector<State> states;
 
     // Both factors are nonzero. Field elements are logarithms, with order representing zero.
@@ -43,7 +44,7 @@ class SuffixQuotient {
         }
     }
 
-    void collect(int id, int length, int depth, Path& path, Groups& groups) const {
+    void collect(int id, int length, int depth, Path& path, Groups& groups, unsigned seen = 0) const {
         if (depth == length) {
             if (!states[id].dimension) return;
             Scalar coefficient = one;
@@ -59,8 +60,11 @@ class SuffixQuotient {
         for (const Edge& edge : states[id].edges) {
             // Anything with a suffix in a zero quotient already vanishes.
             if (!states[edge.destination].dimension) continue;
+            // Leave intervals containing both cut labels for a later joint reduction.
+            unsigned labels = seen | ((1U << edge.label) & excluded_pair);
+            if (excluded_pair && labels == excluded_pair) continue;
             path.at(depth) = &edge;
-            collect(edge.destination, length, depth+1, path, groups);
+            collect(edge.destination, length, depth+1, path, groups, labels);
         }
     }
 
@@ -262,8 +266,9 @@ class SuffixQuotient {
 public:
     SuffixQuotient(const Field& field, const Vector& quartics, const Vector& quintics, bool reverse, int alphabet_size,
                    const std::vector<std::vector<int>>& chains, const std::filesystem::path* decision_file,
-                   int jobs, bool stream_root)
-        : field(field), quartics(quartics), quintics(quintics), reverse(reverse), alphabet_size(alphabet_size) {
+                   int jobs, bool stream_root, unsigned excluded_pair)
+        : field(field), quartics(quartics), quintics(quintics), reverse(reverse), alphabet_size(alphabet_size),
+          excluded_pair(excluded_pair) {
         int size = 1;
         int letters = 0;
         std::vector<int> strides;
@@ -336,7 +341,8 @@ public:
 
 int main(int argc, char** argv) {
     if (argc < 4) throw std::runtime_error(
-        "usage: reducer DIRECTORY forward|reverse [--third-orbit [--quintic] [--decision [--stream-root]] [--jobs N]] CHAIN_SIZES...");
+        "usage: reducer DIRECTORY forward|reverse [--third-orbit [--quintic] [--decision [--stream-root]] "
+        "[--jobs N] [--internal-pair A B]] CHAIN_SIZES...");
     const std::filesystem::path directory = argv[1];
     const std::string direction = argv[2];
     if (direction != "forward" && direction != "reverse") throw std::runtime_error("invalid direction");
@@ -356,6 +362,16 @@ int main(int argc, char** argv) {
     }
     const int singletons = third ? 8 : 7;
     const int alphabet_size = singletons + 1;
+    unsigned excluded_pair = 0;
+    if (third && argc > first_size && std::string(argv[first_size]) == "--internal-pair") {
+        if (argc <= first_size+2) throw std::runtime_error("missing internal-pair labels");
+        int first = std::stoi(argv[first_size+1]);
+        int second = std::stoi(argv[first_size+2]);
+        if (first < 0 || first >= singletons || second < 0 || second >= singletons || first == second)
+            throw std::runtime_error("internal-pair labels must be distinct singletons");
+        excluded_pair = (1U << first) | (1U << second);
+        first_size += 3;
+    }
     std::vector<std::vector<int>> chains;
     int label = 0;
     for (int i = first_size; i < argc; ++i) {
@@ -372,6 +388,6 @@ int main(int argc, char** argv) {
     Vector quintics = quintic ? read_table(directory / "quintics.bin", square*square*alphabet_size) : Vector{};
     const auto weight_file = directory / (direction + ".bin");
     SuffixQuotient quotient(field, quartics, quintics, direction == "reverse", alphabet_size, chains,
-                            decision ? &weight_file : nullptr, jobs, stream_root);
+                            decision ? &weight_file : nullptr, jobs, stream_root, excluded_pair);
     if (!decision) quotient.check_power(weight_file);
 }
