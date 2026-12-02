@@ -1,4 +1,4 @@
-// Quotient of chain shuffles by the cubic and quartic interval rows.
+// Quotient of chain shuffles by cubic and quartic or quintic interval rows.
 // Tables and the lexicographically ordered power row come from check_cubic_eleven_power.py.
 #include "cubic_path_reduction.hpp"
 #include <array>
@@ -19,14 +19,16 @@ struct State {
     std::vector<Edge> edges;
 };
 
-using Path = std::array<const Edge*, 4>;
+using Path = std::array<const Edge*, 5>;
 struct Term { Path path; Scalar coefficient; };
 using Groups = std::map<int, std::vector<Term>>;
 
 class SuffixQuotient {
     const Field& field;
     const Vector& quartics;
+    const Vector& quintics;
     bool reverse;
+    int alphabet_size;
     std::vector<State> states;
     int maximum_width = 0;
 
@@ -43,11 +45,11 @@ class SuffixQuotient {
         if (depth == length) {
             if (!states[id].dimension) return;
             Scalar coefficient = one;
-            if (length == 4) {
+            if (length >= 4) {
                 int code = 0;
                 for (int k = 0; k < length; ++k)
-                    code = 8*code + path[reverse ? length-1-k : k]->label;
-                coefficient = quartics.at(code);
+                    code = alphabet_size*code + path[reverse ? length-1-k : k]->label;
+                coefficient = (length == 4 ? quartics : quintics).at(code);
             }
             if (coefficient != zero) groups[id].push_back({path, coefficient});
             return;
@@ -75,7 +77,8 @@ class SuffixQuotient {
     // Group each remaining interval by its destination, keeping all suffix basis vectors.
     Matrix interval_rows(int id, int width) const {
         Matrix rows;
-        for (int length : {3, 4}) {
+        const int last = quintics.empty() ? 4 : 5;
+        for (int length = 3; length <= last; ++length) {
             Groups groups;
             Path path{};
             collect(id, length, 0, path, groups);
@@ -184,9 +187,9 @@ class SuffixQuotient {
     }
 
 public:
-    SuffixQuotient(const Field& field, const Vector& quartics, bool reverse,
+    SuffixQuotient(const Field& field, const Vector& quartics, const Vector& quintics, bool reverse, int alphabet_size,
                    const std::vector<std::vector<int>>& chains)
-        : field(field), quartics(quartics), reverse(reverse) {
+        : field(field), quartics(quartics), quintics(quintics), reverse(reverse), alphabet_size(alphabet_size) {
         int size = 1;
         std::vector<int> strides;
         for (const auto& chain : chains) {
@@ -229,22 +232,29 @@ public:
 }
 
 int main(int argc, char** argv) {
-    if (argc < 4) throw std::runtime_error("usage: reducer DIRECTORY forward|reverse CHAIN_SIZES...");
+    if (argc < 4) throw std::runtime_error(
+        "usage: reducer DIRECTORY forward|reverse [--third-orbit [--quintic]] CHAIN_SIZES...");
     const std::filesystem::path directory = argv[1];
     const std::string direction = argv[2];
     if (direction != "forward" && direction != "reverse") throw std::runtime_error("invalid direction");
+    const bool third = std::string(argv[3]) == "--third-orbit";
+    const bool quintic = third && argc > 4 && std::string(argv[4]) == "--quintic";
+    const int singletons = third ? 8 : 7;
+    const int alphabet_size = singletons + 1;
     std::vector<std::vector<int>> chains;
     int label = 0;
-    for (int i = 3; i < argc; ++i) {
+    for (int i = 3 + third + quintic; i < argc; ++i) {
         int size = std::stoi(argv[i]);
-        if (size <= 0 || size > 7-label) throw std::runtime_error("invalid chain size");
+        if (size <= 0 || size > singletons-label) throw std::runtime_error("invalid chain size");
         chains.emplace_back();
         for (int j = 0; j < size; ++j) chains.back().push_back(label++);
     }
-    if (label != 7) throw std::runtime_error("expected seven distinct t labels");
-    chains.emplace_back(4, 7);
+    if (label != singletons) throw std::runtime_error("wrong number of singleton labels");
+    chains.emplace_back(third ? 3 : 4, singletons);
     Field field{read_table(directory / "zech.bin", order)};
-    Vector quartics = read_table(directory / "quartics.bin", 4096);
-    SuffixQuotient quotient(field, quartics, direction == "reverse", chains);
+    const int square = alphabet_size*alphabet_size;
+    Vector quartics = read_table(directory / "quartics.bin", square*square);
+    Vector quintics = quintic ? read_table(directory / "quintics.bin", square*square*alphabet_size) : Vector{};
+    SuffixQuotient quotient(field, quartics, quintics, direction == "reverse", alphabet_size, chains);
     quotient.check_power(directory / (direction + ".bin"));
 }

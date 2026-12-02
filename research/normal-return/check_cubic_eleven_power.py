@@ -18,19 +18,22 @@ from check_cubic_thirty_three import middle_triangle
 from check_cubic_thirty_three_octets import add_to
 
 
-def nonsingular_paths(words, expected):
+def nonsingular_mask(words, alphabet_size=8):
+    repeated = words == alphabet_size - 1
+    return ~np.any(repeated[:, :-2] & repeated[:, 1:-1] & repeated[:, 2:], axis=1)
+
+
+def nonsingular_paths(words, expected, *, alphabet_size=8):
     full = np.array(words, dtype=np.int8)
-    q = full == 7
-    keep = ~np.any(q[:, :-2] & q[:, 1:-1] & q[:, 2:], axis=1)
-    full = full[keep]
+    full = full[nonsingular_mask(full, alphabet_size)]
     check(len(full) == expected, "paths surviving singleton cubic rows")
     levels = [np.empty((1, 0), dtype=np.int8)] + [None]*10 + [full]
-    codes = path_codes(full, 8)
+    codes = path_codes(full, alphabet_size)
     for length in range(10, 0, -1):
         # Removing either end generates every contiguous subword.
-        codes = np.union1d(codes//8, codes % (8**length))
-        powers = 8**np.arange(length-1, -1, -1, dtype=np.int64)
-        levels[length] = ((codes[:, None]//powers) % 8).astype(np.int8)
+        codes = np.union1d(codes//alphabet_size, codes % (alphabet_size**length))
+        powers = alphabet_size**np.arange(length-1, -1, -1, dtype=np.int64)
+        levels[length] = ((codes[:, None]//powers) % alphabet_size).astype(np.int8)
     return levels
 
 
@@ -166,16 +169,18 @@ def check_projection(chains, model, coefficient, target, reverse, q_limit, expec
           dims[start], len(residue), flush=True)
 
 
-def write_native_inputs(directory, words, field, coefficient, weights):
+def write_native_inputs(directory, words, field, coefficient, weights, *, alphabet_size=8, copies=4):
     # The C++ reducer reads field logarithms and visits leaves in lexicographic order.
-    quartics = np.full(8**4, field.n, dtype="<u4")
-    for i, word in enumerate(product(range(8), repeat=4)):
-        if len(set(word)-{7}) + word.count(7) == 4:
+    quartics = np.full(alphabet_size**4, field.n, dtype="<u4")
+    repeated = alphabet_size - 1
+    for i, word in enumerate(product(range(alphabet_size), repeat=4)):
+        count = word.count(repeated)
+        if count <= copies and len(set(word)-{repeated}) + count == 4:
             quartics[i] = field.log[ternary(coefficient(word))]
     field.sums[:field.n].astype("<u4").tofile(directory / "zech.bin")
     quartics.tofile(directory / "quartics.bin")
     weights.tofile(directory / "forward.bin")
-    reversed_codes = path_codes(np.asarray(words, dtype=np.int8)[:, ::-1], 8)
+    reversed_codes = path_codes(np.asarray(words, dtype=np.int8)[:, ::-1], alphabet_size)
     weights[np.argsort(reversed_codes)].tofile(directory / "reverse.bin")
 
 
